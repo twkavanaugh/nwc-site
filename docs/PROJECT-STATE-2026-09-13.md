@@ -13,6 +13,16 @@ package**, and **shot list v2**.
 > written down, and they need to be recovered from Todd before the church-facing work
 > continues.
 
+> **🟢 2026-12-17 — Blog migration, batch 1: 2026 Meditations for Preparation.** 36 posts from
+> northwake.com (the other 10 of 2026 were already here). Rules: the post's own headline becomes
+> the title (ALL-CAPS → title case); posts without one are "Meditation for Preparation: <Sunday>"
+> and keep the old slug; a leading "Read: <ref>" goes in the scripture box and the passage stays
+> as a quote; verse numbers kept as superscripts; old photos dropped (series image used); links
+> to the old site unlinked; YouTube iframes → bare URLs (embed transform). Word-diffed every post
+> against the original: no text lost. **2 held as drafts** (mostly reproduced published text, see
+> UNVERIFIED). Old→new URL map for the cutover redirects is in the project's
+> `blog-migration/meditations-2026.csv`. Redirects are a later step, once all batches are in.
+
 > **🟢 2026-12-17 — Blog archive by year + Pagefind (ADR 0003).** Ahead of moving ~470 old
 > TwelveTwelve posts: `/blog/archive` is now the newest year, `/blog/archive/<year>` the rest,
 > with year links. The search box there is Pagefind (first-party glue, our own result rows) and
@@ -1245,6 +1255,10 @@ The old WordPress site lives at `northwake.com`; `astro.config.mjs` `site` alrea
   `/epaphras/`, `/adventresources/`, `/women-caring-for-women/`, `/tips-on-loving-our-neighbors/`
   → their new `/resources/<slug>` posts.
 ## UNVERIFIED CONTENT — confirm with church (the real launch gate)
+- **Blog drafts (reproduced published text), 2026-12-17:** `meditation-for-preparation-oct-18th`
+  (Karen Grubb, Oct 2026) is a full entry from Tim and Kathy Keller's *God's Wisdom for Navigating
+  Life*; `gods-chosen-remnant` (Jan 2026) is "Taken from" a Tabletalk daily study. Both are
+  `draft: true`. Staff decide: publish with permission, or leave out.
 - **Course posts (2026-12-17):** card descriptions are Claude's wording. Isaiah 61's "Listen" link on the old page pointed at the Isaiah 56 recording, so it was left out: is there a 61 recording? Fall in Love: OK to publish `noahj@northwake.com`? (rendered as plain name for now). One Next Step: chapter 4 has a heading only on the old page too.
 - **Beliefs & Policies PDF cards (2026-12-17):** the five descriptions are Claude's wording; the Church Discipline policy PDF is undated — still the current version?
 - **★ `/community/students` image strip (2026-10-12):** three real student-ministry photos
