@@ -95,3 +95,5 @@ away from the edges.
 - **Women's Ministry:** a candid women's gathering, with consent from anyone recognizable.
 - **LILY Moms:** a LILY morning. Children only with parental consent; hands, mugs and tables are safe.
 - **Mature Adults:** a gathering or outing.
+- **Kids Ministry (replace the stock photo):** a Sunday class. Parental consent for every child shown.
+- **Membership:** new members being welcomed.

@@ -1,6 +1,7 @@
 ---
-import Layout from "../../layouts/Layout.astro";
-import Breadcrumb from "../../components/Breadcrumb.astro";
+import MinistryPage from "../../layouts/MinistryPage.astro";
+import SectionIntro from "../../components/SectionIntro.astro";
+import SplitText from "../../components/SplitText.astro";
 import { BUSINESS } from "../../data/business";
 
 // Worship service times derive from BUSINESS.serviceTimes (single source of truth).
@@ -8,9 +9,11 @@ const svc = BUSINESS.serviceTimes;
 const compactHour = (t: string) => t.replace(/:00\b/, ""); // "9:00 AM" -> "9 AM"; "10:45 AM" unchanged
 
 // Kids ministry page (/community/kids). Translated from brand/prototype/page-kids.jsx.
-// COMPLETE — all 10 sections: 1) Breadcrumb, 2) Hero, 3) Sunday schedule,
-// 4) Mission verse, 5) Image strip, 6) Curriculum, 7) Child dedication,
-// 8) Children in worship, 9) Health & safety, 10) CTA.
+// Layout: MinistryPage (redesign step 3). The banner photo is STOCK — replace with a real one.
+// children@northwake.com and the @northwakekids account are UNVERIFIED and no longer shown;
+// childsafety@northwake.com stays as plain text, not a link, until the church confirms it.
+// Child dedication no longer names a date (it said May 10, 2026, long past): add a real date
+// back only when the church gives the next one.
 
 const illness = [
   "Fever (any oral temperature over 100°)",
@@ -44,721 +47,329 @@ const purposes = [
     ref: "Mark 10:13–16",
   },
 ];
+
+// No ministry email is confirmed yet, so questions go to the church office (Todd, 2026-12-16).
+const OFFICE = [
+  { value: BUSINESS.email, href: `mailto:${BUSINESS.email}` },
+  { value: BUSINESS.phone, href: `tel:+1${BUSINESS.phone.replace(/\D/g, "")}` },
+];
+
+const facts = [
+  { label: "Ages", value: "Babies through 5th grade" },
+  { label: "Sundays", value: svc.join(" and ") },
+  { label: "Where", value: BUSINESS.name },
+  { label: "For little ones", value: "Mother’s Room off the worship center" },
+];
 ---
 
-<Layout
+<MinistryPage
   title="Kids · North Wake Church"
   description="North Wake Kids (babies–5th grade) gives every child a place to know God in Jesus, grow in love for one another, and be sent to share that love with friends and family."
+  trail={[{ label: "Home", href: "/" }, { label: "Community" }, { label: "Kids" }]}
+  hero={{
+    eyebrow: "North Wake Kids",
+    lead: "Know the love of Jesus. Grow in love for one another.",
+    accent: "Go to share it.",
+    lede: "North Wake Kids exists to give every child a place to know God in Jesus, grow in love for one another, and be sent out to share that love with friends and family.",
+    photo: { src: "/kids-hero-STOCK-PLACEHOLDER.jpg", alt: "Children raising their hands during a Sunday morning class" },
+    primary: { label: "Plan your visit", href: "/visit" },
+    ghost: { label: "Ask a question", href: "#contact" },
+  }}
+  facts={{ label: "Kids at a glance", items: facts }}
+  contact={{
+    lead: "Questions?",
+    accent: "Just ask.",
+    text: "We'd love to help you plan your first Sunday — or answer anything about classes, drop-off, or what to expect.",
+    lines: OFFICE,
+    primary: { label: "Email the church office", href: `mailto:${BUSINESS.email}?subject=Kids%20ministry` },
+  }}
 >
-  <!-- 1. Breadcrumb (full-bleed chip bar — flush under nav, first in body) -->
-  <Breadcrumb
-    trail={[{ label: "Home", href: "/" }, { label: "Community", href: "/community/grow-groups" }, { label: "Kids" }]}
-    action={{ label: "All ministries", href: "/community/grow-groups" }}
-  />
-
-  <!-- 2. Hero — "Serif on Image" pilot (brand/prototype/HERO-SERIF-ON-IMAGE.md).
-       Full-bleed photo + charcoal scrim + centered serif headline.
-       The image is a STOCK PLACEHOLDER pending real per-page photography. -->
-  <section class="kids-onimage">
-    <div
-      class="kids-onimage-media"
-      role="img"
-      aria-label="Kids ministry on a Sunday morning"
-    ></div>
-    <div class="kids-onimage-scrim"></div>
-    <div class="wrap-narrow kids-onimage-inner">
-      <div class="eyebrow kids-onimage-eyebrow">North Wake Kids · Babies – 5th grade</div>
-      <h1 class="kids-onimage-title">
-        <em>Know</em> the love of Jesus. <em>Grow</em> in love for one another. <em>Go</em> to share it.
-      </h1>
-      <p class="kids-onimage-lede">
-        North Wake Kids exists to give every child a place to know God in Jesus,
-        grow in love for one another, and be sent out to share that love with
-        friends and family.
-      </p>
-      <div class="kids-onimage-actions">
-        <a class="btn btn-on-image-primary" href="/visit">Plan your visit <span class="arr">→</span></a>
-        {/* TODO: "Email the kids team" — prototype provides children@northwake.com
-            (sections 7/10, not yet built, UNVERIFIED). Inert until verified, then
-            wire to mailto:. */}
-        <button type="button" class="btn btn-on-image-ghost">Email the kids team</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. Sunday schedule (hairline-gap card grid idiom) -->
-  <section class="kids-schedule">
+  <!-- Sunday schedule -->
+  <section aria-labelledby="kd-sched-title">
     <div class="wrap">
-      <div class="section-head">
-        <div>
-          <h2 class="display-m kids-sched-title">Two services. Both built for kids.</h2>
+      <SectionIntro
+        id="kd-sched-title"
+        lead="Two services."
+        accent="Both built for kids."
+        text="Each Sunday, trained teachers gather kids to learn more about our great God — through age-appropriate teaching, worship, and play."
+      />
+      <div class="kd-cols">
+        <div class="kd-item">
+          <h3 class="kd-h">{compactHour(svc[0])} hour</h3>
+          <dl class="kd-rows">
+            <div><dt>Babies – Pre-K</dt><dd>Classes by age group with trained teachers.</dd></div>
+            <div><dt>K – 5th</dt><dd>Kid's Worship Hour — currently <em>Roamin' Through Romans</em>.</dd></div>
+          </dl>
         </div>
-        <p class="body right">
-          Each Sunday, trained teachers gather kids to learn more about our great God
-          — through age-appropriate teaching, worship, and play.
-        </p>
-      </div>
-
-      <div class="hairline-grid kids-sched-grid">
-        <article class="kids-sched-card">
-          <div class="meta kids-sched-label">Service · {svc[0]}</div>
-          <h3 class="display-s kids-sched-hour">{compactHour(svc[0])} hour</h3>
-          <ul class="kids-sched-list">
-            <li class="kids-sched-row">
-              <span class="meta kids-sched-agelabel">Babies – Pre-K</span>
-              <span class="body kids-sched-desc">Classes by age group with trained teachers.</span>
-            </li>
-            <li class="kids-sched-row">
-              <span class="meta kids-sched-agelabel">K – 5th</span>
-              <span class="body kids-sched-desc">Kid's Worship Hour — currently <em>Roamin' Through Romans</em>.</span>
-            </li>
-          </ul>
-        </article>
-        <article class="kids-sched-card">
-          <div class="meta kids-sched-label">Service · {svc[1]}</div>
-          <h3 class="display-s kids-sched-hour">{compactHour(svc[1])} hour</h3>
-          <ul class="kids-sched-list">
-            <li class="kids-sched-row">
-              <span class="meta kids-sched-agelabel">Babies – 5th</span>
-              <span class="body kids-sched-desc">Full classes for every age, using The Gospel Project curriculum.</span>
-            </li>
-            <li class="kids-sched-row">
-              <span class="meta kids-sched-agelabel">Parents</span>
-              <span class="body kids-sched-desc">Drop kids off, then head into the worship service together.</span>
-            </li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. Mission verse + statement (bg-2 band) — DESIGN CHANGE: verse leads in the
-       wider column, set in .serif at a larger responsive size. -->
-  <section class="kids-mission">
-    <div class="wrap">
-      <div class="kids-mission-grid">
-        <figure class="pull-quote kids-verse-fig">
-          <div class="meta kids-verse-ref">Psalm 78:6</div>
-          <blockquote class="serif kids-verse">"…that the next generation might know."</blockquote>
-        </figure>
-
-        <div>
-          <h2 class="display-m kids-mission-title">Know. Grow. Go.</h2>
-          <p class="body kids-mission-body">
-            We want kids to <strong>know</strong> the love of God in Jesus,
-            <strong>grow</strong> in love for one another, and be sent to
-            <strong>go</strong> share the love of Jesus with friends and family. Each
-            Sunday morning brings children together with trained teachers to learn
-            more about our great God.
-          </p>
+        <div class="kd-item">
+          <h3 class="kd-h">{compactHour(svc[1])} hour</h3>
+          <dl class="kd-rows">
+            <div><dt>Babies – 5th</dt><dd>Full classes for every age, using The Gospel Project curriculum.</dd></div>
+            <div><dt>Parents</dt><dd>Drop kids off, then head into the worship service together.</dd></div>
+          </dl>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 5. Image strip -->
-  <section class="kids-strip">
-    <div class="wrap">
-      <div class="kids-strip-grid">
-        <div class="ph" style="aspect-ratio: 4 / 3;"><span class="ph-label">Classroom</span></div>
-        <div class="ph" style="aspect-ratio: 4 / 3;"><span class="ph-label">Kid's worship</span></div>
-        <div class="ph" style="aspect-ratio: 4 / 3;"><span class="ph-label">Drop-off</span></div>
-      </div>
-    </div>
-  </section>
+  <!-- Mission -->
+  <SplitText id="kd-mission-title" lead="Know. Grow." accent="Go." tone="warm">
+    <p slot="serif">"…that the next generation might know." <span class="meta kd-ref">Psalm 78:6</span></p>
+    <p>
+      We want kids to <strong>know</strong> the love of God in Jesus,
+      <strong>grow</strong> in love for one another, and be sent to
+      <strong>go</strong> share the love of Jesus with friends and family. Each
+      Sunday morning brings children together with trained teachers to learn
+      more about our great God.
+    </p>
+  </SplitText>
 
-  <!-- 6. Curriculum (bordered card grid) -->
-  <section>
+  <!-- Curriculum -->
+  <section aria-labelledby="kd-curric-title">
     <div class="wrap">
-      <div class="section-head">
-        <div>
-          <h2 class="display-m kids-curric-title">Curriculum.</h2>
-        </div>
-        <p class="body right">
-          Two strong, gospel-centered tracks running in parallel — chosen so kids and
-          parents can talk through the same big story together.
-        </p>
-      </div>
-
-      <div class="kids-cardgrid">
-        <article class="kids-card">
-          <div class="meta kids-card-label">Kid's Worship · K–5th · {compactHour(svc[0])}</div>
-          <h3 class="display-s kids-card-title">Roamin' Through Romans</h3>
-          <p class="body kids-card-body">
+      <SectionIntro
+        id="kd-curric-title"
+        lead="What they’re"
+        accent="learning."
+        text="Two strong, gospel-centered tracks running in parallel — chosen so kids and parents can talk through the same big story together."
+      />
+      <div class="kd-cols">
+        <div class="kd-item">
+          <p class="kd-when">Kid's Worship · K–5th · {compactHour(svc[0])}</p>
+          <h3 class="kd-h">Roamin' Through Romans</h3>
+          <p class="kd-body">
             Kids walk through the book of Romans together — the same letter the whole
             church is preaching through this season.
           </p>
-        </article>
-        <article class="kids-card">
-          <div class="meta kids-card-label">All preschool · {compactHour(svc[0])} &nbsp;·&nbsp; All classes · {compactHour(svc[1])}</div>
-          <h3 class="display-s kids-card-title">The Gospel Project</h3>
-          <p class="body kids-card-body kids-card-body--gap">
+        </div>
+        <div class="kd-item">
+          <p class="kd-when">All preschool · {compactHour(svc[0])}, all classes · {compactHour(svc[1])}</p>
+          <h3 class="kd-h">The Gospel Project</h3>
+          <p class="kd-body">
             A weekly Bible study that helps kids dive deep into the big story of the
             Bible — God's plan to rescue his people through his Son, Jesus Christ.
+            There is a preschool track and a grade school track.
           </p>
-          {/* TODO: track links have no targets in the prototype — inert placeholders;
-              wire to the real Gospel Project track URLs once provided. */}
-          <div class="kids-track-links">
-            <span class="meta kids-track-link">Preschool track →</span>
-            <span class="meta kids-track-link">Grade school track →</span>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. Child dedication (DARK band — inverse tokens, no raw white literals) -->
-  <section class="kids-dedication">
-    <div class="wrap">
-      <div class="kids-dedication-grid">
-        <div>
-          <div class="eyebrow kids-dedication-eyebrow">Upcoming · May 10, 2026</div>
-          <h2 class="display-l kids-dedication-title">Child dedication.</h2>
-          <p class="body kids-dedication-lead">
-            On Sunday, May 10, families have the opportunity in both services to
-            dedicate their children. Email the kids team with your child's full name
-            and the service hour you'd like to attend.
-          </p>
-          <div class="kids-dedication-contact">
-            {/* TODO: UNVERIFIED church email — shown as text only, NOT a live mailto.
-                Wire to mailto:children@northwake.com once the church confirms it. */}
-            <div class="meta kids-dedication-email">children@northwake.com</div>
-          </div>
-        </div>
-
-        <div>
-          <p class="body kids-dedication-intro">
-            At North Wake we greatly value the role parents and the church body play
-            in raising children to be wholehearted followers of Christ. The public
-            dedication of children serves three purposes:
-          </p>
-
-          <div class="kids-purposes">
-            {
-              purposes.map((p) => (
-                <div class="kids-purpose">
-                  <div>
-                    <h3 class="title kids-purpose-h">{p.h}</h3>
-                    <p class="kids-purpose-b">{p.b}</p>
-                    <span class="meta kids-purpose-ref">{p.ref}</span>
-                  </div>
-                </div>
-              ))
-            }
-          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 8. Children in worship (bordered cards — reuses .kids-card*) -->
-  <section>
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <h2 class="display-m kids-worship-title">Practical help during the service.</h2>
-        </div>
-        <p class="body right">
-          Two small things that make a big difference for parents on Sunday morning.
-        </p>
-      </div>
+  <!-- Child dedication -->
+  <SplitText id="kd-ded-title" lead="Child" accent="dedication." tone="warm">
+    <p slot="serif">
+      At North Wake we greatly value the role parents and the church body play
+      in raising children to be wholehearted followers of Christ.
+    </p>
+    <p>The public dedication of children serves three purposes:</p>
+    <ul class="kd-purposes" role="list">
+      {
+        purposes.map((p) => (
+          <li>
+            <h3 class="title">{p.h}</h3>
+            <p>{p.b} <span class="kd-cite">({p.ref})</span></p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="kd-next">
+      On a dedication Sunday, families have the opportunity in both services to
+      dedicate their children. <a class="kd-link" href="#contact">Ask the church office</a> about the next date, with your
+      child's full name and the service hour you'd like to attend.
+    </p>
+  </SplitText>
 
-      <div class="kids-cardgrid">
-        <article class="kids-card">
-          <div class="meta kids-card-label">Off the worship center</div>
-          <h3 class="display-s kids-card-title">Mother's Room</h3>
-          <p class="body kids-card-body">
+  <!-- Children in worship -->
+  <section aria-labelledby="kd-help-title">
+    <div class="wrap">
+      <SectionIntro
+        id="kd-help-title"
+        lead="Practical help"
+        accent="during the service."
+        text="Two small things that make a big difference for parents on Sunday morning."
+      />
+      <div class="kd-cols">
+        <div class="kd-item">
+          <p class="kd-when">Off the worship center</p>
+          <h3 class="kd-h">Mother's Room</h3>
+          <p class="kd-body">
             A private room connected to the worship center for feeding, soothing, or
             stepping out with a fussy little one. A speaker keeps the music and message
             playing throughout.
           </p>
-        </article>
-        <article class="kids-card">
-          <div class="meta kids-card-label">On the lobby table</div>
-          <h3 class="display-s kids-card-title">Worship Guide for Kids</h3>
-          <p class="body kids-card-body">
+        </div>
+        <div class="kd-item">
+          <p class="kd-when">On the lobby table</p>
+          <h3 class="kd-h">Worship Guide for Kids</h3>
+          <p class="kd-body">
             Grab a paper guide and a pack of crayons on your way in to help your kids
             engage with the service alongside you.
           </p>
-        </article>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 9. Health & safety (bg-2 band — reuses .kids-card*, filled on the band) -->
-  <section class="kids-safety">
+  <!-- Health & safety -->
+  <section class="kd-safety" aria-labelledby="kd-safety-title">
     <div class="wrap">
-      <div class="section-head">
-        <div>
-          <h2 class="display-m kids-safety-title">Your child's safety, taken seriously.</h2>
-        </div>
-        <p class="body right">
-          We take safety and security in kids ministry seriously — for parents, for
-          kids, and for the volunteers who love them well.
-        </p>
-      </div>
-
-      <div class="kids-cardgrid">
-        <article class="kids-card">
-          <div class="meta kids-card-label">Accreditation in process</div>
-          <h3 class="display-s kids-card-title">ECAP — Evangelical Council for Abuse Prevention</h3>
-          <p class="body kids-card-body kids-card-body--gap">
+      <SectionIntro
+        id="kd-safety-title"
+        lead="Your child's safety,"
+        accent="taken seriously."
+        text="We take safety and security in kids ministry seriously — for parents, for kids, and for the volunteers who love them well."
+      />
+      <div class="kd-cols">
+        <div class="kd-item">
+          <p class="kd-when">Accreditation in process</p>
+          <h3 class="kd-h">ECAP — Evangelical Council for Abuse Prevention</h3>
+          <p class="kd-body">
             North Wake is currently in the accreditation process with ECAP. Our Child
             Safety Team oversees and supports volunteers in implementing our child
             protection policies.
           </p>
-          {/* TODO: UNVERIFIED church email — text only, no live mailto until confirmed. */}
-          <div class="meta kids-card-email">childsafety@northwake.com</div>
-        </article>
-        <article class="kids-card">
-          <div class="meta kids-card-label">Illness policy</div>
-          <h3 class="display-s kids-card-title">Stay home if&nbsp;…</h3>
-          <p class="body kids-card-body kids-card-body--gap">
+          <p class="kd-body kd-strong">childsafety@<wbr />northwake.com</p>
+        </div>
+        <div class="kd-item">
+          <p class="kd-when">Illness policy</p>
+          <h3 class="kd-h">Stay home if&nbsp;…</h3>
+          <p class="kd-body">
             Children should not be in Sunday school if they have shown any of the
             following within the previous 24 hours.
           </p>
-          <ul class="kids-illness-list">
-            {illness.map((item) => <li class="kids-illness-item">{item}</li>)}
+          <ul class="kd-illness" role="list">
+            {illness.map((item) => <li>{item}</li>)}
           </ul>
-          <p class="meta kids-illness-note">When in doubt, sit an extra week out.</p>
-        </article>
+          <p class="kd-body kd-strong">When in doubt, sit an extra week out.</p>
+        </div>
       </div>
     </div>
   </section>
-
-  <!-- 10. CTA — connect (centered wrap-narrow, mirrors students CTA) -->
-  <section>
-    <div class="wrap-narrow kids-cta">
-      <h2 class="display-l kids-cta-title">Questions? Just ask.</h2>
-      <p class="lede kids-cta-lede">
-        We'd love to help you plan your first Sunday — or answer anything about
-        classes, drop-off, or what to expect.
-      </p>
-      <div class="kids-cta-actions">
-        {/* TODO: UNVERIFIED email — inert until confirmed; then wire mailto:children@northwake.com. */}
-        <button type="button" class="btn btn-primary">Email children@northwake.com <span class="arr">→</span></button>
-        {/* TODO: placeholder — needs the real @northwakekids social URL. */}
-        <button type="button" class="btn btn-ghost">Follow @northwakekids</button>
-      </div>
-    </div>
-  </section>
-</Layout>
+</MinistryPage>
 
 <style>
-  /* Hero — "Serif on Image" pilot. Full-bleed photo + charcoal scrim + centered
-     serif headline. Media + scrim are absolutely positioned inside the relative
-     section; the .wrap-narrow inner layers above them. */
-  .kids-onimage {
-    position: relative;
-    overflow: hidden;
-  }
-  .kids-onimage-media {
-    position: absolute;
-    inset: 0;
-    background: url('/kids-hero-STOCK-PLACEHOLDER.jpg') center 30% / cover no-repeat, var(--bg-2);
-  }
-  /* CONTRAST AUDIT (2026-07-03) — the scrim + type values below were verified with
-     WCAG 2.x against worst-case pure-white photo regions. Headline clears its 3:1
-     large-text bar at every scrim stop. Lede + eyebrow render at FULL --on-image-fg
-     (no alpha) and clear 4.5:1 over real (darker-than-white) photography; against a
-     fully blown-out white region they land ~3.9–4.5:1 — accepted residual risk,
-     mitigated by the shot list's "no blown-out areas dead center" framing rule. The
-     mid-stop was raised 0.48 -> 0.58 to lift the headline over 3:1 at the band's
-     lightest point. Accent words (#e8b394 / --on-image-accent) are decorative
-     emphasis — meaning is not carried by color — and are deliberately exempt per
-     WCAG decorative-text treatment. */
-  /* DOCUMENTED page-local literal exception: charcoal photo-darkening gradient.
-     The rgba is --ink (#1a1814) at varying alpha — a real-image scrim, not a theme
-     color, so it stays a page-local literal (cf. index.astro .shero-scrim and the
-     --shadow-dropdown precedent). Deepen the mid-stop toward 0.58 if a photo is very
-     light rather than lightening the cream text. */
-  .kids-onimage-scrim {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      180deg,
-      rgba(26, 24, 20, 0.62) 0%,
-      rgba(26, 24, 20, 0.58) 50%,
-      rgba(26, 24, 20, 0.66) 100%
-    );
-  }
-  .kids-onimage-inner {
-    position: relative;
-    text-align: center;
-    padding-top: 88px;
-    padding-bottom: 88px;
-  }
-  /* Centered light eyebrow — keeps base .eyebrow typography; only color + centering
-     are overridden. Cream at 75% via color-mix (image-only). */
-  .kids-onimage-eyebrow {
-    display: flex;
-    justify-content: center;
-    color: var(--on-image-fg);
-    margin-bottom: 36px;
-  }
-
-  .kids-onimage-title {
-    font-size: clamp(38px, 5.4vw, 79px); /* 90% of the original clamp(42px, 6vw, 88px) — Community step-down, 2026-10-11 */
-    line-height: 1.05;
-    color: var(--on-image-fg);
-    margin: 0 auto;
-    max-width: 18ch;
-    text-wrap: balance;
-  }
-  /* Italic light-clay accent words. Do NOT reuse .em-accent — its dark --accent
-     (#8a4d2e) fails contrast on the darkened photo. */
-  .kids-onimage-title em {
-    font-style: italic;
-    color: var(--on-image-accent);
-  }
-  .kids-onimage-lede {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(18px, 1.8vw, 23px);
-    line-height: 1.6;
-    color: var(--on-image-fg);
-    margin: 28px auto 0;
-    max-width: 44ch;
-  }
-  .kids-onimage-actions {
-    display: flex;
-    gap: 12px;
-    justify-content: center;
-    margin-top: 36px;
-    flex-wrap: wrap;
-  }
-
-  /* Section separator — hero → 64px gap → hairline → 96px gap → schedule.
-     CANDIDATE shared "section-separator" pattern (students has a similar
-     hero→section seam); kept page-local this pass. */
-  .kids-schedule {
-    margin-top: 64px;
-    padding-top: 96px;
-    border-top: 1px solid var(--line);
-  }
-
-  /* Sunday schedule — hairline-gap card grid (same idiom as students rhythms /
-     homepage community; kept page-local, recurrence flagged for a later pass). */
-
-  .kids-sched-title {
-    max-width: 14ch;
-  }
-  /* hairline mechanism now from global .hairline-grid; only columns stay local */
-  .kids-sched-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-  .kids-sched-card {
-    background: var(--bg);
-    padding: 44px 40px 40px;
-  }
-  .kids-sched-label {
-    color: var(--accent);
-    margin-bottom: 18px;
-  }
-  .kids-sched-hour {
-    margin-bottom: 18px;
-  }
-  .kids-sched-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .kids-sched-row {
-    display: flex;
-    gap: 16px;
-    align-items: baseline;
-    border-top: 1px solid var(--line);
-    padding-top: 14px;
-  }
-  .kids-sched-agelabel {
-    color: var(--ink-3);
-    min-width: 110px;
-  }
-  .kids-sched-desc {
-    margin: 0;
-  }
-
-  /* 4. Mission verse + statement (bg-2 band) */
-  .kids-mission {
-    background: var(--bg-2);
-    padding: 96px 0;
-  }
-  /* DESIGN CHANGE: flipped from prototype's 1fr 1.3fr → verse gets the WIDER
-     (1.3fr) lead column; statement sits in the narrower 1fr column. */
-  .kids-mission-grid {
+  .kd-cols {
     display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    gap: 80px;
-    align-items: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 64px;
   }
-  .kids-verse-fig {
-    margin: 0;
+  .kd-item {
+    padding-top: 24px;
+    border-top: 1px solid var(--line-strong);
   }
-  .kids-verse-ref {
-    margin-bottom: 14px;
+  .kd-when {
+    margin: 0 0 8px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 19px;
+    line-height: 1.35;
     color: var(--accent);
   }
-  /* Scripture treatment — .serif, upright, lighter weight, larger
-     responsive size. SCRIPTURE-EXTRACTION CANDIDATE: promote .kids-verse to a
-     shared "scripture" class when the 2nd verse occurrence appears (mature/feed). */
-  .kids-verse {
-    margin: 0;
-    font-weight: 400;
-    font-size: clamp(34px, 4vw, 48px);
-    line-height: 1.3;
+  .kd-h {
+    font-size: clamp(24px, 2.2vw, 30px);
+    line-height: 1.25;
+  }
+  .kd-body {
+    margin: 10px 0 0;
+    max-width: 58ch;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+  .kd-strong {
+    font-weight: 500;
     color: var(--ink);
   }
-  .kids-mission-title {
-    max-width: 16ch;
-    margin-bottom: 24px;
+  .kd-rows {
+    margin: 12px 0 0;
   }
-  .kids-mission-body {
-    font-size: 18px;
-    line-height: 1.65;
-    color: var(--ink-2);
-    max-width: 52ch;
-  }
-
-  /* 5. Image strip */
-  .kids-strip {
-    padding: 96px 0 0;
-  }
-  .kids-strip-grid {
+  .kd-rows > div {
     display: grid;
-    grid-template-columns: 1fr 2fr 1fr;
-    gap: 16px;
+    grid-template-columns: 130px minmax(0, 1fr);
+    gap: 4px 20px;
+    padding: 14px 0;
   }
-
-  /* 6. Curriculum — bordered card grid.
-     NOTE: this bordered-card pattern recurs within kids (sections 6, 8, 9) and is a
-     candidate cross-page pattern; kept page-local (.kids-card*) for now. */
-  .kids-curric-title {
-    max-width: 14ch;
+  .kd-rows > div + div {
+    border-top: 1px solid var(--line);
   }
-  .kids-cardgrid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 32px;
-  }
-  .kids-card {
-    border: 1px solid var(--line-strong);
-    padding: 40px 36px;
-  }
-  .kids-card-label {
-    color: var(--accent);
-    margin-bottom: 14px;
-  }
-  .kids-card-title {
-    margin-bottom: 16px;
-  }
-  .kids-card-body {
-    margin: 0;
-    color: var(--ink-2);
-  }
-  .kids-card-body--gap {
-    margin-bottom: 18px;
-  }
-  .kids-track-links {
-    display: flex;
-    gap: 18px;
-    font-size: 15px; /* link row, borderline label — 15px floor at all viewports */
-  }
-  .kids-track-link {
-    color: var(--accent);
-  }
-
-  /* 7. Child dedication — DARK band, inverse semantic tokens only (no raw white). */
-  .kids-dedication {
-    background: var(--bg-inverse);
-    color: var(--ink-on-inverse);
-    padding: 96px 0;
-  }
-  .kids-dedication-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.4fr;
-    gap: 80px;
-    align-items: start;
-  }
-  .kids-dedication-eyebrow {
-    margin-bottom: 18px;
-    color: var(--ink-on-inverse-2);
-  }
-  .kids-dedication-title {
-    color: var(--ink-on-inverse);
-    margin-bottom: 24px;
-    max-width: 12ch;
-  }
-  .kids-dedication-lead {
-    color: var(--ink-on-inverse-2);
-    max-width: 38ch;
+  .kd-rows dt {
     font-size: 17px;
-    line-height: 1.65;
-  }
-  .kids-dedication-contact {
-    margin-top: 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .kids-dedication-email {
-    color: var(--accent-on-inverse);
-  }
-  .kids-dedication-intro {
-    color: var(--ink-on-inverse);
-    font-size: 17px;
-    line-height: 1.65;
-    margin-top: 0;
-  }
-  .kids-purposes {
-    margin-top: 32px;
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-  }
-  .kids-purpose {
-    border-top: 1px solid var(--line-on-inverse);
-    padding-top: 22px;
-  }
-
-  .kids-purpose-h {
-    color: var(--ink-on-inverse);
     font-weight: 500;
-    margin-top: 0;
-    margin-bottom: 8px;
+    line-height: 1.55;
   }
-  .kids-purpose-b {
-    margin: 0 0 8px;
-    color: var(--ink-on-inverse-2);
-    font-size: 16px; /* readable sentence content — 16px floor at all viewports */
-    line-height: 1.6;
-  }
-  .kids-purpose-ref {
-    color: var(--ink-on-inverse-2);
-  }
-
-  /* 8. Children in worship — reuses .kids-card* / .kids-cardgrid (no divergence) */
-  .kids-worship-title {
-    max-width: 16ch;
-  }
-
-  /* 9. Health & safety — bg-2 band; cards reuse .kids-card* but get a --bg fill
-     to stand out against the band (the only divergence from sections 6/8). */
-  .kids-safety {
-    background: var(--bg-2);
-    padding: 96px 0;
-  }
-  .kids-safety-title {
-    max-width: 16ch;
-  }
-  .kids-safety .kids-card {
-    background: var(--bg);
-  }
-  .kids-card-email {
-    color: var(--accent);
-  }
-  .kids-illness-list {
+  .kd-rows dd {
     margin: 0;
-    padding: 0;
-    list-style: none;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px 24px;
-    font-size: 16px; /* safety/list content — 16px floor at all viewports */
+    font-size: 17px;
+    line-height: 1.55;
     color: var(--ink-2);
   }
-  .kids-illness-item {
-    padding-left: 14px;
-    position: relative;
-    line-height: 1.5;
+  .kd-ref {
+    display: block;
+    margin-top: 8px;
+    font-family: var(--sans);
   }
-  .kids-illness-item::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 9px;
-    width: 6px;
-    height: 1px;
-    background: var(--accent);
+  .kd-purposes {
+    list-style: none;
+    margin: 20px 0 0;
+    padding: 0;
+    border-top: 1px solid var(--line-strong);
   }
-  .kids-illness-note {
-    color: var(--ink-3);
-    margin-top: 22px;
-    font-style: italic;
+  .kd-purposes li {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line-strong);
   }
-
-  /* 10. CTA — connect (centered, mirrors students CTA) */
-  .kids-cta {
-    text-align: center;
+  .kd-purposes h3 {
+    margin-bottom: 6px;
+    color: var(--ink);
   }
-
-  .kids-cta-title {
-    margin-bottom: 24px;
+  .kd-cite {
+    white-space: nowrap;
   }
-  .kids-cta-lede {
-    margin: 0 auto;
-    max-width: 48ch;
+  .split-body .kd-next,
+  .kd-next {
+    padding-top: 24px;
   }
-  .kids-cta-actions {
-    margin-top: 32px;
-    display: flex;
-    gap: 12px;
-    justify-content: center;
-    flex-wrap: wrap;
+  .kd-link {
+    color: var(--accent);
+    border-bottom: 1px solid currentColor;
   }
-
-  /* Mobile collapses — enhancement beyond the prototype (consistent precedent). */
-  @media (max-width: 720px) {
-    /* Serif-on-image hero — phone fit (package §8): shorter band, one-line eyebrow,
-       tightened rhythm so the hero reads as one composed unit at phone height. */
-    .kids-onimage-inner {
-      padding-top: 40px; /* tighter top so buttons clear the phone address-bar zone */
-      padding-bottom: 56px;
+  .kd-link:hover {
+    color: var(--ink);
+  }
+  .kd-safety {
+    background: var(--bg-2);
+  }
+  .kd-illness {
+    list-style: none;
+    margin: 18px 0;
+    padding: 0;
+    columns: 2;
+    column-gap: 32px;
+  }
+  .kd-illness li {
+    break-inside: avoid;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line-strong);
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  @media (max-width: 880px) {
+    .kd-cols {
+      grid-template-columns: 1fr;
+      gap: 44px;
     }
-    .kids-onimage-eyebrow {
-      display: block;
-      text-align: center;
-      font-size: 13px; /* one line at 375px */
-      margin-bottom: 20px; /* eyebrow -> headline: 36px -> 20px */
-    }
-    .kids-onimage-lede {
-      margin-top: 24px; /* headline -> lede: 28px -> 24px */
-    }
-    .kids-onimage-actions {
-      margin-top: 28px; /* lede -> buttons: 36px -> 28px */
-    }
-    .kids-sched-grid {
+  }
+  @media (max-width: 560px) {
+    .kd-rows > div {
       grid-template-columns: 1fr;
     }
-    .kids-mission-grid {
-      grid-template-columns: 1fr;
-      gap: 40px;
+    .kd-rows dt,
+    .kd-rows dd,
+    .kd-illness li {
+      font-size: 18px;
     }
-    .kids-strip-grid {
-      grid-template-columns: 1fr;
+    .kd-illness {
+      columns: 1;
     }
-    .kids-cardgrid {
-      grid-template-columns: 1fr;
-    }
-    .kids-dedication-grid {
-      grid-template-columns: 1fr;
-      gap: 40px;
-    }
-    .kids-illness-list {
-      grid-template-columns: 1fr;
-    }
-
-    /* Schedule rows: stack the age-label ABOVE its description so the text wraps
-       at full container width instead of a squeezed right column. */
-    .kids-sched-row {
-      flex-direction: column;
-      gap: 4px;
-    }
-    .kids-sched-agelabel {
-      min-width: 0; /* release the 110px column reservation once stacked */
-    }
-
   }
 </style>

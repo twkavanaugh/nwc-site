@@ -99,8 +99,15 @@ package**, and **shot list v2**.
 > buttons return. Mature Adults: the past "Tuesday, May 5" gathering and its inert RSVP/email
 > buttons were removed; questions go to the church office (UNVERIFIED, same). Photos needed for all
 > three.
-> Left to move: Students, Kids, Church Planting, International,
-> Training, Membership, What We Believe, Who Is Jesus, Visit.
+> Batch 3 = Students, Kids, Membership (all `MinistryPage`). Todd OK'd sending ministry questions
+> to the church office where no ministry email is confirmed ("yeah, lets keep moving",
+> 2026-12-16), so Students and Kids do that too; their inert email/parent-info/Instagram buttons
+> and the unverified children@ address are gone. Kids: the past May 10, 2026 child dedication
+> date was removed (add the next one when known); "Roamin' Through Romans … this season" is
+> UNVERIFIED as current; the banner is still the STOCK photo; three empty photo boxes removed.
+> Breadcrumb lost its unused `action` link.
+> Left to move: Church Planting, International,
+> Training, What We Believe, Who Is Jesus, Visit.
 > Older sections below that
 > mention mono labels, eyebrows or 700-weight headlines describe the site before this.
 
