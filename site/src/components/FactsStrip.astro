@@ -10,8 +10,9 @@ interface Props {
   facts: Fact[];
 }
 const { label, facts } = Astro.props;
-// Keep a range like "9–5" on one line (U+2060 = word joiner).
-const keepRanges = (v: string) => v.replace(/(\d)–(\d)/g, "$1\u2060–\u2060$2");
+// Line breaks: keep a range like "9–5" together (U+2060 = word joiner), and never start a
+// line with a separator dot or dash (U+00A0 = no-break space).
+const tidy = (v: string) => v.replace(/(\d)–(\d)/g, "$1\u2060–\u2060$2").replace(/ ([·—]) /g, "\u00a0$1 ");
 ---
 
 <section class="facts-sec" aria-label={label}>
@@ -21,7 +22,7 @@ const keepRanges = (v: string) => v.replace(/(\d)–(\d)/g, "$1\u2060–\u2060$2
         facts.map((f) => (
           <div class="fact">
             <dt class="meta">{f.label}</dt>
-            <dd>{keepRanges(f.value)}</dd>
+            <dd>{tidy(f.value)}</dd>
           </div>
         ))
       }

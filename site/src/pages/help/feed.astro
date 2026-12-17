@@ -1,11 +1,18 @@
 ---
-import Layout from "../../layouts/Layout.astro";
-import Breadcrumb from "../../components/Breadcrumb.astro";
+import CarePage from "../../layouts/CarePage.astro";
+import SectionIntro from "../../components/SectionIntro.astro";
 import { BUSINESS } from "../../data/business";
 
-// Feed Ministry page (/help/feed). Translated from brand/prototype/page-feed.jsx.
-// COMPLETE — all 7 sections: 1) Breadcrumb, 2) Hero, 3) Two convictions,
-// 4) How we serve (dark band), 5) Three paths, 6) Hours & Location, 7) CTA.
+// Feed Ministry page (/help/feed). Translated from brand/prototype/page-feed.jsx; CarePage
+// layout (redesign step 3). The old Hours section is now the facts strip, so opening times sit
+// right under the banner. "Building 2" is prototype text — UNVERIFIED (state doc).
+
+const facts = [
+  { label: "Every Sunday", value: "8:30–10:15 AM, year-round" },
+  { label: "1st & 3rd Saturdays", value: "8:30–10:00 AM" },
+  { label: "Where", value: "North Wake Church, Building 2" },
+  { label: "Appointment", value: "Not needed. Just stop by." },
+];
 
 const convictions = [
   {
@@ -19,75 +26,81 @@ const convictions = [
 ];
 ---
 
-<Layout
+<CarePage
   title="Feed Ministry · North Wake Church"
   description="Feed is a food pantry ministry at North Wake Church — more than groceries: community, prayer, and presence, believing God's love extends to physical, emotional, and spiritual needs."
+  trail={[{ label: "Home", href: "/" }, { label: "Help" }, { label: "Feed Ministry" }]}
+  hero={{
+    eyebrow: "Feed Ministry · Food pantry",
+    lead: "More than groceries:",
+    accent: "community, prayer,",
+    tail: " presence.",
+    lede: "Feed is a food pantry ministry at North Wake Church. We come together to find community and connection with God — believing his love extends to physical, emotional, and spiritual needs.",
+    photoNote: "Photo to come: the Feed pantry.",
+    primary: { label: "Get directions", href: BUSINESS.mapsUrl, external: true },
+    ghost: { label: "Donate or volunteer", href: "#ways-in" },
+  }}
+  facts={{ label: "Feed at a glance", items: facts }}
+  contact={{
+    lead: "We’d love to",
+    accent: "meet you.",
+    text: "Whether you need a hand or want to lend one, the door is open. Stop by any Sunday morning — no appointment, no pressure.",
+    lines: [{ value: `${BUSINESS.name}, Building 2` }],
+    details: [
+      { label: "Address", value: `${BUSINESS.streetAddress} · ${BUSINESS.city}, ${BUSINESS.state} ${BUSINESS.postalCode}` },
+    ],
+    primary: { label: "Get directions", href: BUSINESS.mapsUrl, external: true },
+  }}
 >
-  <!-- 1. Breadcrumb ("Help" has no page → non-clickable placeholder chip) -->
-  <Breadcrumb
-    trail={[{ label: "Home", href: "/" }, { label: "Help" }, { label: "Feed Ministry" }]}
-  />
-
-  <!-- 2. Hero (mirrors the students/kids hero shape) -->
-  <section class="feed-hero">
+  <!-- Three ways in -->
+  <section id="ways-in" class="feed-ways" aria-labelledby="feed-ways-title">
     <div class="wrap">
-      <div class="feed-hero-grid">
-        <div>
-          <div class="eyebrow feed-hero-eyebrow">Feed Ministry · Food pantry</div>
-          <h1 class="display-l feed-h1">
-            More than groceries: <span class="feed-accent">community, prayer,</span> presence.
-          </h1>
-          <p class="lede feed-lede">
-            Feed is a food pantry ministry at North Wake Church. We come together to
-            find community and connection with God — believing his love extends to
-            physical, emotional, and spiritual needs.
+      <SectionIntro id="feed-ways-title" lead="Three" accent="ways in." />
+      <div class="feed-paths">
+        <div class="feed-path">
+          <p class="feed-path-label">Receive</p>
+          <h3 class="title">Stop by — we want to meet you.</h3>
+          <p class="feed-path-body">
+            No matter who you are or what situation you're in, we're here to help with
+            any needs you have — food insecurity, basic necessities, or connecting you
+            to other resources.
           </p>
-          <div class="feed-hero-actions">
-            {/* TODO: no clear route in the prototype — inert placeholders; wire once
-                targets are confirmed (e.g. a visit/volunteer destination). */}
-            <button type="button" class="btn btn-primary">Stop by Feed <span class="arr">→</span></button>
-            <button type="button" class="btn btn-ghost">Volunteer</button>
-          </div>
+          <p class="feed-path-body feed-path-strong">
+            Just stop by whenever we're open. We'd love to get to know you.
+          </p>
         </div>
-        <div class="ph" style="aspect-ratio: 4 / 5;">
-          <span class="ph-label">Feed · candid</span>
+        <div class="feed-path">
+          <p class="feed-path-label">Donate</p>
+          <h3 class="title">Drop groceries in the teal box.</h3>
+          <p class="feed-path-body">
+            Grab some extra groceries when you go shopping and drop them off at the
+            teal box in the church lobby. The simplest way to support Feed every week.
+          </p>
+          <p class="feed-path-body feed-teal-note">
+            <span class="feed-teal-swatch" aria-hidden="true"></span>
+            Look for the teal box in the church lobby
+          </p>
+        </div>
+        <div class="feed-path">
+          <p class="feed-path-label">Volunteer</p>
+          <h3 class="title">Serve alongside the team.</h3>
+          <p class="feed-path-body">
+            Interested in joining the Feed team? Reach out to either of our
+            coordinators — they'll walk you through how to get started.
+          </p>
+          {/* Coordinator contacts are UNVERIFIED — no addresses, no mailto. The prototype had
+              one church address and one PERSONAL Gmail; the church must confirm/replace both. */}
+          <p class="feed-path-body feed-path-strong">Tyler and Rose. Email addresses coming soon.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. Two convictions (page-local bordered cards — NOT .kids-card; values diverge) -->
-  <section>
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <h2 class="display-m feed-convictions-title">Two convictions shape everything.</h2>
-        </div>
-        <p class="body right">
-          Poverty is much more than a monetary issue, so we don't just hand out
-          toiletries and groceries. We engage in real conversation, real prayer, and
-          real witness.
-        </p>
-      </div>
-
-      <div class="feed-convictions-grid">
-        {
-          convictions.map((c) => (
-            <div class="feed-card">
-              <h3 class="display-s feed-card-title">{c.h}</h3>
-              <p class="feed-card-body">{c.b}</p>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. How we serve (DARK band — inverse tokens, no raw white literals) -->
-  <section class="feed-serve">
-    <div class="wrap">
-      <h2 class="display-m feed-serve-title">
-        Conversation, prayer, witness — alongside the groceries.
+  <!-- How we serve -->
+  <section class="feed-serve" aria-labelledby="feed-serve-title">
+    <div class="wrap-narrow">
+      <h2 id="feed-serve-title" class="display-s">
+        Conversation, prayer, witness&nbsp;— <em class="em-accent">alongside the groceries.</em>
       </h2>
       <p class="feed-serve-body">
         We get to know people by engaging in meaningful conversations, praying for
@@ -97,406 +110,110 @@ const convictions = [
     </div>
   </section>
 
-  <!-- 5. How to engage — 3 paths (hairline-gap grid — 4th occurrence; page-local) -->
-  <section>
+  <!-- Two convictions -->
+  <section aria-labelledby="feed-why-title">
     <div class="wrap">
-      <div class="section-head">
-        <div>
-          <h2 class="display-m">Three ways in.</h2>
-        </div>
-      </div>
-
-      <div class="hairline-grid feed-paths">
-        <!-- Path 1: Receive -->
-        <div class="feed-path">
-          <div class="meta feed-path-label">Receive</div>
-          <h3 class="title feed-path-title">Stop by — we want to meet you.</h3>
-          <p class="feed-path-body">
-            No matter who you are or what situation you're in, we're here to help with
-            any needs you have — food insecurity, basic necessities, or connecting you
-            to other resources.
-          </p>
-          <p class="feed-path-body feed-path-body--strong">
-            Just stop by whenever we're open. We'd love to get to know you.
-          </p>
-        </div>
-
-        <!-- Path 2: Donate -->
-        <div class="feed-path">
-          <div class="meta feed-path-label">Donate</div>
-          <h3 class="title feed-path-title">Drop groceries in the teal box.</h3>
-          <p class="feed-path-body">
-            Grab some extra groceries when you go shopping and drop them off at the
-            teal box in the church lobby. The simplest way to support Feed every week.
-          </p>
-          <div class="feed-donate-note">
-            {/* Documented exception: the donation box is physically teal — uses
-                --raw-teal (the one sanctioned raw token, per design-tokens.md). */}
-            <span class="feed-teal-swatch" aria-hidden="true"></span>
-            Look for the teal box · church lobby
-          </div>
-        </div>
-
-        <!-- Path 3: Volunteer -->
-        <div class="feed-path">
-          <div class="meta feed-path-label">Volunteer</div>
-          <h3 class="title feed-path-title">Serve alongside the team.</h3>
-          <p class="feed-path-body">
-            Interested in joining the Feed team? Reach out to either of our
-            coordinators — they'll walk you through how to get started.
-          </p>
-          {/* TODO: coordinator contacts are UNVERIFIED — rendered inert, NO mailto.
-              Prototype had tylerp@northwake.com and a PERSONAL Gmail
-              (mccaberose6@gmail.com). Do NOT publish the personal Gmail; church must
-              confirm/replace both before any live link. */}
-          <div class="feed-volunteer-list">
-            <div class="feed-volunteer-row">
-              <span><span class="feed-volunteer-name">Tyler · </span>email pending verification</span>
-              <span class="feed-volunteer-arr" aria-hidden="true">→</span>
+      <SectionIntro
+        id="feed-why-title"
+        lead="Two convictions"
+        accent="shape everything."
+        text="Poverty is much more than a monetary issue, so we don't just hand out toiletries and groceries. We engage in real conversation, real prayer, and real witness."
+      />
+      <div class="feed-convictions">
+        {
+          convictions.map((c) => (
+            <div class="feed-conviction">
+              <h3 class="feed-conviction-h">{c.h}</h3>
+              <p class="feed-path-body">{c.b}</p>
             </div>
-            <div class="feed-volunteer-row">
-              <span><span class="feed-volunteer-name">Rose · </span>email pending verification</span>
-              <span class="feed-volunteer-arr" aria-hidden="true">→</span>
-            </div>
-          </div>
-        </div>
+          ))
+        }
       </div>
     </div>
   </section>
-
-  <!-- 6. Hours & Location (bg-2 band) -->
-  <section class="feed-hours">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <h2 class="display-m">Hours of operation.</h2>
-        </div>
-        <p class="body right">
-          Feed is open multiple times each month at North Wake Church Building 2.
-        </p>
-      </div>
-
-      <div class="feed-hours-grid">
-        <!-- Hours -->
-        <div class="feed-hours-list">
-          <div class="feed-hours-row">
-            <div class="display-s feed-hours-day">Sun</div>
-            <div>
-              <div class="title feed-hours-when">Every Sunday</div>
-              <div class="feed-hours-freq">Year-round, weekly</div>
-            </div>
-            <div class="title feed-hours-time">8:30 – 10:15 AM</div>
-          </div>
-          <div class="feed-hours-row">
-            <div class="display-s feed-hours-day">Sat</div>
-            <div>
-              <div class="title feed-hours-when">1st &amp; 3rd Saturdays</div>
-              <div class="feed-hours-freq">Twice a month</div>
-            </div>
-            <div class="title feed-hours-time">8:30 – 10:00 AM</div>
-          </div>
-        </div>
-
-        <!-- Location -->
-        <div class="feed-location">
-          <div class="ph" style="aspect-ratio: 16 / 9;">
-            <span class="ph-label">Building 2 · entrance</span>
-          </div>
-          <div class="feed-location-card">
-            <div class="meta feed-location-label">Location</div>
-            {/* Name/address from business.ts (SSOT); "Building 2" is feed-specific
-                prototype text — UNVERIFIED, flag. */}
-            <div class="title feed-location-name">{BUSINESS.name} · Building 2</div>
-            <div class="feed-location-addr">
-              {BUSINESS.streetAddress} · {BUSINESS.city}, {BUSINESS.state} {BUSINESS.postalCode}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. CTA (centered, mirrors students/kids CTA) -->
-  <section>
-    <div class="wrap-narrow feed-cta">
-      <h2 class="display-l feed-cta-title">We'd love to meet you.</h2>
-      <p class="lede feed-cta-lede">
-        Whether you need a hand or want to lend one, the door is open. Stop by any
-        Sunday morning — no appointment, no pressure.
-      </p>
-      <div class="feed-cta-actions">
-        {/* TODO: no clear route — inert placeholder (do not guess /visit). */}
-        <button type="button" class="btn btn-primary">Plan a visit to Feed <span class="arr">→</span></button>
-        {/* TODO: unverified coordinator contacts — inert (same discipline as §5). */}
-        <button type="button" class="btn btn-ghost">Email Tyler or Rose</button>
-      </div>
-    </div>
-  </section>
-</Layout>
+</CarePage>
 
 <style>
-  /* Hero */
-  .feed-hero {
-    padding: 56px 0 0;
+  .feed-ways {
+    scroll-margin-top: 80px; /* clears the sticky nav on a jump link */
   }
-  .feed-hero-grid {
-    display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    gap: 64px;
-    align-items: end;
-  }
-  .feed-hero-eyebrow {
-    margin-bottom: 28px;
-  }
-  .feed-h1 {
-    max-width: 16ch;
-  }
-  /* Non-italic accent span (no global accent-color utility; .em-accent adds italic). */
-  .feed-accent {
-    color: var(--accent);
-    font-style: italic;
-  }
-  .feed-lede {
-    margin-top: 28px;
-  }
-  .feed-hero-actions {
-    display: flex;
-    gap: 12px;
-    margin-top: 32px;
-    flex-wrap: wrap;
-  }
-
-  /* Two convictions — page-local bordered cards (diverge from .kids-card:
-     padding 36px 36px 32px, border-radius, bg-2 fill). */
-
-  .feed-convictions-title {
-    max-width: 14ch;
-  }
-  .feed-convictions-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 32px;
-  }
-  .feed-card {
-    padding: 36px 36px 32px;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-card);
-    background: var(--bg-2);
-  }
-
-  .feed-card-title {
-    margin-bottom: 16px;
-    max-width: 20ch;
-  }
-  .feed-card-body {
-    margin: 0;
-    font-size: 16px;
-    line-height: 1.6;
-    color: var(--ink-2);
-  }
-
-  /* 4. How we serve — DARK band, inverse semantic tokens only (no raw white). */
-  .feed-serve {
-    background: var(--bg-inverse);
-    color: var(--ink-on-inverse);
-  }
-
-  .feed-serve-title {
-    color: var(--ink-on-inverse);
-    max-width: 20ch;
-    margin-bottom: 28px;
-  }
-  .feed-serve-body {
-    font-size: 18px;
-    line-height: 1.6;
-    color: var(--ink-on-inverse-2);
-    max-width: 60ch;
-    margin: 0;
-  }
-
-  /* 5. How to engage — 3 paths.
-     Hairline-gap card grid — SAME idiom as homepage community / students rhythms /
-     kids schedule. 4th occurrence and the genuinely-ripe extraction candidate;
-     kept page-local this gate (extraction is a separate pass). */
-  /* hairline mechanism now from global .hairline-grid; only columns stay local */
   .feed-paths {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .feed-path {
-    background: var(--bg);
-    padding: 36px 32px 32px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    min-height: 320px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px;
   }
   .feed-path-label {
+    margin: 0 0 10px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 24px;
+    line-height: 1.3;
     color: var(--accent);
   }
-  .feed-path-title {
-    font-weight: 500;
-    font-size: 24px;
-  }
   .feed-path-body {
-    margin: 0;
-    font-size: 16px;
+    margin: 10px 0 0;
+    font-size: 17px;
     line-height: 1.6;
     color: var(--ink-2);
   }
-  .feed-path-body--strong {
+  .feed-path-strong {
     font-weight: 500;
+    color: var(--ink);
   }
-
-  /* Donate note + teal swatch. The swatch fill uses --raw-teal — the one
-     sanctioned raw-token use (a real-world object color; design-tokens.md:
-     "Feed page donation-box swatch ONLY — keep page-local"). */
-  .feed-donate-note {
-    margin-top: auto;
-    padding-top: 14px;
+  .feed-teal-note {
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 15px; /* short label row — 15px floor at all viewports */
-    color: var(--ink-3);
+    font-weight: 500;
+    color: var(--ink);
   }
+  /* --raw-teal: the one sanctioned raw token, a real-world object's color
+     (design-tokens.md: "Feed page donation-box swatch ONLY — keep page-local"). */
   .feed-teal-swatch {
-    width: 14px;
-    height: 14px;
+    flex: none;
+    width: 16px;
+    height: 16px;
     border-radius: var(--radius-sm);
     background: var(--raw-teal);
-    border: 1px solid var(--line);
-    flex: none;
   }
 
-  /* Volunteer contacts — inert placeholders (no mailto; unverified contacts). */
-  .feed-volunteer-list {
-    margin-top: auto;
-    padding-top: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .feed-volunteer-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 14px;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-card);
-    font-size: 15px; /* contact row label — 15px floor at all viewports */
-  }
-  .feed-volunteer-name {
-    color: var(--ink-3);
-  }
-  .feed-volunteer-arr {
-    color: var(--accent);
-  }
-
-  /* 6. Hours & Location — bg-2 band; bordered rows + card are feed-local variants
-     (own padding; not .kids-card). */
-  .feed-hours {
+  .feed-serve {
     background: var(--bg-2);
-  }
-  .feed-hours-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 32px;
-  }
-  .feed-hours-list {
-    border-top: 1px solid var(--line-strong);
-  }
-  .feed-hours-row {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    gap: 24px;
-    align-items: center;
-    padding: 26px 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .feed-hours-day {
-    font-weight: 500;
-    color: var(--accent);
-    min-width: 110px;
-  }
-  .feed-hours-when {
-    font-weight: 500;
-  }
-  .feed-hours-freq {
-    font-size: 15px; /* frequency label — 15px floor at all viewports */
-    color: var(--ink-3);
-    margin-top: 4px;
-  }
-  .feed-hours-time {
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
-  }
-  .feed-location {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-  .feed-location-card {
-    padding: 20px 24px;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-card);
-  }
-  .feed-location-label {
-    color: var(--accent);
-    margin-bottom: 6px;
-  }
-  .feed-location-name {
-    font-weight: 500;
-    margin-bottom: 4px;
-  }
-  .feed-location-addr {
-    font-size: 15px; /* address label — 15px floor at all viewports */
-    color: var(--ink-3);
-  }
-
-  /* 7. CTA — connect (centered, mirrors students/kids CTA) */
-  .feed-cta {
     text-align: center;
   }
-
-  .feed-cta-title {
-    margin-bottom: 24px;
-  }
-  .feed-cta-lede {
-    margin: 0 auto;
-    max-width: 48ch;
-  }
-  .feed-cta-actions {
-    margin-top: 32px;
-    display: flex;
-    gap: 12px;
-    justify-content: center;
-    flex-wrap: wrap;
+  .feed-serve-body {
+    margin: 24px auto 0;
+    max-width: 60ch;
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--ink-2);
   }
 
-  /* Mobile collapses — enhancement beyond the prototype (consistent precedent). */
-  @media (max-width: 720px) {
-    .feed-hero-grid {
+  .feed-convictions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 64px;
+  }
+  .feed-conviction {
+    padding-top: 24px;
+    border-top: 1px solid var(--line-strong);
+  }
+  .feed-conviction-h {
+    max-width: 22ch;
+    font-size: clamp(24px, 2.2vw, 30px);
+    line-height: 1.25;
+  }
+
+  @media (max-width: 880px) {
+    .feed-paths,
+    .feed-convictions {
       grid-template-columns: 1fr;
       gap: 40px;
     }
-    .feed-convictions-grid {
-      grid-template-columns: 1fr;
-    }
-    .feed-paths {
-      grid-template-columns: 1fr;
-    }
-    .feed-hours-grid {
-      grid-template-columns: 1fr;
-    }
-
-    /* Hours rows: [day | when+freq | time] 3-col grid cramps on a phone. Stack it —
-       day, then when/freq, then time — each full-width, nothing squeezed. */
-    .feed-hours-row {
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
-    .feed-hours-day {
-      min-width: 0; /* release the 110px column reservation once stacked */
+  }
+  @media (max-width: 720px) {
+    .feed-path-body {
+      font-size: 18px;
     }
   }
 </style>

@@ -1,6 +1,6 @@
 ---
 // ContactBand.astro — the dark "talk to someone" band that closes a page.
-// `lines` are the big contact lines (email, phone); `details` is an optional small list
+// `lines` are the big contact lines (email, phone, or an address with no link); `details` is an optional small list
 // for anything else (address, donations). Dark band → inverse tokens only.
 import Cta, { type CtaProps } from "./Cta.astro";
 
@@ -8,8 +8,8 @@ export interface ContactBandProps {
   id?: string; // jump-link target
   lead: string;
   accent: string;
-  text: string;
-  lines: { value: string; href: string }[];
+  text?: string;
+  lines: { value: string; href?: string }[];
   details?: { label: string; value: string; href?: string; external?: boolean }[];
   primary?: CtaProps;
 }
@@ -20,7 +20,7 @@ const { id = "contact", lead, accent, text, lines, details = [], primary } = Ast
   <div class="wrap cband-grid">
     <h2 id={`${id}-title`} class="display-s cband-h">{lead} <em>{accent}</em></h2>
     <div>
-      <p class="cband-text">{text}</p>
+      {text && <p class="cband-text">{text}</p>}
       <ul class="cband-lines" role="list">
         {
           lines.map((l) => {
@@ -28,7 +28,11 @@ const { id = "contact", lead, accent, text, lines, details = [], primary } = Ast
             const [user, domain] = l.value.split("@");
             return (
               <li>
-                <a href={l.href}>{domain ? <Fragment>{user}@<wbr />{domain}</Fragment> : l.value}</a>
+                {l.href ? (
+                  <a href={l.href}>{domain ? <Fragment>{user}@<wbr />{domain}</Fragment> : l.value}</a>
+                ) : (
+                  l.value
+                )}
               </li>
             );
           })
@@ -74,7 +78,8 @@ const { id = "contact", lead, accent, text, lines, details = [], primary } = Ast
   }
   .cband-h {
     color: var(--ink-on-inverse);
-    max-width: 16ch;
+    max-width: 18ch;
+    overflow-wrap: break-word; /* a web address in the headline */
   }
   .cband-h em {
     color: var(--accent-on-inverse);
@@ -87,12 +92,15 @@ const { id = "contact", lead, accent, text, lines, details = [], primary } = Ast
   }
   .cband-lines {
     list-style: none;
-    margin: 18px 0 0;
+    margin: 0;
     padding: 0;
     font-family: var(--serif);
     font-size: clamp(20px, 2vw, 25px);
     line-height: 1.5;
     color: var(--ink-on-inverse);
+  }
+  .cband-text + .cband-lines {
+    margin-top: 18px;
   }
   .cband a:not(.btn) {
     text-decoration: underline;

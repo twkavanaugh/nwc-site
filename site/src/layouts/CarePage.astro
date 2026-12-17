@@ -3,6 +3,8 @@
 // to do (HOPE Counseling, Care Ministry, Mercy Clinic…).
 // Order: banner → facts → how to begin (numbered steps) → everything else (slot) → contact
 // band. The steps come BEFORE the story on purpose; that is the difference from MinistryPage.
+// No steps to give (Mercy, Feed)? Leave `begin` out and put the most practical section first.
+// Named slots: "facts-note" (a line under the facts), "begin-note" (a rule under the steps).
 import Layout from "./Layout.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
 import PageHero, { type PageHeroProps } from "../components/PageHero.astro";
@@ -18,7 +20,7 @@ interface Props {
   trail: { label: string; href?: string }[];
   hero: PageHeroProps;
   facts: { label: string; items: Fact[] };
-  begin: {
+  begin?: {
     id?: string; // jump-link target
     lead: string;
     accent?: string;
@@ -30,13 +32,15 @@ interface Props {
   contact: ContactBandProps;
 }
 const { title, description, trail, hero, facts, begin, contact } = Astro.props;
-const beginId = begin.id ?? "how-to-begin";
+const beginId = begin?.id ?? "how-to-begin";
 ---
 
 <Layout title={title} description={description}>
   <Breadcrumb trail={trail} />
   <PageHero {...hero} />
   <FactsStrip label={facts.label} facts={facts.items} />
+  <slot name="facts-note" />
+  {begin && (
   <section id={beginId} class="begin" aria-labelledby={`${beginId}-title`}>
     <div class="wrap">
       <SectionIntro id={`${beginId}-title`} lead={begin.lead} accent={begin.accent} text={begin.text} />
@@ -49,8 +53,10 @@ const beginId = begin.id ?? "how-to-begin";
           </div>
         )
       }
+      <slot name="begin-note" />
     </div>
   </section>
+  )}
   <slot />
   <ContactBand {...contact} />
 </Layout>

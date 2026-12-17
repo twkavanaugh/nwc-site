@@ -82,9 +82,18 @@ package**, and **shot list v2**.
 > use it). First page on each: Grow Groups, HOPE Counseling, Mission & Vision. Breadcrumbs are
 > plain text on every page (parents without a page no longer look clickable). The other pages
 > keep `WarmBandHero` or their own hero until step 3; delete `WarmBandHero` when its last page
-> moves. Grow Groups now uses `/mission-grow.jpg`; HOPE still needs a photo. New headings from the
+> moves. Grow Groups uses `/mission-grow.jpg` as a **STAND-IN (Todd: "that is not a grow group
+> photo … keep it for now")**: REPLACE with a real group in a home; HOPE still needs a photo. New headings from the
 > approved mockup, UNVERIFIED with the church: "We'll help you find your people.", "Find a
-> group.", "Ready to talk? We're here.", "The heartbeat of North Wake". Older sections below that
+> group.", "Ready to talk? We're here.", "The heartbeat of North Wake". 
+> **STEP 3 (started 2026-12-16):** pages move over in small batches. Batch 1 = the rest of
+> Help: Care, Mercy Clinic, Feed (all `CarePage`; Mercy and Feed have no numbered steps because
+> the church has given none). Feed: the Hours section became the facts strip, its inert buttons
+> now go to directions or the "Three ways in" section, and "Building 2" is still UNVERIFIED.
+> Photos still needed: Care Team (never a recipient), Feed pantry, HOPE counseling room.
+> Left to move: Women, LILY Moms, Mature Adults, Students, Kids, Church Planting, International,
+> Training, Membership, What We Believe, Who Is Jesus, Visit.
+> Older sections below that
 > mention mono labels, eyebrows or 700-weight headlines describe the site before this.
 
 ---
