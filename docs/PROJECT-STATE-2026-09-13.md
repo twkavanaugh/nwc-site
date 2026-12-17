@@ -20,6 +20,13 @@ package**, and **shot list v2**.
 > Tips on Loving Our Neighbors → loving-our-neighbors, Testimony How-To and Domestic Abuse
 > resources → /resources), the rest (left-out and draft posts) → `/blog`. **If staff publish a
 > draft, point its old URL at the new page in that JSON.** No collisions with current routes.
+> **🟢 2026-12-17 — `/contact` page.** Generic contact page (Todd's ask): CarePage layout,
+> statement banner, facts (phone, email, address, worship — all from `business.ts`), "Looking
+> for something specific?" cards pointing at existing pages (Visit, Care, HOPE, Mercy,
+> Membership, APOC), dark contact band with directions. Linked from the footer (was an inert
+> "Contact") and the About menu ("Contact Us"). **Not on it (not provided):** office hours,
+> a contact form, staff names/emails, a prayer-request route. Also: blog card excerpts no
+> longer show Markdown escape backslashes ("Moses \doing\?").
 
 > **🟢 2026-12-17 — Blog migration, batch 3: essays + Teaching articles.** 118 posts (2008–2026):
 > 111 essays and the 7 Teaching articles (adult-discipleship lessons; author = the teacher named
@@ -1287,6 +1294,7 @@ The old WordPress site lives at `northwake.com`; `astro.config.mjs` `site` alrea
   and `/tips-on-loving-our-neighbors/`, which were blog posts. The other 8 above are old PAGES,
   not posts: still to add.)*
 ## UNVERIFIED CONTENT — confirm with church (the real launch gate)
+- **/contact (2026-12-17):** office hours aren't on the page because we don't have them. Add them (and a prayer-request route) if the church wants.
 - **Blog drafts (reproduced published text), 2026-12-17:** `meditation-for-preparation-oct-18th`
   (Karen Grubb, Oct 2026) is a full entry from Tim and Kathy Keller's *God's Wisdom for Navigating
   Life*; `gods-chosen-remnant` (Jan 2026) is "Taken from" a Tabletalk daily study. Both are
