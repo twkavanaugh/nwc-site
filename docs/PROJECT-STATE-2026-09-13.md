@@ -23,7 +23,7 @@ package**, and **shot list v2**.
 > **🟢 2026-12-17 — `/contact` page.** Generic contact page (Todd's ask): CarePage layout,
 > statement banner, facts (phone, email, address, worship — all from `business.ts`), "Looking
 > for something specific?" cards pointing at existing pages (Visit, Care, HOPE, Mercy,
-> Membership, APOC), dark contact band with directions. Linked from the footer (was an inert
+> Membership, Grow Groups), dark contact band with directions. Linked from the footer (was an inert
 > "Contact") and the About menu ("Contact Us"). **Not on it (not provided):** office hours,
 > a contact form, staff names/emails, a prayer-request route. Also: blog card excerpts no
 > longer show Markdown escape backslashes ("Moses \doing\?").
