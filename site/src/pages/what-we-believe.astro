@@ -34,7 +34,7 @@ import { BELIEFS, DOC_GROUPS, DOMESTIC_ABUSE_DOC, APOC_URL } from "../data/belie
     <div class="wrap wwb-hero-inner">
       <div class="wwb-hero-grid">
         <div>
-          <div class="eyebrow wwb-hero-eyebrow"><span class="dot"></span>About · Statement of faith</div>
+          <div class="eyebrow wwb-hero-eyebrow">About · Statement of faith</div>
           <h1 id="wwb-title" class="serif wwb-hero-title">What We <em>Believe</em></h1>
         </div>
         <p class="lede wwb-hero-lede">
@@ -56,7 +56,7 @@ import { BELIEFS, DOC_GROUPS, DOMESTIC_ABUSE_DOC, APOC_URL } from "../data/belie
                 BELIEFS.map((b, i) => (
                   <li>
                     <a href={`#${b.id}`}>
-                      <span class="mono wwb-index-num">{String(i + 1).padStart(2, "0")}</span>
+                      <span class="step-num wwb-index-num">{i + 1}</span>
                       <span class="wwb-index-label">{b.title}</span>
                     </a>
                   </li>
@@ -70,7 +70,7 @@ import { BELIEFS, DOC_GROUPS, DOMESTIC_ABUSE_DOC, APOC_URL } from "../data/belie
           {
             BELIEFS.map((b, i) => (
               <article class="wwb-art" id={b.id}>
-                <div class="serif wwb-art-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</div>
+                <div class="step-num wwb-art-num" aria-hidden="true">{i + 1}</div>
                 <div>
                   <h3 class="serif wwb-art-h">{b.title}</h3>
                   {b.paragraphs.map((p, j) =>
@@ -104,21 +104,21 @@ import { BELIEFS, DOC_GROUPS, DOMESTIC_ABUSE_DOC, APOC_URL } from "../data/belie
         {
           DOC_GROUPS.map((g) => (
             <div class="wwb-docs-card">
-              <h3 class="mono wwb-docs-label">{g.label}</h3>
+              <h3 class="meta wwb-docs-label">{g.label}</h3>
               <ul class="wwb-doc-list">
                 {g.docs.map((d) => (
                   <li>
                     {d.href ? (
                       <a class="wwb-doc" href={d.href} target="_blank" rel="noopener">
                         <span class="wwb-doc-title">{d.title}</span>
-                        <span class="mono wwb-doc-kind">{d.kind}</span>
+                        <span class="meta wwb-doc-kind">{d.kind}</span>
                         <span class="wwb-doc-arr" aria-hidden="true">↗</span>
                         <span class="sr-only">{d.kind === "PDF" ? " (PDF, opens in a new tab)" : " (opens in a new tab)"}</span>
                       </a>
                     ) : (
                       <div class="wwb-doc is-inert">
                         <span class="wwb-doc-title">{d.title}</span>
-                        <span class="mono wwb-doc-kind">Available soon</span>
+                        <span class="meta wwb-doc-kind">Available soon</span>
                       </div>
                     )}
                   </li>
@@ -139,12 +139,12 @@ import { BELIEFS, DOC_GROUPS, DOMESTIC_ABUSE_DOC, APOC_URL } from "../data/belie
         <div class="wwb-safety-body">
           <a class="wwb-doc wwb-doc-lg" href={DOMESTIC_ABUSE_DOC.href} target="_blank" rel="noopener">
             <span class="wwb-doc-title">{DOMESTIC_ABUSE_DOC.title}</span>
-            <span class="mono wwb-doc-kind">{DOMESTIC_ABUSE_DOC.kind}</span>
+            <span class="meta wwb-doc-kind">{DOMESTIC_ABUSE_DOC.kind}</span>
             <span class="wwb-doc-arr" aria-hidden="true">↗</span>
             <span class="sr-only"> (PDF, opens in a new tab)</span>
           </a>
           <div class="wwb-apoc">
-            <div class="mono wwb-apoc-label">APOC · Abuse Point of Contact</div>
+            <div class="meta wwb-apoc-label">APOC · Abuse Point of Contact</div>
             <p class="wwb-apoc-p">
               The APOC (Abuse Point of Contact) team exists to respond appropriately to any reports of harassment and abuse perpetrated by any leadership at North Wake Church.
             </p>
@@ -162,13 +162,13 @@ import { BELIEFS, DOC_GROUPS, DOMESTIC_ABUSE_DOC, APOC_URL } from "../data/belie
     <div class="wrap">
       <div class="wwb-foot">
         <div>
-          <h2 class="mono wwb-foot-label">Cooperation and Affiliation</h2>
+          <h2 class="meta wwb-foot-label">Cooperation and Affiliation</h2>
           <p class="body wwb-foot-p">
             North Wake Church is a cooperating member of the <a class="wwb-link" href="https://www.sbc.net/" target="_blank" rel="noopener">Southern Baptist Convention<span class="sr-only"> (opens in a new tab)</span></a> and North Wake Church accepts “<a class="wwb-link" href="https://bfm.sbc.net/" target="_blank" rel="noopener">The Baptist Faith and Message, 2000<span class="sr-only"> (opens in a new tab)</span></a>,” an affirmation of basic Christian beliefs, as a general statement of our faith.
           </p>
         </div>
         <div>
-          <h2 class="mono wwb-foot-label">Membership</h2>
+          <h2 class="meta wwb-foot-label">Membership</h2>
           <a class="body wwb-link" href="/about/membership">Learn more about membership at North Wake →</a>
         </div>
       </div>
@@ -233,14 +233,10 @@ import { BELIEFS, DOC_GROUPS, DOMESTIC_ABUSE_DOC, APOC_URL } from "../data/belie
     margin-bottom: 28px;
     color: var(--ink-on-inverse-2);
   }
-  .wwb-hero-eyebrow .dot {
-    background: var(--on-image-accent);
-  }
+
   .wwb-hero-title {
-    font-weight: 400;
     font-size: clamp(52px, 7.6vw, 120px);
-    line-height: 0.98;
-    letter-spacing: -0.025em;
+    line-height: 1.04;
     color: var(--ink-on-inverse);
   }
   /* Accent word: clay-600 fails on the dark scrim; on-image clay passes. */
@@ -269,10 +265,8 @@ import { BELIEFS, DOC_GROUPS, DOMESTIC_ABUSE_DOC, APOC_URL } from "../data/belie
     padding: 32px 28px 24px;
   }
   .wwb-index-h {
-    font-family: var(--display);
     font-size: clamp(30px, 3vw, 42px);
-    font-weight: 600;
-    line-height: 1.02;
+    line-height: 1.04;
     margin: 0 0 24px;
   }
   .wwb-index-list {
@@ -292,6 +286,7 @@ import { BELIEFS, DOC_GROUPS, DOMESTIC_ABUSE_DOC, APOC_URL } from "../data/belie
     text-decoration: none;
   }
   .wwb-index-num {
+    font-size: 20px;
     color: var(--accent-on-inverse);
   }
   .wwb-index-label {
@@ -318,16 +313,10 @@ import { BELIEFS, DOC_GROUPS, DOMESTIC_ABUSE_DOC, APOC_URL } from "../data/belie
     scroll-margin-top: 96px; /* anchor jumps land below the sticky nav */
   }
   .wwb-art-num {
-    font-style: italic;
-    font-size: 30px;
-    line-height: 1;
-    color: var(--accent);
   }
   .wwb-art-h {
-    font-weight: 400;
     font-size: clamp(30px, 3vw, 42px);
     line-height: 1.08;
-    letter-spacing: -0.02em;
     margin: 0 0 20px;
   }
   .wwb-art-p {
@@ -355,7 +344,6 @@ import { BELIEFS, DOC_GROUPS, DOMESTIC_ABUSE_DOC, APOC_URL } from "../data/belie
     border-bottom: 1px solid var(--line);
   }
   .wwb-docs-h {
-    font-weight: 600;
     margin: 0 0 48px;
     max-width: 16ch;
   }
@@ -391,7 +379,6 @@ import { BELIEFS, DOC_GROUPS, DOMESTIC_ABUSE_DOC, APOC_URL } from "../data/belie
     font-size: 18px;
     font-weight: 500;
     line-height: 1.4;
-    letter-spacing: -0.01em;
   }
   .wwb-doc-kind {
     white-space: nowrap;
@@ -424,7 +411,6 @@ import { BELIEFS, DOC_GROUPS, DOMESTIC_ABUSE_DOC, APOC_URL } from "../data/belie
     align-items: start;
   }
   .wwb-safety-h {
-    font-weight: 600;
     max-width: 11ch;
   }
   .wwb-safety-body {

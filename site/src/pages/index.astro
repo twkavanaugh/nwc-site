@@ -51,7 +51,7 @@ const svcTime1NoMeridiem = svcTime1.replace(/\s*(AM|PM)$/i, "");
 
       <div class="wrap-narrow shero-content">
         <div class="eyebrow fade-up shero-eyebrow">
-          <span class="dot"></span>A family of faith · <span class="shero-eyebrow-place">Wake Forest, NC</span>
+          A family of faith · <span class="shero-eyebrow-place">Wake Forest, NC</span>
         </div>
         <h1 class="serif fade-up shero-title" style="animation-delay: 60ms;">
           A place to <span class="em-accent">know</span>, <span class="em-accent">grow</span>, and <span class="em-accent">go</span> in love.
@@ -98,11 +98,11 @@ const svcTime1NoMeridiem = svcTime1.replace(/\s*(AM|PM)$/i, "");
     <div class="wrap">
       <div class="service-band">
         <div>
-          <div class="mono service-eyebrow">Sundays</div>
+          <div class="meta service-eyebrow">Sundays</div>
           <div class="display-s service-time">{svcTime1NoMeridiem} <span class="sep-dot">·</span> {svcTime2}</div>
         </div>
         <div class="service-loc">
-          <div class="mono service-eyebrow">Location</div>
+          <div class="meta service-eyebrow">Location</div>
           <div class="title service-addr">{BUSINESS.streetAddress} · {BUSINESS.city}, {BUSINESS.state}</div>
           <div class="small service-note">Free parking · Kids check-in opens 30 min before service</div>
         </div>
@@ -120,7 +120,6 @@ const svcTime1NoMeridiem = svcTime1.replace(/\s*(AM|PM)$/i, "");
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="eyebrow head-eyebrow"><span class="dot"></span>Why we exist</div>
           <h2 class="display-m mission-head">Three words help to shape what we do</h2>
         </div>
         <p class="body right">
@@ -135,11 +134,10 @@ const svcTime1NoMeridiem = svcTime1.replace(/\s*(AM|PM)$/i, "");
             { verb: "Know", headline: "the love of God in Jesus Christ.", body: "We orient every Sunday and every week around the gospel — that God meets us in Jesus, and that meeting changes everything.", img: "/mission-know.jpg", alt: "The worship band leading the congregation in song, with the lyrics on the screen above" },
             { verb: "Grow", headline: "in love for one another.", body: "We don't grow in isolation. In Grow Groups, classes, and shared meals, we open Scripture, pray honestly, and bear each other's burdens.", img: "/mission-grow.jpg", alt: "A father carrying his young son on his shoulders at a Grow Groups gathering", focus: "right" },
             { verb: "Go", headline: "in love to reach our neighbors near and far.", body: "From Wake Forest to the nations, we send and serve — through local outreach, mercy ministry, and global missions.", img: "/mission-go.jpg", alt: "The Wake Forest town clock downtown at dusk", focus: "right" },
-          ].map((it, i) => (
+          ].map((it) => (
             <article class="mission-item">
               <img class:list={["mission-photo", it.focus && `mission-photo--focus-${it.focus}`]} src={it.img} alt={it.alt} loading="lazy" />
               <div class="mission-num-row">
-                <span class="mono mission-num">0{i + 1}</span>
                 <span class="display-s mission-verb">{it.verb}</span>
               </div>
               <h3 class="title mission-headline">{it.headline}</h3>
@@ -156,7 +154,6 @@ const svcTime1NoMeridiem = svcTime1.replace(/\s*(AM|PM)$/i, "");
     <div class="wrap">
       <div class="visit-grid">
         <div class="visit-aside">
-          <div class="eyebrow head-eyebrow"><span class="dot"></span>Plan a visit</div>
           <h2 class="display-m visit-title">What to expect on Sunday.</h2>
           <p class="lede visit-lede">
             Walking into a new church can feel like a lot. Here's exactly what your
@@ -179,13 +176,13 @@ const svcTime1NoMeridiem = svcTime1.replace(/\s*(AM|PM)$/i, "");
         <div>
           {
             [
-              { k: "01", h: "Come as you are", b: "Jeans, a suit, somewhere in between — we don't dress to impress, we come to worship." },
-              { k: "02", h: "Find a friendly face", b: "Grab a coffee at the Welcome Wall. Our team is there to help you find your seat (and your people)." },
-              { k: "03", h: "Worship together", b: "Songs, prayer, and a sermon that takes the Bible seriously and your questions seriously, too." },
-              { k: "04", h: "Kids are well cared for", b: "Safe, joyful, gospel-centered programming for birth through 5th grade in both services." },
+              { k: "1", h: "Come as you are", b: "Jeans, a suit, somewhere in between — we don't dress to impress, we come to worship." },
+              { k: "2", h: "Find a friendly face", b: "Grab a coffee at the Welcome Wall. Our team is there to help you find your seat (and your people)." },
+              { k: "3", h: "Worship together", b: "Songs, prayer, and a sermon that takes the Bible seriously and your questions seriously, too." },
+              { k: "4", h: "Kids are well cared for", b: "Safe, joyful, gospel-centered programming for birth through 5th grade in both services." },
             ].map((p) => (
               <div class="visit-point">
-                <span class="mono visit-k">{p.k}</span>
+                <span class="step-num visit-k">{p.k}</span>
                 <div>
                   <h3 class="display-s visit-h">{p.h}</h3>
                   <p class="body visit-b">{p.b}</p>
@@ -203,7 +200,6 @@ const svcTime1NoMeridiem = svcTime1.replace(/\s*(AM|PM)$/i, "");
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="eyebrow head-eyebrow"><span class="dot"></span>Find community</div>
           <h2 class="display-m community-head">North Wake is a people, not a building.</h2>
         </div>
         <p class="body right">
@@ -223,7 +219,7 @@ const svcTime1NoMeridiem = svcTime1.replace(/\s*(AM|PM)$/i, "");
             { name: "Men", meta: "Breakfast · book studies", body: "Men sharpening men — meeting over coffee and Scripture to grow into faithful husbands, fathers, and friends.", href: "/community/men" },
           ].map((g) => (
             <a class="community-card" href={g.href}>
-              <div class="mono community-meta">{g.meta}</div>
+              <div class="meta community-meta">{g.meta}</div>
               <h3 class="display-s community-name">{g.name}</h3>
               <p class="body community-body">{g.body}</p>
               <div class="community-cta">
@@ -246,7 +242,6 @@ const svcTime1NoMeridiem = svcTime1.replace(/\s*(AM|PM)$/i, "");
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="eyebrow head-eyebrow"><span class="dot"></span>Now teaching</div>
           <h2 class="display-m latest-head">Our Current Study Series:</h2>
         </div>
         <p class="body right">
@@ -265,14 +260,14 @@ const svcTime1NoMeridiem = svcTime1.replace(/\s*(AM|PM)$/i, "");
           />
         </div>
         <div class="sermon-body">
-          <div class="mono sermon-kicker">
+          <div class="meta sermon-kicker">
             Current series{currentSeries.season?.trim() && ` · ${currentSeries.season.trim()}`}
           </div>
           <h3 class="display-m sermon-title">{currentSeries.title}</h3>
           {currentSeries.subtitle?.trim() && <p class="sermon-sub">{currentSeries.subtitle}</p>}
           {currentSeries.description?.trim() && <p class="body sermon-lede">{currentSeries.description}</p>}
           <div class="sermon-foot">
-            <span class="mono sermon-listen">Listen to the latest message →</span>
+            <span class="meta sermon-listen">Listen to the latest message →</span>
             {/* Card-level link already targets /sermons; this is a styled span,
                 not a nested anchor (invalid HTML). */}
             <span class="btn btn-ghost">Sermon archive</span>
@@ -287,7 +282,6 @@ const svcTime1NoMeridiem = svcTime1.replace(/\s*(AM|PM)$/i, "");
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="eyebrow head-eyebrow care-eyebrow"><span class="dot"></span>Find help</div>
           <h2 class="display-m care-title">When life is hard, you don't walk alone.</h2>
         </div>
         <p class="body right care-note">
@@ -305,7 +299,7 @@ const svcTime1NoMeridiem = svcTime1.replace(/\s*(AM|PM)$/i, "");
             { name: "Care Ministry", tag: "Care", body: "Meals, visits, and presence for members walking through illness, grief, and hard seasons.", href: "/help/care" },
           ].map((c) => (
             <a class="care-card" href={c.href}>
-              <span class="mono care-tag">{c.tag}</span>
+              <span class="meta care-tag">{c.tag}</span>
               <h3 class="title care-name">{c.name}</h3>
               <p class="small care-body">{c.body}</p>
               <div class="care-cta">
@@ -324,7 +318,6 @@ const svcTime1NoMeridiem = svcTime1.replace(/\s*(AM|PM)$/i, "");
     <div class="wrap">
       <div class="events-grid">
         <div>
-          <div class="eyebrow head-eyebrow"><span class="dot"></span>What's next</div>
           <h2 class="display-m events-title">Events.</h2>
           <div class="events-list">
             {
@@ -335,7 +328,7 @@ const svcTime1NoMeridiem = svcTime1.replace(/\s*(AM|PM)$/i, "");
                   <a class="row-link event-row" href={`/events/${e.id}`}>
                     <div class="event-left">
                       <div class="event-date">
-                        <div class="mono event-month">{formatMonth(e.data.startDate)}</div>
+                        <div class="meta event-month">{formatMonth(e.data.startDate)}</div>
                         <div class="display-s event-day">{formatDay(e.data.startDate)}</div>
                       </div>
                       <div>
@@ -360,7 +353,7 @@ const svcTime1NoMeridiem = svcTime1.replace(/\s*(AM|PM)$/i, "");
         </div>
 
         <aside class="jesus-aside">
-          <div class="eyebrow head-eyebrow jesus-eyebrow"><span class="dot"></span>Curious about faith?</div>
+          <div class="eyebrow head-eyebrow jesus-eyebrow">Curious about faith?</div>
           <h3 class="display-m jesus-title">Who is Jesus?</h3>
           <p class="body jesus-body">
             Maybe you're not a Christian. Maybe you used to be. Maybe you've never
@@ -450,14 +443,10 @@ const svcTime1NoMeridiem = svcTime1.replace(/\s*(AM|PM)$/i, "");
   .shero-eyebrow-place {
     white-space: nowrap;
   }
-  .shero-eyebrow .dot {
-    background: var(--on-image-accent);
-  }
+
   .shero-title {
-    font-weight: 400;
     font-size: clamp(46px, 7.5vw, 120px);
-    line-height: 1.02;
-    letter-spacing: -0.02em;
+    line-height: 1.04;
     color: var(--ink-on-inverse);
     margin: 0;
     max-width: 16ch;
@@ -466,6 +455,7 @@ const svcTime1NoMeridiem = svcTime1.replace(/\s*(AM|PM)$/i, "");
   /* Accent words: clay-600 fails on the dark scrim; on-image clay passes. */
   .shero-title .em-accent {
     color: var(--on-image-accent);
+    font-style: italic;
   }
   .shero-lede {
     font-weight: 400;
@@ -502,7 +492,6 @@ const svcTime1NoMeridiem = svcTime1.replace(/\s*(AM|PM)$/i, "");
     font-weight: 400;
     font-size: clamp(24px, 3vw, 38px);
     line-height: 1.35;
-    letter-spacing: -0.015em;
     color: var(--ink);
     max-width: 24ch;
     margin: 0 auto;
@@ -535,10 +524,7 @@ const svcTime1NoMeridiem = svcTime1.replace(/\s*(AM|PM)$/i, "");
     top: 18px;
     right: 22px;
     z-index: 2;
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    font-size: 14px;
     color: var(--ink-3);
     background: color-mix(in srgb, var(--bg) 90%, transparent);
     border: 1px solid var(--line);
@@ -566,9 +552,7 @@ const svcTime1NoMeridiem = svcTime1.replace(/\s*(AM|PM)$/i, "");
       padding: 24px 22px 20px;
     }
     /* Phone eyebrow — same fix as the kids hero (hero-pilot mobile pass): drop
-       flex-centering back to inline/block flow so the accent dot stays attached
-       to the first word instead of orphaning onto its own line, and ease the
-       size/tracking down slightly (eyebrows are micro-type, exempt from the 16px
+       flex-centering back to inline/block flow and ease the size down slightly (eyebrows are micro-type, exempt from the 16px
        floor) so the label fits and any wrap is the clean post-"·" break. */
     .shero-content {
       padding-top: 72px;
@@ -576,8 +560,7 @@ const svcTime1NoMeridiem = svcTime1.replace(/\s*(AM|PM)$/i, "");
     .shero-eyebrow {
       display: block;
       text-align: center;
-      font-size: 12px;
-      letter-spacing: 0.14em;
+      font-size: 13px; /* one line at 375px */
     }
   }
 
@@ -625,20 +608,9 @@ const svcTime1NoMeridiem = svcTime1.replace(/\s*(AM|PM)$/i, "");
     }
   }
 
-  /* ----------------------- SHARED: eyebrow dot + placeholder ---------------- */
-  /* Section eyebrow + its accent dot (global .eyebrow .dot only sets color). */
+  /* ----------------------- SHARED: eyebrow + placeholder ---------------- */
   .head-eyebrow {
     margin-bottom: 18px;
-    color: var(--ink-3);
-  }
-  .head-eyebrow .dot {
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent);
-    margin-right: 10px;
-    transform: translateY(-2px);
   }
 
   /* .ph / .ph-label / .ph-dark moved to global.css (shared across pages). */
@@ -678,12 +650,11 @@ const svcTime1NoMeridiem = svcTime1.replace(/\s*(AM|PM)$/i, "");
     align-items: baseline;
     gap: 14px;
   }
-  .mission-num {
-    color: var(--accent);
-  }
+
   .mission-verb {
     color: var(--accent);
-    font-weight: 600;
+    font-style: italic;
+    font-weight: 400;
   }
   .mission-headline {
     max-width: 20ch;
@@ -743,7 +714,6 @@ const svcTime1NoMeridiem = svcTime1.replace(/\s*(AM|PM)$/i, "");
     padding-top: 4px;
   }
   .visit-h {
-    font-weight: 500;
     margin-bottom: 12px;
   }
   .visit-b {
@@ -784,9 +754,7 @@ const svcTime1NoMeridiem = svcTime1.replace(/\s*(AM|PM)$/i, "");
   .community-meta {
     color: var(--ink-3);
   }
-  .community-name {
-    font-weight: 500;
-  }
+
   .community-body {
     margin: 0;
     color: var(--ink-3);
@@ -858,7 +826,6 @@ const svcTime1NoMeridiem = svcTime1.replace(/\s*(AM|PM)$/i, "");
     font-family: var(--display);
     font-size: 56px;
     font-weight: 500;
-    letter-spacing: -0.04em;
     color: var(--ink);
     line-height: 0.95;
     text-align: center;
@@ -917,9 +884,7 @@ const svcTime1NoMeridiem = svcTime1.replace(/\s*(AM|PM)$/i, "");
     background: var(--bg-inverse);
     color: var(--ink-on-inverse);
   }
-  .care-eyebrow {
-    color: var(--ink-on-inverse-2);
-  }
+
   .care-title {
     max-width: 16ch;
   }

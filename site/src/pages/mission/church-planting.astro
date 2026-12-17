@@ -90,14 +90,12 @@ const engage = [
     <div class="wrap">
       <div class="cp-two">
         <article class="cp-reality">
-          <div class="cp-reality-num" aria-hidden="true">01</div>
           <h2 class="display-s cp-reality-h">Our heritage</h2>
           <p class="body cp-reality-body">
             First, we as a church family were planted in Wake Forest in the early ’90s by another older and more established church. Our very history and heritage depends on the courage of Providence Church (Raleigh NC) to take the risk of starting a new fellowship in an area that needed one.
           </p>
         </article>
         <article class="cp-reality">
-          <div class="cp-reality-num" aria-hidden="true">02</div>
           <h2 class="display-s cp-reality-h">Our conviction</h2>
           <p class="body cp-reality-body">
             Second, we believe this is the burden and responsibility of vibrant churches; to expand Christ’s kingdom into places where God is working.
@@ -118,7 +116,6 @@ const engage = [
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="eyebrow cp-eyebrow"><span class="dot"></span>The churches</div>
           <h2 id="cp-churches-title" class="display-m cp-churches-h2">Churches we’ve planted and partner with.</h2>
         </div>
         <p class="body right">We could identify those remaining churches into a couple of categories.</p>
@@ -127,7 +124,7 @@ const engage = [
         {
           lists.map((l) => (
             <div class="cp-list">
-              <div class="mono cp-list-kicker">{l.kicker}</div>
+              <div class="meta cp-list-kicker">{l.kicker}</div>
               <h3 class="display-s cp-list-h">{l.title}</h3>
               <p class="body cp-list-def">{l.def}</p>
               <ul class="cp-list-items">
@@ -164,7 +161,7 @@ const engage = [
   <!-- 5. Kingdom work — the page's one serif moment -->
   <section class="cp-kingdom" aria-label="Kingdom work">
     <div class="wrap-narrow">
-      <div class="eyebrow cp-kingdom-eyebrow"><span class="dot"></span>Kingdom work</div>
+      <div class="eyebrow cp-kingdom-eyebrow">Kingdom work</div>
       <p class="cp-kingdom-statement">
         We believe that church planting is kingdom work, that collaborates with healthy planters, churches, and organizations to advance <em>Christ’s mission to reach all people everywhere.</em>
       </p>
@@ -176,7 +173,7 @@ const engage = [
     <div class="wrap">
       <div class="cp-engage">
         <div>
-          <h2 class="eyebrow cp-eyebrow" id="cp-engage-title"><span class="dot"></span>How we engage</h2>
+          <h2 class="eyebrow cp-eyebrow" id="cp-engage-title">How we engage</h2>
           <p class="lede cp-engage-lede">
             We continue to engage in church planting through celebrating our self sustaining churches, supporting our church planting partners, and developing new church planting endeavors. We do this through diligent prayer, generous investment, and ongoing development of the next generation of church planters.
           </p>
@@ -185,7 +182,7 @@ const engage = [
           {
             engage.map((c) => (
               <li class={`cp-cell${c.kind === "how" ? " is-how" : ""}`}>
-                <div class="mono cp-cell-label">{c.label}</div>
+                <div class="meta cp-cell-label">{c.label}</div>
                 <div class="cp-cell-title">{c.title}</div>
                 {c.body && <div class="body cp-cell-body">{c.body}</div>}
               </li>
@@ -213,14 +210,7 @@ const engage = [
     border-top: 2px solid var(--ink);
     padding-top: 28px;
   }
-  .cp-reality-num {
-    font-size: clamp(56px, 6vw, 88px);
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 0.9;
-    color: var(--accent);
-    margin-bottom: 20px;
-  }
+
   .cp-reality-h {
     margin-bottom: 20px;
   }
@@ -244,10 +234,7 @@ const engage = [
     padding: 56px 56px 60px;
   }
   .cp-bridge-label {
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 14px;
     color: var(--accent-on-inverse);
     padding-top: 10px;
   }
@@ -256,7 +243,6 @@ const engage = [
     font-size: clamp(24px, 2.4vw, 34px);
     font-weight: 500;
     line-height: 1.3;
-    letter-spacing: -0.018em;
     text-wrap: pretty;
   }
   .cp-bridge-accent {
@@ -290,7 +276,6 @@ const engage = [
     margin-bottom: 14px;
   }
   .cp-list-h {
-    font-weight: 600;
     margin-bottom: 12px;
   }
   .cp-list-def {
@@ -317,7 +302,6 @@ const engage = [
   .cp-church-name {
     font-size: 20px;
     font-weight: 600;
-    letter-spacing: -0.012em;
     line-height: 1.3;
     display: inline-flex;
     align-items: flex-start; /* icon aligns with the FIRST line if a long name wraps */
@@ -392,7 +376,6 @@ const engage = [
     font-weight: 400;
     font-size: clamp(28px, 3.4vw, 46px);
     line-height: 1.25;
-    letter-spacing: -0.015em;
     color: var(--ink);
     text-wrap: balance;
   }
@@ -444,7 +427,6 @@ const engage = [
   .cp-cell-title {
     font-size: 20px;
     font-weight: 600;
-    letter-spacing: -0.012em;
     line-height: 1.25;
   }
   .cp-cell-body {

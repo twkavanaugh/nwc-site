@@ -53,7 +53,7 @@ const h1Class =
 <section class="warm-band" aria-labelledby={titleId}>
   <div class="warm-band-grid">
     <div class="warm-band-text">
-      <div class="eyebrow warm-band-eyebrow"><span class="dot"></span>{eyebrow}</div>
+      <div class="eyebrow warm-band-eyebrow">{eyebrow}</div>
       <h1 id={titleId} class={h1Class}>
         {headlineLead} <span class="warm-band-accent">{headlineAccent}</span>{headlineTail}
       </h1>
@@ -145,6 +145,7 @@ const h1Class =
   }
   .warm-band-accent {
     color: var(--accent);
+    font-style: italic;
   }
   .warm-band-lede {
     margin-top: 32px;

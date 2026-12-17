@@ -98,39 +98,38 @@ Semantic token→ RawRole--on-image-fg--raw-sand-50cream headline / lede / butto
 
 Families
 
-Semantic tokenValueRole--display"Inter Tight", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serifheadings, display sizes--sans"Inter Tight", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serifbody, UI--mono"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospaceeyebrows, mono labels--serif"Newsreader", Georgia, "Times New Roman", serifscripture serif — reverent/devotional accent face; italic used for scripture-adjacent and devotional emphasis
+Semantic tokenValueRole--display"Newsreader", Georgia, "Times New Roman", serifheadlines, display sizes--sans"Inter Tight", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serifbody, UI, small headings, labels--serif"Newsreader", Georgia, "Times New Roman", serifserif text that is not a headline: scripture, quotes, devotional copy, step numerals
 
 
-Display = Inter Tight at 700 (heaviest available). Inter Tight tops out at 700;
-there is no 800/900. The prototype shipped display at weight 600 — this project
-steps it up to 700 for a heavier, more confident heading. Body stays 400/500.
-Söhne was considered and rejected (commercial, can't be self-hosted free).
+Display = Newsreader at 500 (changed 2026-12-16, redesign step 1). This REVERSES the
+earlier decision to set display in Inter Tight 700: the site was speaking in two voices
+(literary serif on the homepage hero and Who is Jesus, heavy startup sans everywhere
+else), and the serif is the one that sounds like this church. Headlines may carry one
+short italic phrase in the accent color. Inter Tight keeps body, nav, buttons, small
+headings (.title) and labels, at 400/500/600. Nothing uses 700.
 
-Both faces self-hosted via @fontsource — no Google Fonts CDN (the prototype's
-<link> to fonts.googleapis.com is prototype-only and gets dropped). Packages:
-@fontsource-variable/inter-tight (or static weights 400/500/700) and
-@fontsource/jetbrains-mono (400/500).
+--display and --serif hold the same stack today but are separate roles: headlines use
+--display, so they can change without touching scripture and quotes.
 
-Newsreader is the SCRIPTURE SERIF — a deliberate 3rd brand font (token
---serif) for reverent/devotional accents, NOT a one-off. Variable, weight
-axis 200–800, BOTH upright and italic (italic is used for scripture-adjacent and
-devotional emphasis). Self-hosted via @fontsource-variable/newsreader (latin +
-latin-ext, wght + wght-italic axes); family aliased to "Newsreader" in
-global.css, same pattern as Inter Tight / JetBrains Mono.
+Newsreader is self-hosted via @fontsource-variable/newsreader (latin + latin-ext, upright
++ italic), aliased to "Newsreader" in global.css. Use the "opsz" files: they carry the
+optical-size axis as well as weight, so large headlines get the finer display cut.
+Inter Tight is self-hosted via @fontsource-variable/inter-tight. No Google Fonts CDN.
 
+The monospace font (JetBrains Mono, --mono) was RETIRED 2026-12-16. Don't bring it back.
 
+Type scale
 
-Weights used
+Classfontfont-sizeline-heightweightletter-spacing.display-xldisplayclamp(56px, 9vw, 156px)1.02500-0.015em.display-ldisplayclamp(44px, 6.4vw, 104px)1.04500-0.015em.display-mdisplayclamp(36px, 4.8vw, 72px)1.08500-0.01em.display-sdisplayclamp(28px, 3.4vw, 48px)1.12500-0.01em.titlesans22px1.5600normal.ledesansclamp(18px, 1.6vw, 22px)1.5400-0.005em.bodysans16px1.6400—.smallsans14px1.55——.metasans14px1.5400normal.eyebrowsans15px1.55000.08em, uppercase, accent.step-numserif italic30px1400normal, accent
 
-Inter Tight: 400, 500, 700 (700 = display). JetBrains Mono: 400, 500.
-
-Type scale (exact, from prototype — display weights bumped 600 → 700)
-
-Classfont-sizeline-heightweightletter-spacing.display-xlclamp(56px, 9vw, 156px)0.95700-0.035em.display-lclamp(44px, 6.4vw, 104px)0.98700-0.03em.display-mclamp(36px, 4.8vw, 72px)1.02700-0.025em.display-sclamp(28px, 3.4vw, 48px)1.05700-0.02em.title22px(default 1.5)600-0.012em.ledeclamp(18px, 1.6vw, 22px)1.5400-0.005em.body16px1.6400—.small14px1.55——.mono12px——0.04em, uppercase.eyebrow12px—6000.18em, uppercase
-
-Base h1–h4 weight was 600 in prototype; display classes override to 700. .title
-stays 600. Base body: line-height 1.5, letter-spacing -0.005em,
+Base h1–h4: --display, 500, line-height 1.1, letter-spacing -0.01em, text-wrap balance.
+Pages should NOT set font-family, font-weight or letter-spacing on headlines; set size and
+measure only. Base body: line-height 1.5, letter-spacing -0.005em,
 font-feature-settings: "ss01","cv11".
+
+Labels and numerals: a page gets one .eyebrow, above its h1. A section gets one only when
+it says something the headline doesn't, or when the section has no headline. Number a list
+only when the order matters, as plain 1, 2, 3 (.step-num), never 01, 02, 03.
 
 Type minimums (POLICY)
 
@@ -139,9 +138,9 @@ floor of 16px at EVERY viewport (not a mobile-only bump). Borderline label-ish r
 (e.g. short contact/link rows) may sit at 15px, but nothing readable-as-prose goes
 below 16px on any screen.
 
-Mono labels / eyebrows / captions (.mono, .eyebrow, .small, .ph-label) are aesthetic
-micro-typography and MAY sit below the 16px floor (current: 12px desktop / 14px
-mobile for mono+eyebrow; .small 14/15). The one hard rule: such micro-type must
+Small labels / eyebrows / captions (.meta, .eyebrow, .small, .ph-label) are aesthetic
+micro-typography and MAY sit below the 16px floor (current: .meta 14px; .eyebrow 15px
+desktop / 14px mobile; .small 14/15). The one hard rule: such micro-type must
 NEVER carry information that exists nowhere else — if a label is the sole carrier of
 meaning, it is content and takes the 16px floor.
 

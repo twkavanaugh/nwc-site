@@ -53,7 +53,7 @@ const steps = [
     <div class="wrap">
       <div class="care-hero-grid">
         <div>
-          <div class="eyebrow care-hero-eyebrow"><span class="dot"></span>North Wake Care Team · Emergency financial assistance</div>
+          <div class="eyebrow care-hero-eyebrow">North Wake Care Team · Emergency financial assistance</div>
           <h1 id="care-title" class="display-l care-h1">
             Demonstrating love for our neighbors in <span class="care-accent">Wake Forest.</span>
           </h1>
@@ -79,7 +79,7 @@ const steps = [
         {
           facts.map((f) => (
             <div class="care-fact">
-              <dt class="mono">{f.l}</dt>
+              <dt class="meta">{f.l}</dt>
               <dd>{f.v}</dd>
             </div>
           ))
@@ -93,18 +93,17 @@ const steps = [
     <div class="wrap">
       <div class="care-heart">
         <div>
-          <div class="eyebrow care-eyebrow"><span class="dot"></span>Our heart</div>
           <h2 id="care-heart-title" class="display-m care-heart-h2">Tangible help. <span class="care-accent">Lasting hope.</span></h2>
         </div>
         <div class="care-heart-stack">
           <div class="care-heart-item">
-            <div class="mono care-heart-label">For physical needs</div>
+            <div class="meta care-heart-label">For physical needs</div>
             <p class="body care-heart-body">
               These funds, collected from North Wake Church, are intended to tangibly show recipients God's great love for every individual through assistance from the local church.
             </p>
           </div>
           <div class="care-heart-item">
-            <div class="mono care-heart-label">Beyond physical needs</div>
+            <div class="meta care-heart-label">Beyond physical needs</div>
             <p class="care-heart-serif">
               Beyond caring for physical needs, our great desire is that everyone would hear of their profound need for <em>Jesus Christ</em> while receiving prayer from team members.
             </p>
@@ -119,7 +118,7 @@ const steps = [
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="eyebrow care-eyebrow"><span class="dot"></span>How to apply</div>
+          <div class="eyebrow care-eyebrow">How to apply</div>
           <h2 id="care-apply-title" class="display-m care-apply-h2">Three steps, in person.</h2>
         </div>
       </div>
@@ -127,7 +126,7 @@ const steps = [
         {
           steps.map((s, i) => (
             <li class="care-step">
-              <div class="care-step-num" aria-hidden="true">0{i + 1}</div>
+              <div class="step-num care-step-num" aria-hidden="true">{i + 1}</div>
               <h3 class="title care-step-h">{s.t}</h3>
               <p class="body care-step-body">{s.b}</p>
             </li>
@@ -136,7 +135,7 @@ const steps = [
       </ol>
       <!-- The one eligibility rule a reader must not miss → full-strength ink. -->
       <div class="care-note" role="note">
-        <div class="mono care-note-label">Please note</div>
+        <div class="meta care-note-label">Please note</div>
         <p class="body care-note-body">
           Applicants who received funding from North Wake in the last 12 months must wait to reapply until that 12-month period has passed.
         </p>
@@ -149,13 +148,13 @@ const steps = [
     <div class="wrap">
       <div class="care-where">
         <div>
-          <div class="eyebrow care-where-eyebrow"><span class="dot"></span>Where to apply</div>
+          <div class="eyebrow care-where-eyebrow">Where to apply</div>
           <h2 id="care-where-title" class="display-l care-where-h2">
             Church office reception desk, <span class="care-where-accent">Building Five.</span>
           </h2>
         </div>
         <div class="care-where-addr">
-          <div class="mono care-where-label">Address</div>
+          <div class="meta care-where-label">Address</div>
           <address>{BUSINESS.streetAddress}<br />{BUSINESS.city}, {BUSINESS.state}</address>
           <a class="btn btn-accent" href={BUSINESS.mapsUrl} target="_blank" rel="noopener">
             Get directions <span class="arr" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>
@@ -184,6 +183,7 @@ const steps = [
   }
   .care-accent {
     color: var(--accent);
+    font-style: italic;
   }
 
   /* 2 · Hero — values mirror help/feed.astro (.feed-hero*) so the Help pages match. */
@@ -239,7 +239,6 @@ const steps = [
     margin: 0;
     font-size: 20px;
     font-weight: 500;
-    letter-spacing: -0.012em;
     line-height: 1.3;
   }
 
@@ -281,7 +280,6 @@ const steps = [
     font-family: var(--serif);
     font-size: clamp(22px, 2.2vw, 30px);
     line-height: 1.35;
-    letter-spacing: -0.01em;
     color: var(--ink);
     max-width: 40ch;
   }
@@ -315,11 +313,6 @@ const steps = [
     padding: 36px 32px 40px;
   }
   .care-step-num {
-    font-size: clamp(44px, 4.4vw, 64px);
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 0.9;
-    color: var(--accent);
     margin-bottom: 20px;
   }
   .care-step-h {
@@ -364,14 +357,13 @@ const steps = [
     margin-bottom: 24px;
     color: var(--ink-on-inverse-2);
   }
-  .care-where-eyebrow .dot {
-    background: var(--accent-on-inverse);
-  }
+
   .care-where-h2 {
     max-width: 14ch;
   }
   .care-where-accent {
     color: var(--accent-on-inverse);
+    font-style: italic;
   }
   .care-where-addr {
     border-top: 1px solid var(--line-on-inverse-strong);
@@ -385,7 +377,6 @@ const steps = [
     font-style: normal;
     font-size: 22px;
     font-weight: 500;
-    letter-spacing: -0.012em;
     line-height: 1.35;
     margin-bottom: 28px;
   }

@@ -81,7 +81,7 @@ const cards = [
     <div class="wrap">
       <div class="mh-hero-grid">
         <div>
-          <div class="eyebrow mh-hero-eyebrow"><span class="dot"></span>{MERCY.name}</div>
+          <div class="eyebrow mh-hero-eyebrow">{MERCY.name}</div>
           <h1 id="mh-title" class="display-l mh-h1">
             Free medical and dental care for <span class="mh-accent">our neighbors in need.</span>
           </h1>
@@ -119,7 +119,7 @@ const cards = [
         {
           facts.map((f) => (
             <div class="mh-fact">
-              <dt class="mono">{f.l}</dt>
+              <dt class="meta">{f.l}</dt>
               <dd>{f.v}</dd>
             </div>
           ))
@@ -136,7 +136,6 @@ const cards = [
     <div class="wrap">
       <div class="section-head mh-who-head">
         <div>
-          <div class="eyebrow mh-eyebrow"><span class="dot"></span>Who we are</div>
           <h2 id="mh-who-title" class="display-m mh-who-h2">A Gospel-centered free health care clinic.</h2>
         </div>
       </div>
@@ -147,18 +146,18 @@ const cards = [
           <p class="body mh-who-intro">
             North Wake Church provides leadership and space for the clinic. It is a 501(c)(3) nonprofit, primarily staffed by volunteers, and 100% funded by donations.
           </p>
-          <div class="mono mh-panel-label">What we offer</div>
+          <div class="meta mh-panel-label">What we offer</div>
           <ul class="mh-offer">{offer.map((o) => <li>{o}</li>)}</ul>
         </div>
         <div class="mh-panel">
-          <div class="mono mh-panel-label">Who we serve</div>
+          <div class="meta mh-panel-label">Who we serve</div>
           <p class="body mh-serve">
             Our neighbors in the North Wake region, including <strong>Franklin, Granville, and Vance</strong> counties.
           </p>
           <p class="body mh-serve">Adults 18 years and older whose household income is below 200% of the federal poverty level.</p>
         </div>
         <div class="mh-panel is-limit">
-          <div class="mono mh-panel-label">Outside our scope of practice</div>
+          <div class="meta mh-panel-label">Outside our scope of practice</div>
           <ul class="mh-limit">{limits.map((l) => <li>{l}</li>)}</ul>
         </div>
       </div>
@@ -168,7 +167,7 @@ const cards = [
   <!-- 5. Why we serve — the page's one serif moment -->
   <section class="mh-why" aria-label="Why we serve">
     <div class="wrap-narrow">
-      <div class="eyebrow mh-why-eyebrow"><span class="dot"></span>Why we serve · Luke 10:37</div>
+      <div class="eyebrow mh-why-eyebrow">Why we serve · Luke 10:37</div>
       <blockquote class="mh-quote">And Jesus said to him, <em>“You go, and do likewise.”</em></blockquote>
       <p class="lede mh-why-lede">
         Mercy Health is founded on the Great Commandment — love the Lord your God, and love your neighbor as yourself. In the parable of the Good Samaritan, the neighbor is “the one who showed mercy.”
@@ -181,7 +180,6 @@ const cards = [
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="eyebrow mh-eyebrow"><span class="dot"></span>Core values</div>
           <h2 id="mh-values-title" class="display-m">What guides the clinic.</h2>
         </div>
       </div>
@@ -205,7 +203,6 @@ const cards = [
     <img class="mh-involve-art" src="/mercy-eucalyptus.jpg" alt="" width="1920" height="1280" loading="lazy" decoding="async" />
     <div class="wrap">
       <div class="mh-involve-wrap">
-        <div class="eyebrow mh-eyebrow"><span class="dot"></span>Go and do likewise</div>
         <h2 id="mh-involve-title" class="display-m mh-involve-h2">Get involved.</h2>
         <div class="mh-involve">
           {
@@ -233,7 +230,6 @@ const cards = [
     <div class="wrap">
       <div class="mh-contact">
         <div>
-          <div class="eyebrow mh-contact-eyebrow"><span class="dot"></span>Contact the clinic</div>
           <!-- <wbr> + overflow-wrap:anywhere keep the one long "word" from overflowing
                a 375px column — keep both. -->
           <h2 id="mh-contact-title" class="display-m mh-contact-h2">
@@ -246,10 +242,10 @@ const cards = [
           </div>
         </div>
         <dl class="mh-contact-list">
-          <div><dt class="mono">Telephone</dt><dd><a href={`tel:${MERCY.phoneTel}`}>{MERCY.phone}</a></dd></div>
-          <div><dt class="mono">Fax</dt><dd>{MERCY.fax}</dd></div>
+          <div><dt class="meta">Telephone</dt><dd><a href={`tel:${MERCY.phoneTel}`}>{MERCY.phone}</a></dd></div>
+          <div><dt class="meta">Fax</dt><dd>{MERCY.fax}</dd></div>
           <div>
-            <dt class="mono">Address</dt>
+            <dt class="meta">Address</dt>
             <dd>{BUSINESS.streetAddress} · {BUSINESS.city}, {BUSINESS.state} {BUSINESS.postalCode}</dd>
           </div>
         </dl>
@@ -271,11 +267,10 @@ const cards = [
     white-space: nowrap;
     border: 0;
   }
-  .mh-eyebrow {
-    margin-bottom: 18px;
-  }
+
   .mh-accent {
     color: var(--accent);
+    font-style: italic;
   }
   /* External-link arrow nudges up-right (global .arr nudges right). */
   .btn:hover .mh-arr-out {
@@ -355,7 +350,6 @@ const cards = [
     margin: 0;
     font-size: 19px;
     font-weight: 500;
-    letter-spacing: -0.012em;
     line-height: 1.35;
   }
   .mh-facts-note {
@@ -371,16 +365,12 @@ const cards = [
   }
   /* Who we are — soft white ripple texture (supplied by Todd, 2026-10-10) behind the
      section: cover-sized, normal section spacing; the panels stay opaque
-     (--bg / --bg-2). No subject to frame, so it works at every width. Heading and
-     eyebrow contrast checked against the texture's darkest shadows. */
+     (--bg / --bg-2). No subject to frame, so it works at every width. Heading
+     contrast checked against the texture's darkest shadows. */
   .mh-who-sec {
     background: url("/mercy-ripple.jpg") center / cover no-repeat, var(--bg);
   }
-  /* The photo's wall is a touch greyer than --bg: the --ink-3 eyebrow measured
-     4.49:1 at 1180px → one step darker here only. */
-  .mh-who-sec .mh-eyebrow {
-    color: var(--ink-2);
-  }
+
   /* Intro paragraph at the top of the first panel, hairline below it. */
   .mh-who-intro {
     margin: 0 0 24px;
@@ -418,7 +408,6 @@ const cards = [
   .mh-offer li {
     font-size: 20px;
     font-weight: 600;
-    letter-spacing: -0.012em;
     padding: 12px 0;
     border-bottom: 1px solid var(--line);
   }
@@ -456,7 +445,6 @@ const cards = [
     font-family: var(--serif);
     font-size: clamp(34px, 4.4vw, 60px);
     line-height: 1.15;
-    letter-spacing: -0.02em;
     color: var(--ink);
   }
   .mh-quote em {
@@ -588,19 +576,14 @@ const cards = [
     gap: 64px;
     align-items: end;
   }
-  .mh-contact-eyebrow {
-    margin-bottom: 24px;
-    color: var(--ink-on-inverse-2);
-  }
-  .mh-contact-eyebrow .dot {
-    background: var(--accent-on-inverse);
-  }
+
   .mh-contact-h2 {
     max-width: 14ch;
   }
   .mh-contact-accent {
     color: var(--accent-on-inverse);
     overflow-wrap: anywhere;
+    font-style: italic;
   }
   .mh-contact-list {
     margin: 0;

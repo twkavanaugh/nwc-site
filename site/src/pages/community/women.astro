@@ -61,7 +61,7 @@ const ways = [
     <div class="wrap">
       <div class="wm-hero-grid">
         <div>
-          <div class="eyebrow wm-hero-eyebrow"><span class="dot"></span>Women’s Ministry · North Wake Women</div>
+          <div class="eyebrow wm-hero-eyebrow">Women’s Ministry · North Wake Women</div>
           <h1 id="wm-title" class="display-l display-l--step wm-h1">
             Growing into the <span class="wm-accent">likeness of Christ,</span> together.
           </h1>
@@ -83,16 +83,14 @@ const ways = [
   <!-- 3. Why we exist — serif motto + statement -->
   <section aria-labelledby="wm-why-title">
     <div class="wrap">
-      <div class="eyebrow wm-eyebrow"><span class="dot"></span>Why we exist</div>
       <h2 id="wm-why-title" class="wm-serif-h2 wm-why-h2">Know. <em>Grow.</em> Go.</h2>
       <p class="wm-statement">
         North Wake Women’s Ministry exists to help women <em>know</em> the love of God, to develop a passion to glorify God with every part of their lives, to <em>grow</em> into the likeness of Christ, and to <em>go</em> in the power of the Holy Spirit to reach women for the kingdom of God.
       </p>
       <ol class="wm-purpose">
         {
-          purpose.map((p, i) => (
+          purpose.map((p) => (
             <li class="wm-purpose-item">
-              <div class="mono wm-purpose-num" aria-hidden="true">0{i + 1}</div>
               <h3 class="display-s wm-purpose-h">{p.t}</h3>
               <p class="body wm-purpose-body">{p.b}</p>
             </li>
@@ -108,7 +106,6 @@ const ways = [
     <div class="wrap wm-ways-wrap">
       <div class="section-head wm-ways-head">
         <div>
-          <div class="eyebrow wm-ways-eyebrow"><span class="dot"></span>Throughout the year</div>
           <h2 id="wm-ways-title" class="wm-serif-h2 wm-ways-h2">Ways to get <em>connected.</em></h2>
         </div>
         <p class="body right wm-ways-intro">
@@ -119,7 +116,7 @@ const ways = [
         {
           ways.map((w) => (
             <li class="wm-way">
-              <div class="mono wm-way-kicker">{w.k}</div>
+              <div class="meta wm-way-kicker">{w.k}</div>
               <h3 class="title wm-way-h">{w.t}</h3>
               <p class="body wm-way-body">{w.b}</p>
               {w.href && (
@@ -139,7 +136,6 @@ const ways = [
     <div class="wrap">
       <div class="wm-stay">
         <div>
-          <div class="eyebrow wm-stay-eyebrow"><span class="dot"></span>Stay connected</div>
           <h2 id="wm-stay-title" class="display-l wm-stay-h2">
             Questions? <span class="wm-stay-accent">We’d love to hear from you.</span>
           </h2>
@@ -150,12 +146,12 @@ const ways = [
         </div>
         <dl class="wm-contact">
           <div>
-            <dt class="mono">Email</dt>
+            <dt class="meta">Email</dt>
             <!-- <wbr> after the @ + overflow-wrap:break-word → breaks only at the @. -->
             <dd><a href={`mailto:${EMAIL}`}>womensministry@<wbr />northwake.com</a></dd>
           </div>
           <div>
-            <dt class="mono">Instagram</dt>
+            <dt class="meta">Instagram</dt>
             <dd>
               <a href={INSTAGRAM.url} target="_blank" rel="noopener">
                 @{INSTAGRAM.handle} ↗<span class="sr-only"> (opens in a new tab)</span>
@@ -163,7 +159,7 @@ const ways = [
             </dd>
           </div>
           <div>
-            <dt class="mono">Facebook</dt>
+            <dt class="meta">Facebook</dt>
             <dd>
               {
                 FACEBOOK.url ? (
@@ -195,11 +191,10 @@ const ways = [
     white-space: nowrap;
     border: 0;
   }
-  .wm-eyebrow {
-    margin-bottom: 18px;
-  }
+
   .wm-accent {
     color: var(--accent);
+    font-style: italic;
   }
   .wm-text-link {
     color: var(--accent);
@@ -213,11 +208,8 @@ const ways = [
   }
   /* Serif display heading (used twice). balance keeps "Go." off a line of its own. */
   .wm-serif-h2 {
-    font-family: var(--serif);
-    font-weight: 400;
     font-size: clamp(48px, 6.4vw, 96px);
-    line-height: 1.02;
-    letter-spacing: -0.02em;
+    line-height: 1.04;
     text-wrap: balance;
   }
 
@@ -263,7 +255,6 @@ const ways = [
     font-family: var(--serif);
     font-size: clamp(22px, 2.3vw, 32px);
     line-height: 1.4;
-    letter-spacing: -0.01em;
     color: var(--ink);
     margin: 0 0 56px;
     max-width: 46ch;
@@ -281,10 +272,7 @@ const ways = [
     border-top: 2px solid var(--ink);
     padding-top: 22px;
   }
-  .wm-purpose-num {
-    color: var(--accent);
-    margin-bottom: 10px;
-  }
+
   .wm-purpose-h {
     margin-bottom: 10px;
   }
@@ -318,13 +306,7 @@ const ways = [
   .wm-ways-wrap {
     position: relative;
   }
-  .wm-ways-eyebrow {
-    margin-bottom: 20px;
-    color: var(--ink-on-inverse-2);
-  }
-  .wm-ways-eyebrow .dot {
-    background: var(--accent-on-inverse);
-  }
+
   .wm-ways-h2 {
     max-width: 12ch;
     color: var(--ink-on-inverse);
@@ -382,18 +364,13 @@ const ways = [
     gap: 64px;
     align-items: end;
   }
-  .wm-stay-eyebrow {
-    margin-bottom: 24px;
-    color: var(--ink-on-inverse-2);
-  }
-  .wm-stay-eyebrow .dot {
-    background: var(--accent-on-inverse);
-  }
+
   .wm-stay-h2 {
     max-width: 12ch;
   }
   .wm-stay-accent {
     color: var(--accent-on-inverse);
+    font-style: italic;
   }
   /* Ghost button on dark — same recipe as mature-adults' .mature-cta-ghost. */
   .wm-stay-ghost {

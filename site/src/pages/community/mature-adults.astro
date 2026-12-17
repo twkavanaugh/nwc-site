@@ -55,7 +55,7 @@ const experiences = [
     <div class="wrap">
       <div class="mature-hero-grid">
         <div>
-          <div class="eyebrow mature-hero-eyebrow"><span class="dot"></span>Mature Adults · Community ministry</div>
+          <div class="eyebrow mature-hero-eyebrow">Mature Adults · Community ministry</div>
           <h1 class="display-l display-l--step mature-h1">
             Growing in faith. Building friendships. <span class="mature-accent">Enjoying life together.</span>
           </h1>
@@ -82,7 +82,7 @@ const experiences = [
   <section>
     <div class="wrap">
       <div class="mature-conviction">
-        <div class="mono mature-conviction-label">Our conviction</div>
+        <div class="meta mature-conviction-label">Our conviction</div>
         <p class="mature-conviction-text">
           Every stage of life is a gift from God. This ministry celebrates the wisdom,
           experience, and vibrant spirit within our mature community.
@@ -96,7 +96,6 @@ const experiences = [
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="eyebrow mature-eyebrow"><span class="dot"></span>Our heart</div>
           <h2 class="display-m mature-heart-title">The heartbeat of this ministry is simple.</h2>
         </div>
         <p class="body right">
@@ -122,7 +121,7 @@ const experiences = [
 
         {/* Pull-quote FRAME (global .pull-quote) wrapping a list — NOT scripture. */}
         <figure class="pull-quote mature-longings">
-          <div class="mono mature-longings-label">What we long to see</div>
+          <div class="meta mature-longings-label">What we long to see</div>
           <ul class="mature-longings-list">
             {longings.map((line) => (
               <li class="mature-longing">
@@ -152,7 +151,6 @@ const experiences = [
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="eyebrow mature-eyebrow"><span class="dot"></span>What you'll experience</div>
           <h2 class="display-m">Four things you can count on.</h2>
         </div>
         <p class="body right">
@@ -163,11 +161,10 @@ const experiences = [
 
       <div class="hairline-grid mature-exp-grid">
         {
-          experiences.map((r, i) => (
+          experiences.map((r) => (
             <article class="mature-exp-card">
               <div class="mature-exp-head">
-                <span class="display-s mature-exp-num">0{i + 1}</span>
-                <span class="mono mature-exp-tag">{r.tag}</span>
+                <span class="meta mature-exp-tag">{r.tag}</span>
               </div>
               <h3 class="title mature-exp-title">{r.h}</h3>
               <p class="mature-exp-body">{r.b}</p>
@@ -183,7 +180,6 @@ const experiences = [
     <div class="wrap">
       <div class="mature-join-grid">
         <div>
-          <div class="eyebrow mature-join-eyebrow"><span class="dot"></span>Join us</div>
           <h2 class="display-l mature-join-title">
             Twice a month, <span class="mature-accent">mornings together.</span>
           </h2>
@@ -201,7 +197,7 @@ const experiences = [
         </div>
 
         <div class="mature-schedule-card">
-          <div class="mono mature-schedule-label">When we gather</div>
+          <div class="meta mature-schedule-label">When we gather</div>
           <div class="mature-schedule-grid">
             <div class="small mature-schedule-key">Cadence</div>
             <div class="title mature-schedule-val">Twice a month</div>
@@ -230,7 +226,6 @@ const experiences = [
   <!-- 8. CTA (DARK band — inverse tokens, no raw white literals) -->
   <section class="mature-cta">
     <div class="wrap-narrow mature-cta-inner">
-      <div class="eyebrow mature-cta-eyebrow"><span class="dot"></span>You're welcome here</div>
       <h2 class="display-l mature-cta-title">Come, and bring a friend.</h2>
       <p class="lede mature-cta-lede">
         Every stage of life is a gift. We'd love to share this one with you — around the
@@ -265,6 +260,7 @@ const experiences = [
   /* Non-italic accent span (no global accent-color utility; .em-accent adds italic). */
   .mature-accent {
     color: var(--accent);
+    font-style: italic;
   }
   .mature-lede {
     margin-top: 28px;
@@ -295,7 +291,6 @@ const experiences = [
     font-weight: 400;
     font-size: 38px;
     line-height: 1.25;
-    letter-spacing: -0.025em;
     color: var(--ink);
     text-wrap: balance;
   }
@@ -304,9 +299,7 @@ const experiences = [
   .mature-heart {
     background: var(--bg-2);
   }
-  .mature-eyebrow {
-    margin-bottom: 18px;
-  }
+
   .mature-heart-title {
     max-width: 16ch;
   }
@@ -345,12 +338,11 @@ const experiences = [
     grid-template-columns: auto 1fr;
     gap: 14px;
     align-items: baseline;
-    font-family: var(--display);
+    font-family: var(--sans);
     font-size: 19px;
     line-height: 1.45;
     font-weight: 500;
     color: var(--ink-2);
-    letter-spacing: -0.01em;
   }
   .mature-longing-dot {
     width: 6px;
@@ -388,17 +380,13 @@ const experiences = [
     align-items: baseline;
     gap: 14px;
   }
-  .mature-exp-num {
-    color: var(--accent);
-    font-weight: 500;
-  }
+
   .mature-exp-tag {
     color: var(--ink-3);
   }
   .mature-exp-title {
     font-weight: 500;
     font-size: 26px;
-    letter-spacing: -0.02em;
     margin-top: 0;
   }
   .mature-exp-body {
@@ -418,9 +406,7 @@ const experiences = [
     gap: 64px;
     align-items: center;
   }
-  .mature-join-eyebrow {
-    margin-bottom: 24px;
-  }
+
   .mature-join-title {
     max-width: 14ch;
     margin-bottom: 24px;
@@ -492,12 +478,7 @@ const experiences = [
   .mature-cta-inner {
     text-align: center;
   }
-  .mature-cta-eyebrow {
-    color: var(--ink-on-inverse-2);
-    margin-bottom: 24px;
-    display: flex;
-    justify-content: center;
-  }
+
   .mature-cta-title {
     color: var(--ink-on-inverse);
     margin-bottom: 24px;

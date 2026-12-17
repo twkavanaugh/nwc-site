@@ -87,7 +87,7 @@ const steps = [
     <div class="wrap">
       <div class="hc-hero-grid">
         <div>
-          <div class="eyebrow hc-hero-eyebrow"><span class="dot"></span>The HOPE Counseling Center · A ministry of North Wake</div>
+          <div class="eyebrow hc-hero-eyebrow">The HOPE Counseling Center · A ministry of North Wake</div>
           <h1 id="hc-title" class="display-l hc-h1">
             Compassion, mercy, practical help <span class="hc-accent">and hope.</span>
           </h1>
@@ -116,7 +116,7 @@ const steps = [
         {
           facts.map((f) => (
             <div class="hc-fact">
-              <dt class="mono">{f.l}</dt>
+              <dt class="meta">{f.l}</dt>
               <dd>{f.v}</dd>
             </div>
           ))
@@ -130,7 +130,7 @@ const steps = [
   <section class="hc-testimony" aria-label="A counselee's testimony">
     <div class="hc-scrim" aria-hidden="true"></div>
     <div class="wrap-narrow hc-testimony-inner">
-      <div class="eyebrow hc-testimony-eyebrow"><span class="dot"></span>In a counselee's words</div>
+      <div class="eyebrow hc-testimony-eyebrow">In a counselee's words</div>
       <blockquote class="hc-quote">
         <p class="hc-quote-lead">“I had received counseling from several well meaning therapists. However,</p>
         <p class="hc-quote-main">at HOPE, it was immediately different. <em>Scripture was the authority and my heart was the target.</em></p>
@@ -144,7 +144,6 @@ const steps = [
     <div class="wrap">
       <div class="hc-who">
         <div>
-          <div class="eyebrow hc-eyebrow"><span class="dot"></span>Who we are</div>
           <h2 id="hc-who-title" class="display-m hc-who-h2">A church-based counseling center.</h2>
         </div>
         <div class="hc-who-body">
@@ -156,7 +155,7 @@ const steps = [
           </p>
           <!-- Licensing note — carries legal weight: HOPE's own wording, pending HOPE sign-off. -->
           <div class="hc-note" role="note">
-            <div class="mono hc-note-label">Please know</div>
+            <div class="meta hc-note-label">Please know</div>
             <p class="body hc-note-body">
               We are not Licensed Counselors, Psychiatrists or Psychologists. Many of our counselors are formally trained with either a Masters Degree in Biblical Counseling, a Masters Degree in Divinity or are pursuing such a degree from an accredited Seminary. We do refer individuals to local licensed Professionals if needed.
             </p>
@@ -172,16 +171,14 @@ const steps = [
       <div class="hc-expect-wrap">
         <div class="section-head">
           <div>
-            <div class="eyebrow hc-eyebrow"><span class="dot"></span>What to expect</div>
             <h2 id="hc-expect-title" class="display-m hc-expect-h2">What to expect.</h2>
           </div>
         </div>
         <ol class="hc-expect">
           {
-            expect.map((e, i) => (
+            expect.map((e) => (
               <li class="hc-expect-card">
                 <div class="hc-expect-top">
-                  <span class="mono hc-expect-num" aria-hidden="true">0{i + 1}</span>
                   {e.refs.map((r) => <span class="hc-ref">{r}</span>)}
                 </div>
                 <h3 class="display-s hc-expect-h">{e.t}</h3>
@@ -199,28 +196,27 @@ const steps = [
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="eyebrow hc-eyebrow"><span class="dot"></span>Services</div>
           <h2 id="hc-scope-title" class="display-m hc-scope-h2">What we help with.</h2>
         </div>
         <p class="body right">We counsel across the emotional and relational spectrum.</p>
       </div>
       <div class="hc-scope">
         <div class="hc-panel">
-          <div class="mono hc-panel-label">Emotional</div>
+          <div class="meta hc-panel-label">Emotional</div>
           <ul class="hc-list">{emotional.map((x) => <li>{x}</li>)}</ul>
         </div>
         <div class="hc-panel">
-          <div class="mono hc-panel-label">Relational</div>
+          <div class="meta hc-panel-label">Relational</div>
           <ul class="hc-list">{relational.map((x) => <li>{x}</li>)}</ul>
         </div>
         <div class="hc-panel is-group">
-          <div class="mono hc-panel-label">Group</div>
+          <div class="meta hc-panel-label">Group</div>
           <ul class="hc-list">
             <li>Living Waters — group counseling focused on sexual brokenness, with separate men's and women's small groups</li>
           </ul>
         </div>
         <div class="hc-panel is-limit">
-          <div class="mono hc-panel-label">Outside our scope</div>
+          <div class="meta hc-panel-label">Outside our scope</div>
           <ul class="hc-list">{limits.map((x) => <li>{x}</li>)}</ul>
         </div>
       </div>
@@ -232,7 +228,6 @@ const steps = [
     <div class="wrap">
       <div class="hc-begin">
         <div>
-          <div class="eyebrow hc-eyebrow"><span class="dot"></span>How to begin</div>
           <h2 id="hc-begin-title" class="hc-serif-h hc-begin-h2">The first step <em>toward change.</em></h2>
           <p class="body hc-begin-lead">
             We believe that the first step toward change is to admit you have a problem to yourself, to God and to others that care and are able to help.
@@ -243,7 +238,7 @@ const steps = [
             {
               steps.map((s, i) => (
                 <li>
-                  <div class="hc-step-num" aria-hidden="true">0{i + 1}</div>
+                  <div class="step-num hc-step-num" aria-hidden="true">{i + 1}</div>
                   <div>
                     <h3 class="title hc-step-h">{s.t}</h3>
                     <p class="body hc-step-body">{s.b}</p>
@@ -270,7 +265,6 @@ const steps = [
     <div class="wrap">
       <div class="hc-contact">
         <div>
-          <div class="eyebrow hc-inv-eyebrow"><span class="dot"></span>Contact HOPE</div>
           <!-- <wbr> + overflow-wrap:anywhere keep the long domain inside a 375px column. -->
           <h2 id="hc-contact-title" class="display-m hc-contact-h2">
             More about HOPE at <span class="hc-contact-accent">thehopecounseling<wbr />center.org</span>
@@ -282,17 +276,17 @@ const steps = [
           </div>
         </div>
         <dl class="hc-contact-list">
-          <div><dt class="mono">Scheduler</dt><dd><a href={`tel:${HOPE.phoneTel}`}>{HOPE.phone}</a></dd></div>
+          <div><dt class="meta">Scheduler</dt><dd><a href={`tel:${HOPE.phoneTel}`}>{HOPE.phone}</a></dd></div>
           <div>
-            <dt class="mono">Email</dt>
+            <dt class="meta">Email</dt>
             <dd><a href={`mailto:${HOPE.email}`}>hopecounseling@<wbr />northwake.com</a></dd>
           </div>
           <div>
-            <dt class="mono">Address</dt>
+            <dt class="meta">Address</dt>
             <dd>{BUSINESS.streetAddress} · {BUSINESS.city}, {BUSINESS.state} {BUSINESS.postalCode}</dd>
           </div>
           <div>
-            <dt class="mono">Donations</dt>
+            <dt class="meta">Donations</dt>
             <dd>
               <a href={HOPE.donateUrl} target="_blank" rel="noopener">
                 Give as you are able ↗<span class="sr-only"> (opens in a new tab)</span>
@@ -318,11 +312,10 @@ const steps = [
     white-space: nowrap;
     border: 0;
   }
-  .hc-eyebrow {
-    margin-bottom: 18px;
-  }
+
   .hc-accent {
     color: var(--accent);
+    font-style: italic;
   }
   .btn:hover .hc-arr-out {
     transform: translate(2px, -2px);
@@ -330,9 +323,6 @@ const steps = [
   /* Serif heading — same recipe as women / lily / training / international (5th use →
      promote to a shared global class in its own global.css gate). */
   .hc-serif-h {
-    font-family: var(--serif);
-    font-weight: 400;
-    letter-spacing: -0.02em;
     line-height: 1.04;
   }
   .hc-serif-h em {
@@ -392,7 +382,6 @@ const steps = [
     margin: 0;
     font-size: 19px;
     font-weight: 500;
-    letter-spacing: -0.012em;
     line-height: 1.35;
   }
 
@@ -431,9 +420,7 @@ const steps = [
     align-items: center;
     color: var(--ink-on-inverse-2);
   }
-  .hc-testimony-eyebrow .dot {
-    background: var(--accent-on-inverse);
-  }
+
   .hc-quote {
     margin: 0;
   }
@@ -455,7 +442,6 @@ const steps = [
     font-family: var(--serif);
     font-size: clamp(30px, 3.8vw, 54px);
     line-height: 1.22;
-    letter-spacing: -0.015em;
     color: var(--ink-on-inverse);
     text-wrap: balance;
   }
@@ -538,9 +524,7 @@ const steps = [
     margin-bottom: 16px;
     min-height: 24px;
   }
-  .hc-expect-num {
-    color: var(--accent);
-  }
+
   .hc-ref {
     font-family: var(--serif);
     font-style: italic;
@@ -596,7 +580,6 @@ const steps = [
     font-size: 19px;
     font-weight: 600;
     line-height: 1.4;
-    letter-spacing: -0.01em;
     padding: 10px 0;
     border-bottom: 1px solid var(--line);
     color: var(--ink);
@@ -644,13 +627,6 @@ const steps = [
     border-bottom: 1px solid var(--line);
     align-items: baseline;
   }
-  .hc-step-num {
-    font-size: 40px;
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 0.9;
-    color: var(--accent);
-  }
   .hc-step-h {
     margin-bottom: 6px;
   }
@@ -674,19 +650,14 @@ const steps = [
     gap: 64px;
     align-items: end;
   }
-  .hc-inv-eyebrow {
-    margin-bottom: 24px;
-    color: var(--ink-on-inverse-2);
-  }
-  .hc-inv-eyebrow .dot {
-    background: var(--accent-on-inverse);
-  }
+
   .hc-contact-h2 {
     max-width: 14ch;
   }
   .hc-contact-accent {
     color: var(--accent-on-inverse);
     overflow-wrap: anywhere;
+    font-style: italic;
   }
   .hc-contact-list {
     margin: 0;

@@ -41,9 +41,9 @@ const rhythms = [
 ];
 
 const pillars = [
-  { n: "01", h: "Proclaim Christ", b: "Faithful, Christ-centered teaching of Scripture — every week, every series." },
-  { n: "02", h: "Build community", b: "Connecting students to meaningful relationships with peers and with mature adult leaders." },
-  { n: "03", h: "Depend in prayer", b: "Trusting the Lord to transform students' lives through his Word, his Spirit, and his people." },
+  { h: "Proclaim Christ", b: "Faithful, Christ-centered teaching of Scripture — every week, every series." },
+  { h: "Build community", b: "Connecting students to meaningful relationships with peers and with mature adult leaders." },
+  { h: "Depend in prayer", b: "Trusting the Lord to transform students' lives through his Word, his Spirit, and his people." },
 ];
 ---
 
@@ -76,7 +76,6 @@ const pillars = [
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="eyebrow"><span class="dot"></span>The heartbeat</div>
           <h2 class="display-m vision-title">Our vision for students.</h2>
         </div>
         <p class="body right">
@@ -103,7 +102,7 @@ const pillars = [
 
         {/* Pull-quote figure — recurring pattern (Mature/Feed use similar). */}
         <figure class="quote-fig">
-          <div class="mono quote-ref">Colossians 1:28–29</div>
+          <div class="meta quote-ref">Colossians 1:28–29</div>
           <blockquote class="quote-text">
             "Him we proclaim, warning everyone and teaching everyone with all wisdom,
             that we may present everyone mature in Christ. For this I toil, struggling
@@ -117,12 +116,11 @@ const pillars = [
   <!-- Three pillars -->
   <section class="pillars-sec">
     <div class="wrap">
-      <div class="eyebrow eyebrow--pillars"><span class="dot"></span>How we pursue it</div>
+      <div class="eyebrow eyebrow--pillars">How we pursue it</div>
       <div class="pillars-grid">
         {
           pillars.map((p) => (
             <div>
-              <div class="mono pillar-n">{p.n}</div>
               <h3 class="display-s pillar-h">{p.h}</h3>
               <p class="body pillar-b">{p.b}</p>
             </div>
@@ -150,7 +148,6 @@ const pillars = [
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="eyebrow"><span class="dot"></span>Regular rhythms</div>
           <h2 class="display-m">When we gather.</h2>
         </div>
         <p class="body right">
@@ -164,7 +161,7 @@ const pillars = [
         {
           rhythms.map((r) => (
             <article class="rhythm-card">
-              <div class="mono rhythm-tag">{r.tag}</div>
+              <div class="meta rhythm-tag">{r.tag}</div>
               <h3 class="title rhythm-title">{r.title}</h3>
               <div class="rhythm-lede">{r.lede}</div>
               <p class="rhythm-body">{r.body}</p>
@@ -178,7 +175,6 @@ const pillars = [
   <!-- CTA -->
   <section>
     <div class="wrap-narrow cta-narrow">
-      <div class="eyebrow eyebrow--cta"><span class="dot"></span>The next step</div>
       <h2 class="display-l cta-h">Come this Sunday.</h2>
       <p class="lede cta-lede">
         New students are welcome any week. We'll save you a seat — and we'll help
@@ -195,30 +191,14 @@ const pillars = [
 </Layout>
 
 <style>
-  /* Eyebrow color + accent dot (global .eyebrow .dot only sets color).
-     NOTE: 2nd page to need this circle dot — promote to global.css (or an
-     Eyebrow component) in a future pass; currently duplicated with index.astro. */
   .eyebrow {
-    color: var(--ink-3);
     margin-bottom: 18px;
   }
-  .eyebrow .dot {
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent);
-    margin-right: 10px;
-    transform: translateY(-2px);
-  }
+
   .eyebrow--pillars {
     margin-bottom: 36px;
   }
-  .eyebrow--cta {
-    margin-bottom: 24px;
-    display: flex;
-    justify-content: center;
-  }
+
   /* Heartbeat / Vision */
   .vision-title {
     max-width: 14ch;
@@ -248,11 +228,10 @@ const pillars = [
   }
   .quote-text {
     margin: 0;
-    font-family: var(--display);
+    font-family: var(--sans);
     font-weight: 500;
     font-size: 19px;
     line-height: 1.5;
-    letter-spacing: -0.01em;
     color: var(--ink-2);
   }
 
@@ -267,12 +246,8 @@ const pillars = [
     grid-template-columns: repeat(3, 1fr);
     gap: 48px;
   }
-  .pillar-n {
-    color: var(--accent);
-    margin-bottom: 14px;
-  }
+
   .pillar-h {
-    font-weight: 500;
     margin-bottom: 14px;
   }
   .pillar-b {
@@ -329,7 +304,6 @@ const pillars = [
   .rhythm-title {
     font-weight: 500;
     font-size: 24px;
-    letter-spacing: -0.015em;
   }
   .rhythm-lede {
     color: var(--ink-2);

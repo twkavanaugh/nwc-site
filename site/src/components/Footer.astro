@@ -88,18 +88,18 @@ const year = new Date().getFullYear();
         </ul>
         <div class="contact">
           <div>
-            <div class="mono label">Address</div>
+            <div class="meta label">Address</div>
             <div class="small value">
               {BUSINESS.streetAddress}<br />
               {BUSINESS.city}, {BUSINESS.state} {BUSINESS.postalCode}
             </div>
           </div>
           <div>
-            <div class="mono label">Phone</div>
+            <div class="meta label">Phone</div>
             <div class="small value">{BUSINESS.phone}</div>
           </div>
           <div>
-            <div class="mono label">Email</div>
+            <div class="meta label">Email</div>
             <div class="small value">{BUSINESS.email}</div>
           </div>
         </div>
@@ -108,7 +108,7 @@ const year = new Date().getFullYear();
 
     <div class="footer-bottom">
       <span>© {year} North Wake Church · A family of faith</span>
-      <span class="mono">Wake Forest, NC</span>
+      <span class="meta">Wake Forest, NC</span>
     </div>
   </div>
 </footer>
@@ -149,7 +149,7 @@ const year = new Date().getFullYear();
     flex: none;
   }
   .brand-name {
-    font-family: var(--display);
+    font-family: var(--sans);
     font-size: 20px; /* was 24px mixed case; caps + "CHURCH" must fit the 1.4fr column */
     font-weight: 600;
     letter-spacing: 0.02em; /* opened up for all caps, as in the Nav */
@@ -181,10 +181,8 @@ const year = new Date().getFullYear();
   }
 
   .footer h5 {
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
     color: var(--ink-on-inverse-2);
     margin: 0 0 18px;
   }
@@ -199,7 +197,6 @@ const year = new Date().getFullYear();
   .footer li {
     font-size: 14px;
     color: var(--ink-on-inverse);
-    letter-spacing: -0.005em;
   }
   .footer li a {
     color: inherit;

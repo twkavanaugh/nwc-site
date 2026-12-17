@@ -9,12 +9,10 @@ import { BUSINESS } from "../../data/business";
 
 const convictions = [
   {
-    n: "01",
     h: "God's love extends to every kind of need.",
     b: "Physical hunger, emotional weight, spiritual longing — none of it falls outside the reach of Christ. We try to meet people where each of those needs sits.",
   },
   {
-    n: "02",
     h: "God is present among the poor and needy.",
     b: "We don't bring God to the pantry — we meet him there. Scripture has been pointing us toward this for a long time, and our experience confirms it week after week.",
   },
@@ -35,7 +33,7 @@ const convictions = [
     <div class="wrap">
       <div class="feed-hero-grid">
         <div>
-          <div class="eyebrow feed-hero-eyebrow"><span class="dot"></span>Feed Ministry · Food pantry</div>
+          <div class="eyebrow feed-hero-eyebrow">Feed Ministry · Food pantry</div>
           <h1 class="display-l feed-h1">
             More than groceries: <span class="feed-accent">community, prayer,</span> presence.
           </h1>
@@ -63,7 +61,6 @@ const convictions = [
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="eyebrow feed-eyebrow"><span class="dot"></span>What is Feed</div>
           <h2 class="display-m feed-convictions-title">Two convictions shape everything.</h2>
         </div>
         <p class="body right">
@@ -77,7 +74,6 @@ const convictions = [
         {
           convictions.map((c) => (
             <div class="feed-card">
-              <div class="mono feed-card-label">{c.n} · Conviction</div>
               <h3 class="display-s feed-card-title">{c.h}</h3>
               <p class="feed-card-body">{c.b}</p>
             </div>
@@ -90,7 +86,6 @@ const convictions = [
   <!-- 4. How we serve (DARK band — inverse tokens, no raw white literals) -->
   <section class="feed-serve">
     <div class="wrap">
-      <div class="eyebrow feed-serve-eyebrow"><span class="dot"></span>How we serve</div>
       <h2 class="display-m feed-serve-title">
         Conversation, prayer, witness — alongside the groceries.
       </h2>
@@ -107,7 +102,6 @@ const convictions = [
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="eyebrow feed-eyebrow"><span class="dot"></span>How to engage</div>
           <h2 class="display-m">Three ways in.</h2>
         </div>
       </div>
@@ -115,7 +109,7 @@ const convictions = [
       <div class="hairline-grid feed-paths">
         <!-- Path 1: Receive -->
         <div class="feed-path">
-          <div class="mono feed-path-label">01 · Receive</div>
+          <div class="meta feed-path-label">Receive</div>
           <h3 class="title feed-path-title">Stop by — we want to meet you.</h3>
           <p class="feed-path-body">
             No matter who you are or what situation you're in, we're here to help with
@@ -129,7 +123,7 @@ const convictions = [
 
         <!-- Path 2: Donate -->
         <div class="feed-path">
-          <div class="mono feed-path-label">02 · Donate</div>
+          <div class="meta feed-path-label">Donate</div>
           <h3 class="title feed-path-title">Drop groceries in the teal box.</h3>
           <p class="feed-path-body">
             Grab some extra groceries when you go shopping and drop them off at the
@@ -145,7 +139,7 @@ const convictions = [
 
         <!-- Path 3: Volunteer -->
         <div class="feed-path">
-          <div class="mono feed-path-label">03 · Volunteer</div>
+          <div class="meta feed-path-label">Volunteer</div>
           <h3 class="title feed-path-title">Serve alongside the team.</h3>
           <p class="feed-path-body">
             Interested in joining the Feed team? Reach out to either of our
@@ -175,7 +169,6 @@ const convictions = [
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="eyebrow feed-eyebrow"><span class="dot"></span>When &amp; where</div>
           <h2 class="display-m">Hours of operation.</h2>
         </div>
         <p class="body right">
@@ -210,7 +203,7 @@ const convictions = [
             <span class="ph-label">Building 2 · entrance</span>
           </div>
           <div class="feed-location-card">
-            <div class="mono feed-location-label">Location</div>
+            <div class="meta feed-location-label">Location</div>
             {/* Name/address from business.ts (SSOT); "Building 2" is feed-specific
                 prototype text — UNVERIFIED, flag. */}
             <div class="title feed-location-name">{BUSINESS.name} · Building 2</div>
@@ -226,7 +219,6 @@ const convictions = [
   <!-- 7. CTA (centered, mirrors students/kids CTA) -->
   <section>
     <div class="wrap-narrow feed-cta">
-      <div class="eyebrow feed-cta-eyebrow"><span class="dot"></span>You're welcome here</div>
       <h2 class="display-l feed-cta-title">We'd love to meet you.</h2>
       <p class="lede feed-cta-lede">
         Whether you need a hand or want to lend one, the door is open. Stop by any
@@ -262,6 +254,7 @@ const convictions = [
   /* Non-italic accent span (no global accent-color utility; .em-accent adds italic). */
   .feed-accent {
     color: var(--accent);
+    font-style: italic;
   }
   .feed-lede {
     margin-top: 28px;
@@ -275,9 +268,7 @@ const convictions = [
 
   /* Two convictions — page-local bordered cards (diverge from .kids-card:
      padding 36px 36px 32px, border-radius, bg-2 fill). */
-  .feed-eyebrow {
-    margin-bottom: 18px;
-  }
+
   .feed-convictions-title {
     max-width: 14ch;
   }
@@ -292,12 +283,8 @@ const convictions = [
     border-radius: var(--radius-card);
     background: var(--bg-2);
   }
-  .feed-card-label {
-    color: var(--accent);
-    margin-bottom: 16px;
-  }
+
   .feed-card-title {
-    font-weight: 500;
     margin-bottom: 16px;
     max-width: 20ch;
   }
@@ -313,10 +300,7 @@ const convictions = [
     background: var(--bg-inverse);
     color: var(--ink-on-inverse);
   }
-  .feed-serve-eyebrow {
-    margin-bottom: 18px;
-    color: var(--ink-on-inverse-2);
-  }
+
   .feed-serve-title {
     color: var(--ink-on-inverse);
     max-width: 20ch;
@@ -352,7 +336,6 @@ const convictions = [
   .feed-path-title {
     font-weight: 500;
     font-size: 24px;
-    letter-spacing: -0.015em;
   }
   .feed-path-body {
     margin: 0;
@@ -474,11 +457,7 @@ const convictions = [
   .feed-cta {
     text-align: center;
   }
-  .feed-cta-eyebrow {
-    margin-bottom: 24px;
-    display: flex;
-    justify-content: center;
-  }
+
   .feed-cta-title {
     margin-bottom: 24px;
   }

@@ -23,7 +23,6 @@ const upcoming = (await getCollection("events"))
   <!-- Hero -->
   <section class="ev-hero">
     <div class="wrap">
-      <div class="eyebrow ev-hero-eyebrow"><span class="dot"></span>Events</div>
       {/* UNVERIFIED copy — generic placeholder headline/lede; confirm with church. */}
       <h1 class="display-l ev-hero-title">Events.</h1>
       <p class="lede ev-hero-lede">
@@ -41,7 +40,6 @@ const upcoming = (await getCollection("events"))
     <div class="wrap">
       {/* UNVERIFIED copy — heading/subtitle added 2026-09-26 (Todd asked for a title). */}
       <div class="ev-list-head">
-        <div class="eyebrow ev-list-eyebrow"><span class="dot"></span>Plan ahead</div>
         <h2 id="ev-list-title" class="display-s ev-list-title">Highlighted events.</h2>
         <p class="ev-list-sub">
           Special gatherings, classes, and events, each with its own page for the
@@ -59,14 +57,14 @@ const upcoming = (await getCollection("events"))
               <a class="row-link ev-row" href={`/events/${e.id}`}>
                 <div class="ev-left">
                   <div class="ev-date">
-                    <div class="mono ev-month">{formatMonth(e.data.startDate)}</div>
+                    <div class="meta ev-month">{formatMonth(e.data.startDate)}</div>
                     <div class="display-s ev-day">{formatDay(e.data.startDate)}</div>
                   </div>
                   <div>
                     <div class="title ev-name">{e.data.title}</div>
                     {e.data.subtitle && <div class="ev-sub">{e.data.subtitle}</div>}
                     {isMultiDay(e.data) && <div class="ev-sub">{formatThrough(e.data.endDate!)}</div>}
-                    {e.data.time && <div class="mono ev-meta">{e.data.time}</div>}
+                    {e.data.time && <div class="meta ev-meta">{e.data.time}</div>}
                   </div>
                 </div>
                 <span class="row-arr ev-arr">→</span>
@@ -81,9 +79,7 @@ const upcoming = (await getCollection("events"))
 
 <style>
   /* Hero */
-  .ev-hero-eyebrow {
-    margin-bottom: 24px;
-  }
+
   .ev-hero-title {
     max-width: 14ch;
     margin-bottom: 24px;
@@ -100,9 +96,7 @@ const upcoming = (await getCollection("events"))
   .ev-list-head {
     margin-bottom: 28px;
   }
-  .ev-list-eyebrow {
-    margin-bottom: 14px;
-  }
+
   .ev-list-title {
     margin: 0;
   }
@@ -139,7 +133,7 @@ const upcoming = (await getCollection("events"))
     margin-bottom: 4px;
   }
   .ev-meta {
-    color: var(--ink-3); /* mono label — micro-type, exempt from the 16px floor */
+    color: var(--ink-3); /* small label — micro-type, exempt from the 16px floor */
   }
   .ev-arr {
     color: var(--accent);

@@ -80,11 +80,11 @@ const rhythms = [
   <section class="gg-facts-sec" aria-label="Grow Groups at a glance">
     <div class="wrap">
       <dl class="gg-facts">
-        <div class="gg-fact"><dt class="mono">When</dt><dd>Weekly</dd></div>
-        <div class="gg-fact"><dt class="mono">Where</dt><dd>In homes</dd></div>
-        <div class="gg-fact"><dt class="mono">Days</dt><dd>{daysLabel}</dd></div>
+        <div class="gg-fact"><dt class="meta">When</dt><dd>Weekly</dd></div>
+        <div class="gg-fact"><dt class="meta">Where</dt><dd>In homes</dd></div>
+        <div class="gg-fact"><dt class="meta">Days</dt><dd>{daysLabel}</dd></div>
         <div class="gg-fact">
-          <dt class="mono">Groups</dt>
+          <dt class="meta">Groups</dt>
           <dd>{total} groups {beyondWakeForest ? "across Wake Forest & nearby" : "in Wake Forest"}</dd>
         </div>
       </dl>
@@ -96,7 +96,6 @@ const rhythms = [
     <div class="wrap">
       <div class="gg-heart">
         <div>
-          <div class="eyebrow gg-eyebrow"><span class="dot"></span>The heartbeat</div>
           <h2 id="gg-heart-title" class="gg-serif-h gg-heart-h2">
             Shaped not just in what we know, <em>but in what we love.</em>
           </h2>
@@ -127,7 +126,6 @@ const rhythms = [
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="eyebrow gg-eyebrow"><span class="dot"></span>Regular rhythms</div>
           <h2 id="gg-rhythms-title" class="display-m gg-rhythms-h2">Life together, week by week.</h2>
         </div>
         <p class="body right">
@@ -136,11 +134,10 @@ const rhythms = [
       </div>
       <ol class="gg-rhythms">
         {
-          rhythms.map((r, i) => (
+          rhythms.map((r) => (
             <li class="gg-rhythm">
               <div class="gg-rhythm-top">
-                <span class="gg-rhythm-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                <span class="mono gg-rhythm-freq">{r.freq}</span>
+                <span class="meta gg-rhythm-freq">{r.freq}</span>
               </div>
               <h3 class="title gg-rhythm-h">{r.title}</h3>
               <p class="body">{r.body}</p>
@@ -149,7 +146,7 @@ const rhythms = [
         }
       </ol>
       <div class="gg-note" role="note">
-        <span class="mono">What participation looks like</span>
+        <span class="meta">What participation looks like</span>
         <p class="body">
           Showing up consistently, being known and cared for, and learning to follow Jesus
           together in the ordinary rhythms of everyday life.
@@ -163,7 +160,6 @@ const rhythms = [
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="eyebrow gg-eyebrow"><span class="dot"></span>Find a group</div>
           <h2 id="gg-dir-title" class="display-m">Grow Group directory.</h2>
         </div>
         <p class="body right">
@@ -173,7 +169,7 @@ const rhythms = [
       </div>
 
       <nav class="gg-days" aria-label="Jump to a day">
-        <span class="mono gg-days-label">Jump to</span>
+        <span class="meta gg-days-label">Jump to</span>
         {
           days.map((d) => (
             <a href={`#${d.id}`}>
@@ -188,7 +184,7 @@ const rhythms = [
           <div class="gg-day" id={d.id}>
             <div class="gg-day-head">
               <h3 class="gg-day-h">{d.day}</h3>
-              <span class="mono gg-day-count">
+              <span class="meta gg-day-count">
                 {d.groups.length} {d.groups.length === 1 ? "group" : "groups"}
               </span>
             </div>
@@ -221,7 +217,6 @@ const rhythms = [
     <div class="wrap">
       <div class="gg-contact">
         <div>
-          <div class="eyebrow gg-contact-eyebrow"><span class="dot"></span>Get connected</div>
           <h2 id="gg-contact-title" class="gg-serif-h gg-contact-h2">
             Want to know more or <em>get in touch?</em>
           </h2>
@@ -233,11 +228,11 @@ const rhythms = [
         <div>
           <dl class="gg-contact-dl">
             <div>
-              <dt class="mono">Email</dt>
+              <dt class="meta">Email</dt>
               <dd><a href={OFFICE_MAILTO}>{BUSINESS.email}</a></dd>
             </div>
             <div>
-              <dt class="mono">Call</dt>
+              <dt class="meta">Call</dt>
               <dd><a href={OFFICE_TEL}>{BUSINESS.phone}</a></dd>
             </div>
           </dl>
@@ -255,17 +250,11 @@ const rhythms = [
 <style>
   /* Serif headline voice (kit .serif-h), page-scoped like lily-moms' .lily-serif-h. */
   .gg-serif-h {
-    font-family: var(--serif);
-    font-weight: 400;
-    letter-spacing: -0.02em;
     line-height: 1.04;
     margin: 0;
   }
   .gg-serif-h em {
     color: var(--accent);
-  }
-  .gg-eyebrow {
-    margin-bottom: 18px;
   }
 
   /* 2 · Facts strip — 4-col hairline grid (gap:1px over --line). */
@@ -293,7 +282,6 @@ const rhythms = [
     margin: 0;
     font-size: 20px;
     font-weight: 500;
-    letter-spacing: -0.012em;
     line-height: 1.3;
   }
 
@@ -358,13 +346,7 @@ const rhythms = [
     gap: 12px;
     margin-bottom: 18px;
   }
-  .gg-rhythm-num {
-    font-size: 34px;
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 1;
-    color: var(--accent);
-  }
+
   .gg-rhythm-freq {
     color: var(--ink-3);
     text-align: right;
@@ -387,7 +369,7 @@ const rhythms = [
     border: 1px solid var(--line-strong);
     background: var(--bg);
   }
-  .gg-note .mono,
+  .gg-note .meta,
   .gg-note p {
     color: var(--ink);
     margin: 0;
@@ -428,10 +410,7 @@ const rhythms = [
     padding: 9px 16px;
     border: 1px solid var(--line-strong);
     border-radius: var(--radius-pill);
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-size: 14px;
   }
   .gg-days a:hover {
     border-color: var(--ink);
@@ -454,11 +433,8 @@ const rhythms = [
     margin-bottom: 16px;
   }
   .gg-day-h {
-    font-family: var(--serif);
-    font-weight: 400;
     font-size: clamp(32px, 3.4vw, 48px);
-    letter-spacing: -0.02em;
-    line-height: 1;
+    line-height: 1.04;
     margin: 0;
   }
   .gg-day-count {
@@ -470,10 +446,7 @@ const rhythms = [
     border-top: 2px solid var(--ink);
   }
   .gg-table thead th {
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font-size: 14px;
     color: var(--ink-3);
     font-weight: 400;
     text-align: left;
@@ -494,7 +467,6 @@ const rhythms = [
     text-align: left;
     font-size: 18px;
     font-weight: 600;
-    letter-spacing: -0.01em;
     line-height: 1.35;
     width: 58%;
     padding-right: 24px;
@@ -529,13 +501,7 @@ const rhythms = [
     gap: 64px;
     align-items: end;
   }
-  .gg-contact-eyebrow {
-    color: var(--ink-on-inverse-2);
-    margin-bottom: 24px;
-  }
-  .gg-contact-eyebrow .dot {
-    background: var(--accent-on-inverse);
-  }
+
   .gg-contact-h2 {
     font-size: clamp(40px, 5vw, 76px);
     max-width: 13ch;

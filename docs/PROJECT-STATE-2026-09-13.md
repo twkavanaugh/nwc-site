@@ -68,6 +68,16 @@ package**, and **shot list v2**.
 > ⚠ Luke is a 2024 series; the church is currently in Proverbs. It's kept as a demo until staff upload
 > the Proverbs slide (see UNVERIFIED).
 
+> **🟡 2026-12-16 — REDESIGN STEP 1 (on branch `claude/project-thread-uhlwpr`, awaiting Todd's
+> review; NOT live until merged).** Headlines are now medium-weight Newsreader with an italic
+> accent phrase; the monospace font, most section eyebrows and the 01/02 counters are gone.
+> Rules are in `brand/design-tokens.md` §3 (this reverses the Inter Tight 700 decision).
+> `.mono` is now `.meta`; new `.step-num` for ordered steps. No CMS, schema or content changes.
+> Plan: (2) shared hero / facts strip / contact band + three page templates, (3) migrate pages a
+> few at a time, (4) homepage per the approved mockup, (5) sermon list from the podcast feed
+> replacing BranchCast. Pause for Todd's feedback between steps. Older sections below that
+> mention mono labels, eyebrows or 700-weight headlines describe the site before this.
+
 ---
 
 ## TL;DR — where things stand

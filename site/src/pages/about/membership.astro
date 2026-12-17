@@ -79,17 +79,17 @@ const connect: { k: string; h: string; b: string; link?: { label: string; href: 
   <section class="mb-facts-sec" aria-label="Membership at a glance">
     <div class="wrap">
       <dl class="mb-facts">
-        <div class="mb-fact"><dt class="mono">The process</dt><dd>{word(MEMBERSHIP.steps)} steps</dd></div>
+        <div class="mb-fact"><dt class="meta">The process</dt><dd>{word(MEMBERSHIP.steps)} steps</dd></div>
         <div class="mb-fact">
-          <dt class="mono">Conversation</dt>
+          <dt class="meta">Conversation</dt>
           <dd>A brief {MEMBERSHIP.conversationMinutes} minutes with a staff leader</dd>
         </div>
         <div class="mb-fact">
-          <dt class="mono">New Members Course</dt>
+          <dt class="meta">New Members Course</dt>
           <dd>{word(MEMBERSHIP.courseClasses)} classes</dd>
         </div>
         <div class="mb-fact">
-          <dt class="mono">To complete it</dt>
+          <dt class="meta">To complete it</dt>
           <dd>Attend at least {MEMBERSHIP.courseMinClasses} of {MEMBERSHIP.courseClasses}</dd>
         </div>
       </dl>
@@ -101,7 +101,6 @@ const connect: { k: string; h: string; b: string; link?: { label: string; href: 
     <div class="wrap">
       <div class="mb-process">
         <div class="mb-intro">
-          <div class="eyebrow mb-intro-eyebrow"><span class="dot"></span>The membership process</div>
           <h2 id="mb-process-title" class="mb-serif-h mb-intro-h2">Five steps, <em>walked together.</em></h2>
           <p class="body mb-intro-p">
             It begins simply — by letting the church office know you’d like to pursue or
@@ -166,19 +165,19 @@ const connect: { k: string; h: string; b: string; link?: { label: string; href: 
               <p class="body">Attend the course and complete the following:</p>
               <ul class="mb-reqs">
                 <li>
-                  <span class="mono mb-req-k" aria-hidden="true">A</span>
+                  <span class="meta mb-req-k" aria-hidden="true">A</span>
                   <span class="mb-req-t">
                     Attend at least {MEMBERSHIP.courseMinClasses} of the {MEMBERSHIP.courseClasses} classes
                   </span>
                 </li>
                 <li>
-                  <span class="mono mb-req-k" aria-hidden="true">B</span>
+                  <span class="meta mb-req-k" aria-hidden="true">B</span>
                   <span class="mb-req-t">
                     Turn in all required documents
                     {
                       packet && (packet.inert ? (
                         <span class="mb-req-sub">
-                          Membership Packet <span class="mono mb-soon">Available soon</span>
+                          Membership Packet <span class="meta mb-soon">Available soon</span>
                         </span>
                       ) : (
                         <a
@@ -194,12 +193,12 @@ const connect: { k: string; h: string; b: string; link?: { label: string; href: 
                   </span>
                 </li>
                 <li>
-                  <span class="mono mb-req-k" aria-hidden="true">C</span>
+                  <span class="meta mb-req-k" aria-hidden="true">C</span>
                   <span class="mb-req-t">Sign the membership covenant</span>
                 </li>
               </ul>
               <div class="mb-note" role="note">
-                <span class="mono">Missed a class?</span>
+                <span class="meta">Missed a class?</span>
                 <p class="body">
                   If fewer than {MEMBERSHIP.courseMinClasses} classes are attended, you’ll
                   attend the missing classes at the next course to be considered for
@@ -229,7 +228,6 @@ const connect: { k: string; h: string; b: string; link?: { label: string; href: 
     <div class="wrap">
       <div class="mb-contact">
         <div>
-          <div class="eyebrow mb-contact-eyebrow"><span class="dot"></span>Step one</div>
           <h2 id="mb-contact-title" class="mb-serif-h mb-contact-h2">We’d love to <em>walk with you.</em></h2>
           <p class="lede mb-contact-lede">
             Simply contact the church office to let us know you’d like to pursue or consider
@@ -237,7 +235,7 @@ const connect: { k: string; h: string; b: string; link?: { label: string; href: 
           </p>
         </div>
         <div class="mb-office">
-          <div class="mono mb-office-label">Church office</div>
+          <div class="meta mb-office-label">Church office</div>
           <address>
             {BUSINESS.streetAddress}<br />{BUSINESS.city}, {BUSINESS.state}
           </address>
@@ -269,9 +267,6 @@ const connect: { k: string; h: string; b: string; link?: { label: string; href: 
   }
   /* Serif headline voice (kit .serif-h), page-scoped like lily-moms' .lily-serif-h. */
   .mb-serif-h {
-    font-family: var(--serif);
-    font-weight: 400;
-    letter-spacing: -0.02em;
     line-height: 1.04;
   }
   .mb-serif-h em {
@@ -303,7 +298,6 @@ const connect: { k: string; h: string; b: string; link?: { label: string; href: 
     margin: 0;
     font-size: 20px;
     font-weight: 500;
-    letter-spacing: -0.012em;
     line-height: 1.3;
   }
 
@@ -318,9 +312,7 @@ const connect: { k: string; h: string; b: string; link?: { label: string; href: 
     position: sticky;
     top: 120px;
   }
-  .mb-intro-eyebrow {
-    margin-bottom: 18px;
-  }
+
   .mb-intro-h2 {
     font-size: clamp(40px, 4.6vw, 68px);
     margin: 0 0 20px;
@@ -368,9 +360,9 @@ const connect: { k: string; h: string; b: string; link?: { label: string; href: 
     background: var(--bg);
     display: grid;
     place-items: center;
-    font-size: 20px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 26px;
     position: relative;
   }
   .mb-step-body {
@@ -415,7 +407,6 @@ const connect: { k: string; h: string; b: string; link?: { label: string; href: 
     font-size: 17px;
     font-weight: 600;
     line-height: 1.3;
-    letter-spacing: -0.01em;
     margin-bottom: 8px;
   }
   .mb-connect p {
@@ -485,7 +476,7 @@ const connect: { k: string; h: string; b: string; link?: { label: string; href: 
     border: 1px solid var(--line-strong);
     background: var(--bg-2);
   }
-  .mb-note .mono,
+  .mb-note .meta,
   .mb-note p {
     color: var(--ink);
     margin: 0;
@@ -517,16 +508,10 @@ const connect: { k: string; h: string; b: string; link?: { label: string; href: 
     gap: 64px;
     align-items: end;
   }
-  .mb-contact-eyebrow {
-    color: var(--ink-on-inverse-2);
-    margin-bottom: 24px;
-  }
-  .mb-contact-eyebrow .dot {
-    background: var(--accent-on-inverse);
-  }
+
   .mb-contact-h2 {
     font-size: clamp(44px, 5.6vw, 88px);
-    line-height: 1.02;
+    line-height: 1.04;
     max-width: 12ch;
     margin: 0;
   }
@@ -612,7 +597,7 @@ const connect: { k: string; h: string; b: string; link?: { label: string; href: 
     .mb-num {
       width: 40px;
       height: 40px;
-      font-size: 16px;
+      font-size: 20px;
     }
     .mb-step:not(:last-child)::after {
       left: 19px;

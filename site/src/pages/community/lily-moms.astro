@@ -60,7 +60,7 @@ const fees = [
       <div class="lily-hero-grid">
         <div>
           <img class="lily-logo" src="/lily-moms-logo.png" alt="LILY Moms" width="112" height="101" />
-          <div class="eyebrow lily-hero-eyebrow"><span class="dot"></span>Life in the Little Years · Pregnancy through kindergarten</div>
+          <div class="eyebrow lily-hero-eyebrow">Life in the Little Years · Pregnancy through kindergarten</div>
           <h1 id="lily-title" class="display-l display-l--step lily-h1">
             No mom should walk through these <span class="lily-accent">little years alone.</span>
           </h1>
@@ -98,7 +98,6 @@ const fees = [
     <div class="wrap">
       <div class="lily-heart">
         <div>
-          <div class="eyebrow lily-eyebrow"><span class="dot"></span>Our heartbeat</div>
           <h2 id="lily-heart-title" class="lily-serif-h lily-heart-h2">Deep joy. <em>Real exhaustion.</em></h2>
         </div>
         <div class="lily-heart-body">
@@ -118,7 +117,7 @@ const fees = [
         {
           facts.map((f) => (
             <div class="lily-fact">
-              <dt class="mono">{f.l}</dt>
+              <dt class="meta">{f.l}</dt>
               <dd>{f.v}</dd>
             </div>
           ))
@@ -133,7 +132,6 @@ const fees = [
     <div class="wrap lily-morning-wrap">
       <div class="section-head lily-morning-head">
         <div>
-          <div class="eyebrow lily-morning-eyebrow"><span class="dot"></span>Regular rhythms</div>
           <h2 id="lily-morning-title" class="lily-serif-h lily-morning-h2">What a LILY morning <em>looks like.</em></h2>
         </div>
         <p class="body right lily-morning-intro">
@@ -144,7 +142,7 @@ const fees = [
         {
           steps.map((s, i) => (
             <li class="lily-step">
-              <div class="lily-step-num" aria-hidden="true">0{i + 1}</div>
+              <div class="step-num lily-step-num" aria-hidden="true">{i + 1}</div>
               <h3 class="title lily-step-h">{s.t}</h3>
               <p class="body lily-step-body">{s.b}</p>
             </li>
@@ -154,11 +152,11 @@ const fees = [
       <!-- Attached to the steps as one continuous hairline grid (margin-top:1px, no top border). -->
       <div class="lily-extras">
         <div class="lily-extra">
-          <div class="mono lily-extra-label">Beyond the meetings</div>
+          <div class="meta lily-extra-label">Beyond the meetings</div>
           <p class="body lily-extra-body">There are also monthly playdates outside of our bi-monthly meetings.</p>
         </div>
         <div class="lily-extra">
-          <div class="mono lily-extra-label">For your little ones</div>
+          <div class="meta lily-extra-label">For your little ones</div>
           <p class="body lily-extra-body">
             While moms gather, children enjoy safe and engaging childcare where they can learn, play, and build friendships of their own.
           </p>
@@ -172,7 +170,6 @@ const fees = [
     <div class="wrap">
       <div class="lily-reg">
         <div>
-          <div class="eyebrow lily-eyebrow"><span class="dot"></span>Join us</div>
           <h2 id="lily-reg-title" class="lily-serif-h lily-reg-h2">Come as <em>you are.</em></h2>
           <div class="lily-actions">
             {
@@ -212,7 +209,6 @@ const fees = [
     <div class="wrap">
       <div class="lily-kids">
         <div>
-          <div class="eyebrow lily-kids-eyebrow"><span class="dot"></span>Serve with LILY Kids</div>
           <h2 id="lily-kids-title" class="display-l lily-kids-h2">Love caring for <span class="lily-kids-accent">kids?</span></h2>
           <p class="lede lily-kids-lede">
             Join our LILY Kids team! We’re looking for teachers to care for children (babies–age five) during LILY Moms meetings on the 1st and 3rd Wednesdays, October–May.
@@ -229,13 +225,13 @@ const fees = [
         </div>
         <div>
           <dl class="lily-kids-list">
-            <div><dt class="mono">Teachers serve</dt><dd>8:30–11:45 a.m.</dd></div>
-            <div><dt class="mono">Ages</dt><dd>Babies–age five</dd></div>
-            <div><dt class="mono">Pay</dt><dd>$35 per meeting</dd></div>
+            <div><dt class="meta">Teachers serve</dt><dd>8:30–11:45 a.m.</dd></div>
+            <div><dt class="meta">Ages</dt><dd>Babies–age five</dd></div>
+            <div><dt class="meta">Pay</dt><dd>$35 per meeting</dd></div>
             {
               EMAILS_APPROVED && (
                 <div>
-                  <dt class="mono">Contact</dt>
+                  <dt class="meta">Contact</dt>
                   <!-- <wbr> after the @ → the address only breaks there. -->
                   <dd><a href={`mailto:${KIDS_EMAIL}`}>NWLilyKids@<wbr />gmail.com</a></dd>
                 </div>
@@ -264,18 +260,14 @@ const fees = [
     white-space: nowrap;
     border: 0;
   }
-  .lily-eyebrow {
-    margin-bottom: 18px;
-  }
+
   .lily-accent {
     color: var(--accent);
+    font-style: italic;
   }
   /* Serif heading — same recipe as women.astro's .wm-serif-h2. Second use: candidate
      for a shared global class in its own (global.css) gate. */
   .lily-serif-h {
-    font-family: var(--serif);
-    font-weight: 400;
-    letter-spacing: -0.02em;
     line-height: 1.04;
   }
   .lily-serif-h em {
@@ -350,7 +342,6 @@ const fees = [
     font-family: var(--serif);
     font-size: clamp(22px, 2.2vw, 30px);
     line-height: 1.4;
-    letter-spacing: -0.01em;
     color: var(--ink);
     max-width: 40ch;
   }
@@ -381,7 +372,6 @@ const fees = [
     margin: 0;
     font-size: 19px;
     font-weight: 500;
-    letter-spacing: -0.012em;
     line-height: 1.35;
   }
 
@@ -409,16 +399,10 @@ const fees = [
   .lily-morning-wrap {
     position: relative;
   }
-  .lily-morning-eyebrow {
-    margin-bottom: 20px;
-    color: var(--ink-on-inverse-2);
-  }
-  .lily-morning-eyebrow .dot {
-    background: var(--accent-on-inverse);
-  }
+
   .lily-morning-h2 {
     font-size: clamp(48px, 6.4vw, 96px);
-    line-height: 1.02;
+    line-height: 1.04;
     max-width: 12ch;
     color: var(--ink-on-inverse);
     text-wrap: balance;
@@ -447,11 +431,6 @@ const fees = [
     padding: 32px 28px 36px;
   }
   .lily-step-num {
-    font-size: clamp(40px, 4vw, 56px);
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 0.9;
-    color: var(--accent);
     margin-bottom: 18px;
   }
   .lily-step-h {
@@ -517,7 +496,6 @@ const fees = [
     margin: 0;
     font-size: 32px;
     font-weight: 600;
-    letter-spacing: -0.02em;
   }
 
   /* 7 · Serve with LILY Kids — DARK band, inverse semantic tokens only (accent TEXT
@@ -532,18 +510,13 @@ const fees = [
     gap: 64px;
     align-items: start;
   }
-  .lily-kids-eyebrow {
-    margin-bottom: 24px;
-    color: var(--ink-on-inverse-2);
-  }
-  .lily-kids-eyebrow .dot {
-    background: var(--accent-on-inverse);
-  }
+
   .lily-kids-h2 {
     max-width: 12ch;
   }
   .lily-kids-accent {
     color: var(--accent-on-inverse);
+    font-style: italic;
   }
   .lily-kids-lede {
     margin-top: 28px;

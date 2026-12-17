@@ -110,7 +110,7 @@ const faqCols = [
         {
           facts.map((f) => (
             <div class="cv-fact">
-              <dt class="mono">{f.l}</dt>
+              <dt class="meta">{f.l}</dt>
               <dd>{f.v}</dd>
             </div>
           ))
@@ -124,7 +124,6 @@ const faqCols = [
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="eyebrow cv-eyebrow"><span class="dot"></span>What to expect</div>
           <h2 id="cv-flow-title" class="display-m cv-flow-h2">The flow of a Sunday.</h2>
         </div>
         <p class="body right">
@@ -141,7 +140,7 @@ const faqCols = [
                 <div class="ph cv-step-ph"><span class="ph-label">Photo · {s.k}</span></div>
               )}
               <div class="cv-step-head">
-                <span class="mono cv-step-num">0{i + 1}</span>
+                <span class="step-num cv-step-num">{i + 1}</span>
                 <h3>{s.k}</h3>
               </div>
               <p class="body">{s.b}</p>
@@ -157,7 +156,6 @@ const faqCols = [
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="eyebrow cv-eyebrow"><span class="dot"></span>Common questions</div>
           <h2 id="cv-faq-title" class="display-m">FAQ.</h2>
         </div>
       </div>
@@ -194,7 +192,7 @@ const faqCols = [
              (CLAUDE.md non-negotiable #1). -->
         <div class="ph cv-map"><span class="ph-label">Map · Wake Forest campus</span></div>
         <div class="cv-find-text">
-          <div class="eyebrow cv-eyebrow"><span class="dot"></span>Find us</div>
+          <div class="eyebrow cv-eyebrow">Find us</div>
           <h2 id="cv-find-title" class="display-m">{street}<br />{cityState}</h2>
           <p class="lede cv-find-lede">
             15 minutes north of Raleigh, just off Capital Blvd. Free parking on site, with first-time guest spots near the main entrance.
@@ -253,7 +251,6 @@ const faqCols = [
     margin: 0;
     font-size: 22px;
     font-weight: 500;
-    letter-spacing: -0.012em;
     line-height: 1.3;
   }
 
@@ -301,13 +298,8 @@ const faqCols = [
     gap: 12px;
     margin-top: 6px;
   }
-  .cv-step-num {
-    color: var(--accent);
-  }
   .cv-step h3 {
-    font-size: 20px;
-    font-weight: 600;
-    letter-spacing: -0.012em;
+    font-size: 26px;
   }
   .cv-step .body {
     margin: 0;
@@ -336,10 +328,9 @@ const faqCols = [
     align-items: center;
     gap: 24px;
     padding: 26px 0;
-    font-family: var(--display);
+    font-family: var(--sans);
     font-size: 20px;
     font-weight: 500;
-    letter-spacing: -0.012em;
     cursor: pointer;
   }
   .cv-faq summary::-webkit-details-marker {

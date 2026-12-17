@@ -80,7 +80,7 @@ const focus = [
   <section class="im-hope" aria-label="Our hope, Revelation 7:9">
     <div class="im-hope-scrim" aria-hidden="true"></div>
     <div class="wrap-narrow im-hope-inner">
-      <div class="eyebrow im-hope-eyebrow"><span class="dot"></span>Our hope · Revelation 7:9</div>
+      <div class="eyebrow im-hope-eyebrow">Our hope · Revelation 7:9</div>
       <blockquote class="im-hope-quote">
         We eagerly hope and long for the day in heaven when we will be praising King Jesus seated on the throne alongside <em>peoples from every nation, tribe, and language.</em>
       </blockquote>
@@ -92,7 +92,6 @@ const focus = [
     <div class="wrap">
       <div class="im-near">
         <div>
-          <div class="eyebrow im-eyebrow"><span class="dot"></span>Sending as discipleship</div>
           <h2 id="im-near-title" class="im-serif-h im-near-h2">Going in love, <em>near and far.</em></h2>
         </div>
         <div class="im-near-body">
@@ -103,7 +102,7 @@ const focus = [
             And once sent, the entire church remains committed to caring for those brothers and sisters who have gone to share God's love for all.
           </p>
           <div class="im-note" role="note">
-            <div class="mono im-note-label">Our model</div>
+            <div class="meta im-note-label">Our model</div>
             <p class="body im-note-body">
               This process of sending members is a part of our church discipleship model where we intentionally equip them for overseas service.
             </p>
@@ -119,7 +118,6 @@ const focus = [
       <div class="im-ways-wrap">
         <div class="section-head">
           <div>
-            <div class="eyebrow im-eyebrow"><span class="dot"></span>Through our church ministries</div>
             <h2 id="im-ways-title" class="display-m im-ways-h2">Showing God's heart for the nations.</h2>
           </div>
           <p class="body right">We seek to show God's heart for the nations through our church ministries.</p>
@@ -128,7 +126,7 @@ const focus = [
           {
             ways.map((w) => (
               <li class="im-way">
-                <div class="mono im-way-label">{w.k}</div>
+                <div class="meta im-way-label">{w.k}</div>
                 <div class="im-way-stat">{w.stat}</div>
                 <p class="body im-way-body">{w.b}</p>
               </li>
@@ -144,19 +142,19 @@ const focus = [
     <div class="wrap">
       <div class="im-enter">
         <div>
-          <div class="eyebrow im-inv-eyebrow"><span class="dot"></span>Annual missions conference</div>
+          <div class="eyebrow im-inv-eyebrow">Annual missions conference</div>
           <h2 id="im-enter-title" class="im-enter-h2">Entermission.</h2>
           <p class="lede im-enter-lede">
             Entermission is the opportunity for our church to intently focus on God's work around the world through our local engagement, church plants around the USA, and throughout the world.
           </p>
         </div>
         <div>
-          <div class="mono im-enter-list-label">Three consecutive Sundays · every year</div>
+          <div class="meta im-enter-list-label">Three consecutive Sundays · every year</div>
           <ol class="im-enter-list">
             {
               focus.map((f, i) => (
                 <li>
-                  <span class="mono im-enter-num" aria-hidden="true">0{i + 1}</span>
+                  <span class="step-num im-enter-num" aria-hidden="true">{i + 1}</span>
                   <span class="im-enter-item">{f.t}</span>
                   {f.href ? <a class="im-enter-link" href={f.href}>{f.label} →</a> : <span />}
                 </li>
@@ -173,7 +171,7 @@ const focus = [
     <div class="wrap">
       <div class="im-bread">
         <div>
-          <div class="eyebrow im-eyebrow"><span class="dot"></span>Feeling led to serve overseas?</div>
+          <div class="eyebrow im-eyebrow">Feeling led to serve overseas?</div>
           <h2 id="im-bread-title" class="display-l im-bread-h2">The Break Bread <span class="im-accent">Program.</span></h2>
         </div>
         <div class="im-bread-body">
@@ -197,13 +195,11 @@ const focus = [
   }
   .im-accent {
     color: var(--accent);
+    font-style: italic;
   }
   /* Serif heading — same recipe as women / lily-moms / training (4th use → promote
      to a shared global class in its own global.css gate). */
   .im-serif-h {
-    font-family: var(--serif);
-    font-weight: 400;
-    letter-spacing: -0.02em;
     line-height: 1.04;
   }
   .im-serif-h em {
@@ -245,15 +241,12 @@ const focus = [
     align-items: center;
     color: var(--ink-on-inverse-2);
   }
-  .im-hope-eyebrow .dot {
-    background: var(--accent-on-inverse);
-  }
+
   .im-hope-quote {
     margin: 0;
     font-family: var(--serif);
     font-size: clamp(30px, 3.8vw, 52px);
     line-height: 1.22;
-    letter-spacing: -0.015em;
     color: var(--ink-on-inverse);
     text-wrap: balance;
   }
@@ -336,8 +329,8 @@ const focus = [
   }
   .im-way-stat {
     font-size: clamp(28px, 2.8vw, 40px);
-    font-weight: 700;
-    letter-spacing: -0.03em;
+    font-family: var(--display);
+    font-weight: 500;
     line-height: 1;
     margin-bottom: 18px;
   }
@@ -361,15 +354,10 @@ const focus = [
     margin-bottom: 24px;
     color: var(--ink-on-inverse-2);
   }
-  .im-inv-eyebrow .dot {
-    background: var(--accent-on-inverse);
-  }
+
   .im-enter-h2 {
-    font-family: var(--serif);
-    font-weight: 400;
     font-size: clamp(56px, 7vw, 112px);
-    line-height: 0.98;
-    letter-spacing: -0.025em;
+    line-height: 1.04;
     overflow-wrap: anywhere; /* one long word — never overflow at 375 */
   }
   .im-enter-lede {
