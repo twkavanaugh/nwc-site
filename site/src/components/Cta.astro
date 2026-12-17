@@ -1,0 +1,31 @@
+---
+// Cta.astro — one call-to-action button, every state in one place.
+// - no `href`  → inert <button>, the site's convention for an action that isn't wired yet
+// - `external` → opens a new tab, ↗ arrow, and says so to screen readers
+export interface CtaProps {
+  label: string;
+  href?: string;
+  external?: boolean;
+}
+interface Props extends CtaProps {
+  variant?: "accent" | "ghost" | "on-inverse";
+}
+const { label, href, external = false, variant = "accent" } = Astro.props;
+const cls = `btn btn-lg btn-${variant}`;
+---
+
+{
+  href ? (
+    <a class={cls} href={href} {...(external ? { target: "_blank", rel: "noopener" } : {})}>
+      {label}
+      {external && (
+        <Fragment>
+          <span class="arr arr-out" aria-hidden="true">↗</span>
+          <span class="sr-only"> (opens in a new tab)</span>
+        </Fragment>
+      )}
+    </a>
+  ) : (
+    <button type="button" class={cls}>{label}</button>
+  )
+}

@@ -1,0 +1,69 @@
+---
+// StatementPage.astro — layout for a page that says what the church believes or is for
+// (Mission & Vision…). Centered banner → optional full-width photo → reading (slot) →
+// closing line on a warm band with up to two buttons.
+import Layout from "./Layout.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import PageHero, { type PageHeroProps } from "../components/PageHero.astro";
+import Cta, { type CtaProps } from "../components/Cta.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  trail: { label: string; href?: string }[];
+  hero: Omit<PageHeroProps, "variant" | "photo" | "photoNote">;
+  photo?: { src: string; alt: string };
+  closing?: { quote: string; primary?: CtaProps; ghost?: CtaProps };
+}
+const { title, description, trail, hero, photo, closing } = Astro.props;
+---
+
+<Layout title={title} description={description}>
+  <Breadcrumb trail={trail} />
+  <PageHero {...hero} variant="statement" />
+  {photo && <img class="st-photo" src={photo.src} alt={photo.alt} decoding="async" />}
+  <slot />
+  {
+    closing && (
+      <section class="st-close">
+        <div class="wrap-narrow">
+          <p class="st-close-quote">{closing.quote}</p>
+          <div class="st-close-actions">
+            {closing.primary && <Cta {...closing.primary} />}
+            {closing.ghost && <Cta {...closing.ghost} variant="ghost" />}
+          </div>
+        </div>
+      </section>
+    )
+  }
+</Layout>
+
+<style>
+  .st-photo {
+    width: 100%;
+    height: clamp(240px, 36vw, 520px);
+    object-fit: cover;
+    object-position: center 62%;
+    background: var(--bg-inverse);
+  }
+  .st-close {
+    background: var(--bg-2);
+    text-align: center;
+  }
+  .st-close-quote {
+    margin: 0 auto;
+    max-width: 28ch;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(24px, 2.8vw, 38px);
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  .st-close-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 40px;
+  }
+</style>

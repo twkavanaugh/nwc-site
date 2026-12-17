@@ -1,27 +1,21 @@
 ---
-import Layout from "../../layouts/Layout.astro";
-import Breadcrumb from "../../components/Breadcrumb.astro";
+import StatementPage from "../../layouts/StatementPage.astro";
 
-// Mission / Vision (/about/mission) — Direction D "Devotional".
-// Translated from brand/prototype/page-mission-devotional.jsx. Quiet, reverent,
-// centered narrow reading column; serif (var(--serif)) for accents.
-// React/onNav stripped; inline styles → semantic tokens + page-local classes.
+// Mission & Vision (/about/mission) — first page on the StatementPage layout (redesign
+// step 2, approved mockup "Statement"). The body copy is unchanged from the earlier page.
 
 const movements = [
   {
-    num: "i.",
     love: "We love God",
     word: "Know",
     body: "Loving God in response to His great love for us is the great privilege and calling of every Christian — what Jesus called the greatest commandment. Because we love God, we dwell with Him daily, gather as a church to worship, and study the Bible.",
   },
   {
-    num: "ii.",
     love: "We love one another",
     word: "Grow",
     body: "Knowing the love of God leads to love for the family of God—the church. Jesus said Christians validate their faith before a watching world by their love for one another. Because of this, we fellowship with one another in community, serve the needs of the church, and embody our faith at home.",
   },
   {
-    num: "iii.",
     love: "We love our neighbor",
     word: "Go",
     body: "The love of God in Jesus is too good to be kept to one group or people. Because we love our neighbor, we bear witness to the gospel, steward our resources for generosity, and send church members to do gospel ministry elsewhere.",
@@ -29,46 +23,32 @@ const movements = [
 ];
 ---
 
-<Layout
+<StatementPage
   title="Mission & Vision · North Wake Church"
   description="North Wake Church exists to know the love of God in Jesus Christ, grow in love for one another, and go in love to reach our neighbors near and far."
+  trail={[{ label: "Home", href: "/" }, { label: "About" }, { label: "Mission & Vision" }]}
+  hero={{
+    eyebrow: "The heartbeat of North Wake",
+    lead: "We are a family of faith that exists to",
+    accent: "know, grow, and go",
+    tail: " in love.",
+    lede: "To know the love of God in Jesus Christ, to grow in love for one another, and to go in love to reach our neighbors near and far.",
+  }}
+  photo={{ src: "/visit-worship.jpg", alt: "A pastor teaching from the stage during a Sunday service at North Wake" }}
+  closing={{
+    quote: "“Three great loves, all in response to the One Great Love of God in Jesus Christ.”",
+    primary: { label: "Plan a visit", href: "/visit" },
+    ghost: { label: "Find community", href: "/community/grow-groups" },
+  }}
 >
-  <!-- Breadcrumb (full-bleed chip bar — "About" has no page, renders as a
-       non-clickable outlined chip) -->
-  <Breadcrumb
-    trail={[{ label: "Home", href: "/" }, { label: "About" }, { label: "Mission & Vision" }]}
-  />
-
-  <!-- Hero statement -->
-  <section class="mv-hero-sec">
-    <div class="wrap-reading mv-center">
-      <div class="eyebrow mv-eyebrow">What is the heartbeat of North Wake Church?</div>
-      <p class="mv-hero-statement">
-        We are a family of faith that exists to <span class="em-accent">know</span>,
-        <span class="em-accent">grow</span>, and <span class="em-accent">go</span> in love.
+  <!-- Reading column -->
+  <section class="mv-read">
+    <div class="wrap-reading">
+      <p class="mv-lead">
+        In other words, we seek to live out three great loves,
+        <em class="em-accent">fueled by the One Greatest Love.</em>
       </p>
-    </div>
-  </section>
-
-  <!-- Mission sentence -->
-  <section class="mv-mission-sec">
-    <div class="wrap-reading mv-center">
-      <div class="mv-divider"></div>
-      <p class="body mv-mission-lead">
-        To know the love of God in Jesus Christ, to grow in love for one another,
-        and to go in love to reach our neighbors near and far.
-      </p>
-      <p class="body mv-mission-sub">
-        In other words, we seek to live out three great loves, fueled by the One
-        Greatest Love.
-      </p>
-    </div>
-  </section>
-
-  <!-- Framing paragraph -->
-  <section class="mv-framing-sec">
-    <div class="wrap-reading mv-center">
-      <p class="body mv-framing-text">
+      <p class="mv-text">
         Christian love is not mere sentiment or niceness. God's love is a strong,
         holy love that leads to deep life change. As we come to know and believe the
         love God has for us in Jesus Christ by the work of the Holy Spirit, our hearts
@@ -76,174 +56,97 @@ const movements = [
         others. So, our ministries and values are shaped around our three great loves,
         all in response to the One Great Love of God in Jesus Christ.
       </p>
-      <div class="mv-framing-cta">
-        <a class="btn btn-ghost" href="/who-is-jesus">
-          If this is unfamiliar, read “Who is Jesus?” <span class="arr">→</span>
-        </a>
-      </div>
+      <a class="mv-link" href="/who-is-jesus">If this is unfamiliar, read “Who is Jesus?”&nbsp;<span aria-hidden="true">→</span></a>
     </div>
   </section>
 
-  <!-- Three movements -->
-  <section class="mv-movements-sec">
-    <div class="wrap-reading">
-      <div class="mv-movements-intro">
-        <div class="mv-movements-intro-text">Because God has so loved us…</div>
-      </div>
-
+  <!-- Three loves -->
+  <section class="mv-loves-sec">
+    <div class="wrap mv-loves">
+      <p class="mv-because">Because God has so loved us…</p>
       {
         movements.map((m) => (
-          <div class="mv-movement">
-            <div class="mv-movement-love">{m.num} {m.love}</div>
-            <h2 class="mv-movement-word">{m.word}</h2>
-            <p class="body mv-movement-body">{m.body}</p>
+          <div class="mv-love">
+            <h2 class="mv-word">{m.word}</h2>
+            <div>
+              <h3 class="mv-love-h">{m.love}</h3>
+              <p class="mv-text">{m.body}</p>
+            </div>
           </div>
         ))
       }
     </div>
   </section>
-
-  <!-- Closing statement -->
-  <section class="mv-closing-sec">
-    <div class="wrap-reading mv-center">
-      <p class="mv-closing-quote">
-        “Three great loves, all in response to the One Great Love of God in Jesus Christ.”
-      </p>
-      <div class="mv-closing-actions">
-        <a class="btn btn-primary" href="/visit">Plan a visit <span class="arr">→</span></a>
-        <a class="btn btn-ghost" href="/community/grow-groups">Find community</a>
-      </div>
-    </div>
-  </section>
-</Layout>
+</StatementPage>
 
 <style>
-  /* Shared centering for the reading-column sections */
-  .mv-center {
-    text-align: center;
+  .mv-read {
+    padding-bottom: 40px;
   }
-
-  /* Hero statement */
-  .mv-hero-sec {
-    padding: 104px 0 0;
-  }
-  .mv-eyebrow {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 40px;
-  }
-  .mv-hero-statement {
+  .mv-lead {
+    margin: 0 0 28px;
     font-family: var(--serif);
-    font-size: clamp(28px, 4vw, 52px);
-    line-height: 1.35;
-    font-weight: 400;
-    color: var(--ink);
+    font-size: clamp(24px, 2.4vw, 30px);
+    line-height: 1.4;
     text-wrap: balance;
-    margin: 0 auto;
-    max-width: 20ch;
   }
-
-  /* Mission sentence */
-  .mv-mission-sec {
-    padding: 64px 0;
-  }
-  .mv-divider {
-    width: 48px;
-    height: 1px;
-    background: var(--line-strong);
-    margin: 0 auto 40px;
-  }
-  .mv-mission-lead {
-    font-size: 20px;
-    line-height: 1.75;
-    color: var(--ink-2);
-    max-width: 54ch;
-    margin: 0 auto;
-  }
-  .mv-mission-sub {
-    font-size: 17px;
-    line-height: 1.6;
-    color: var(--ink-3);
-    max-width: 46ch;
-    margin: 20px auto 0;
-  }
-
-  /* Framing paragraph */
-  .mv-framing-sec {
-    padding: 24px 0 16px;
-  }
-  .mv-framing-text {
-    font-size: 18px;
-    line-height: 1.8;
-    color: var(--ink-2);
-    max-width: 58ch;
-    margin: 0 auto;
-  }
-  .mv-framing-cta {
-    margin-top: 32px;
-  }
-
-  /* Three movements */
-  .mv-movements-sec {
-    padding: 0 0 32px;
-  }
-  .mv-movements-intro {
-    text-align: center;
-    padding: 48px 0 8px;
-  }
-  .mv-movements-intro-text {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: clamp(22px, 2.6vw, 30px);
-    color: var(--ink);
-  }
-  .mv-movement {
-    text-align: center;
-    padding: 56px 0;
-    border-top: 1px solid var(--line);
-  }
-  .mv-movement:last-child {
-    border-bottom: 1px solid var(--line);
-  }
-  .mv-movement-love {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 22px;
-    color: var(--accent);
-    margin-bottom: 18px;
-  }
-  .mv-movement-word {
-    font-size: clamp(40px, 6vw, 72px);
-    line-height: 1.04;
-    margin: 0 0 24px;
-  }
-  .mv-movement-body {
-    font-size: 18px;
+  .mv-text {
+    margin: 0;
+    font-size: 19px;
     line-height: 1.7;
     color: var(--ink-2);
-    max-width: 50ch;
-    margin: 0 auto;
+  }
+  .mv-link {
+    display: inline-block;
+    margin-top: 24px;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--accent);
+    border-bottom: 1px solid currentColor;
+  }
+  .mv-link:hover {
+    color: var(--ink);
   }
 
-  /* Closing statement */
-  .mv-closing-sec {
-    padding: 80px 0 96px;
+  .mv-loves-sec {
+    padding-top: 48px;
   }
-  .mv-closing-quote {
+  .mv-loves {
+    max-width: 1080px;
+  }
+  .mv-because {
+    margin: 0;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--line-strong);
+    text-align: center;
     font-family: var(--serif);
     font-style: italic;
-    font-size: clamp(22px, 2.6vw, 32px);
-    line-height: 1.5;
-    color: var(--ink);
-    max-width: 32ch;
-    margin: 0 auto;
+    font-size: 24px;
     text-wrap: balance;
+    color: var(--ink-3);
   }
-  .mv-closing-actions {
-    margin-top: 40px;
-    display: flex;
-    gap: 12px;
-    justify-content: center;
-    flex-wrap: wrap;
+  .mv-love {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 14px 48px;
+    padding: 40px 0;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .mv-word {
+    font-style: italic;
+    font-size: clamp(40px, 4vw, 52px);
+    line-height: 1;
+    color: var(--accent);
+  }
+  .mv-love-h {
+    margin-bottom: 10px;
+    font-size: 26px;
+    line-height: 1.25;
+  }
+  @media (max-width: 720px) {
+    .mv-love {
+      grid-template-columns: 1fr;
+      padding: 32px 0;
+    }
   }
 </style>

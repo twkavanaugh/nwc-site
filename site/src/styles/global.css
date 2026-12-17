@@ -274,6 +274,18 @@ h4 {
 /* -----------------------------------------------------------------------------
  * e) Page-agnostic helpers
  * -------------------------------------------------------------------------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .divider {
   border: 0;
   border-top: 1px solid var(--line);
@@ -351,6 +363,18 @@ h4 {
   color: var(--accent-ink);
 }
 
+/* For dark bands: clay-600 is too dark against --bg-inverse to read as a button. */
+.btn-on-inverse {
+  background: var(--accent-on-inverse);
+  color: var(--ink);
+}
+
+/* The page's main actions (banner, contact band). */
+.btn-lg {
+  padding: 15px 26px;
+  font-size: 16px;
+}
+
 /* On-image button variants — for the "Serif on Image" hero (text over a darkened
    photo). Token-driven; the ghost border derives from --on-image-fg via color-mix
    so no literal rgba lands here. */
@@ -375,6 +399,9 @@ h4 {
 
 .btn:hover .arr {
   transform: translateX(3px);
+}
+.btn:hover .arr-out {
+  transform: translate(2px, -2px);
 }
 
 /* -----------------------------------------------------------------------------
@@ -420,6 +447,12 @@ h4 {
 
 .row-arr {
   transition: transform 200ms ease;
+}
+
+/* A page that closes on a full-width band runs straight into the footer (no pale gap). */
+.cband + footer.footer,
+.st-close + footer.footer {
+  margin-top: 0;
 }
 
 /* Breadcrumb retired — replaced by the full-bleed <Breadcrumb> component

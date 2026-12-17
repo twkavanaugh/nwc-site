@@ -75,7 +75,16 @@ package**, and **shot list v2**.
 > `.mono` is now `.meta`; new `.step-num` for ordered steps. No CMS, schema or content changes.
 > Plan: (2) shared hero / facts strip / contact band + three page templates, (3) migrate pages a
 > few at a time, (4) homepage per the approved mockup, (5) sermon list from the podcast feed
-> replacing BranchCast. Pause for Todd's feedback between steps. Older sections below that
+> replacing BranchCast. Pause for Todd's feedback between steps.
+> **STEP 2 (2026-12-16, same branch):** shared pieces `PageHero` (split / statement),
+> `FactsStrip`, `ContactBand`, `SectionIntro`, `StepList`, `Cta` in `src/components/`; layouts
+> `MinistryPage`, `CarePage`, `StatementPage` in `src/layouts/` (each file's header says when to
+> use it). First page on each: Grow Groups, HOPE Counseling, Mission & Vision. Breadcrumbs are
+> plain text on every page (parents without a page no longer look clickable). The other pages
+> keep `WarmBandHero` or their own hero until step 3; delete `WarmBandHero` when its last page
+> moves. Grow Groups now uses `/mission-grow.jpg`; HOPE still needs a photo. New headings from the
+> approved mockup, UNVERIFIED with the church: "We'll help you find your people.", "Find a
+> group.", "Ready to talk? We're here.", "The heartbeat of North Wake". Older sections below that
 > mention mono labels, eyebrows or 700-weight headlines describe the site before this.
 
 ---
