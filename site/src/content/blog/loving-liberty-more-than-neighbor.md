@@ -14,4 +14,4 @@ draft: false
 
 This past Sunday Carson helped us understand the importance of “Theological Triage” to assist us in giving appropriate weight to the various convictions we hold.  In these passages, Paul teaches us that if someone has professed Jesus as Lord and God has accepted them, then they are of more value than any secondary or tertiary convictions I may hold.  Are there areas where you could voluntarily restrict your liberty for the sake of another’s conscience?  Take a moment and ask God to bless a brother or sister whom you know holds a differing view than you.
 
- Verse 23 states that “everything that does not come from faith is sin.” Reflect on your current habits and choices: are you fully convinced before God that they are right, or are you acting against your conscience because of social pressure or personal desire?
+Verse 23 states that “everything that does not come from faith is sin.” Reflect on your current habits and choices: are you fully convinced before God that they are right, or are you acting against your conscience because of social pressure or personal desire?

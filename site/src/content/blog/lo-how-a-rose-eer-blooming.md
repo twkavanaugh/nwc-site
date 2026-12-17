@@ -38,7 +38,9 @@ With Mary we behold it,
 The virgin mother kind.
 To show God’s love aright
 She bore to men a Savior
-When half-gone was the night.3 This Flower, whose fragrance tender
+When half-gone was the night.
+
+3 This Flower, whose fragrance tender
 With sweetness fills the air,
 Dispels with glorious splendor
 The darkness everywhere.

@@ -3,10 +3,11 @@ title: "Condemning Kindness?"
 date: 2026-03-25
 author: "Daniel Creswell"
 series: meditation-for-preparation
+scripture:
+  ref: "Romans 12:19-21"
 featured: false
 draft: false
 ---
-**Read**:  Romans 12:19-21
 > *9 Beloved, never avenge yourselves, but leave it to the wrath of God, for it is written, “Vengeance is mine, I will repay, says the Lord.” 20 To the contrary, “if your enemy is hungry, feed him; if he is thirsty, give him something to drink; for by so doing you will heap burning coals on his head.” 21 Do not be overcome by evil, but overcome evil with good.*
 
 ### Reflections
