@@ -98,31 +98,30 @@ Semantic token→ RawRole--on-image-fg--raw-sand-50cream headline / lede / butto
 
 Families
 
-Semantic tokenValueRole--display"Newsreader", Georgia, "Times New Roman", serifheadlines, display sizes--sans"Inter Tight", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serifbody, UI, small headings, labels--serif"Newsreader", Georgia, "Times New Roman", serifserif text that is not a headline: scripture, quotes, devotional copy, step numerals
+Semantic tokenValueRole--display"Besley", Georgia, "Times New Roman", serifheadlines, display sizes--sans"Inter Tight", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serifbody, UI, small headings, labels--serif"Besley", Georgia, "Times New Roman", serifserif text that is not a headline: scripture, quotes, devotional copy, step numerals
 
 
-Display = Newsreader at 500 (changed 2026-12-16, redesign step 1). This REVERSES the
-earlier decision to set display in Inter Tight 700: the site was speaking in two voices
-(literary serif on the homepage hero and Who is Jesus, heavy startup sans everywhere
-else), and the serif is the one that sounds like this church. Headlines may carry one
-short italic phrase in the accent color. Inter Tight keeps body, nav, buttons, small
-headings (.title) and labels, at 400/500/600. Nothing uses 700.
+Display = Besley at 600 (Todd's pick, 2026-12-16, redesign step 1). One serif voice on every
+page REVERSES the earlier Inter Tight 700 display decision. Wanted: modern, sturdy and soft,
+not whimsical. Newsreader was tried first and rejected as too sharp and not modern enough.
+Headlines may carry one short italic phrase in the accent color. Inter Tight keeps body, nav,
+buttons, small headings (.title) and labels, at 400/500/600. Nothing uses 700.
 
 --display and --serif hold the same stack today but are separate roles: headlines use
 --display, so they can change without touching scripture and quotes.
 
-Newsreader is self-hosted via @fontsource-variable/newsreader (latin + latin-ext, upright
-+ italic), aliased to "Newsreader" in global.css. Use the "opsz" files: they carry the
-optical-size axis as well as weight, so large headlines get the finer display cut.
+Besley is self-hosted via @fontsource-variable/besley (latin + latin-ext, upright + italic),
+aliased to "Besley" in global.css. Its weight axis is 400–900, so nothing renders lighter than
+400. It runs wide: the large display sizes are about 10% smaller than they were for Inter Tight.
 Inter Tight is self-hosted via @fontsource-variable/inter-tight. No Google Fonts CDN.
 
 The monospace font (JetBrains Mono, --mono) was RETIRED 2026-12-16. Don't bring it back.
 
 Type scale
 
-Classfontfont-sizeline-heightweightletter-spacing.display-xldisplayclamp(56px, 9vw, 156px)1.02500-0.015em.display-ldisplayclamp(44px, 6.4vw, 104px)1.04500-0.015em.display-mdisplayclamp(36px, 4.8vw, 72px)1.08500-0.01em.display-sdisplayclamp(28px, 3.4vw, 48px)1.12500-0.01em.titlesans22px1.5600normal.ledesansclamp(18px, 1.6vw, 22px)1.5400-0.005em.bodysans16px1.6400—.smallsans14px1.55——.metasans14px1.5400normal.eyebrowsans15px1.55000.08em, uppercase, accent.step-numserif italic30px1400normal, accent
+Classfontfont-sizeline-heightweightletter-spacing.display-xldisplayclamp(56px, 8.1vw, 140px)1.02600-0.025em.display-ldisplayclamp(44px, 5.76vw, 94px)1.04600-0.025em.display-mdisplayclamp(36px, 4.3vw, 65px)1.08600-0.025em.display-sdisplayclamp(28px, 3.4vw, 48px)1.12600-0.025em.titlesans22px1.5600normal.ledesansclamp(18px, 1.6vw, 22px)1.5400-0.005em.bodysans16px1.6400—.smallsans14px1.55——.metasans14px1.5400normal.eyebrowsans15px1.55000.08em, uppercase, accent.step-numserif italic30px1400normal, accent
 
-Base h1–h4: --display, 500, line-height 1.1, letter-spacing -0.01em, text-wrap balance.
+Base h1–h4: --display, 600, line-height 1.1, letter-spacing -0.025em, text-wrap balance.
 Pages should NOT set font-family, font-weight or letter-spacing on headlines; set size and
 measure only. Base body: line-height 1.5, letter-spacing -0.005em,
 font-feature-settings: "ss01","cv11".

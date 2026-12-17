@@ -69,8 +69,8 @@ package**, and **shot list v2**.
 > the Proverbs slide (see UNVERIFIED).
 
 > **🟡 2026-12-16 — REDESIGN STEP 1 (on branch `claude/project-thread-uhlwpr`, awaiting Todd's
-> review; NOT live until merged).** Headlines are now medium-weight Newsreader with an italic
-> accent phrase; the monospace font, most section eyebrows and the 01/02 counters are gone.
+> review; NOT live until merged).** Headlines are now Besley 600 (Todd picked it
+> after rejecting Newsreader) with an italic accent phrase; the monospace font, most section eyebrows and the 01/02 counters are gone.
 > Rules are in `brand/design-tokens.md` §3 (this reverses the Inter Tight 700 decision).
 > `.mono` is now `.meta`; new `.step-num` for ordered steps. No CMS, schema or content changes.
 > Plan: (2) shared hero / facts strip / contact band + three page templates, (3) migrate pages a
