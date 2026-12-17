@@ -13,6 +13,13 @@ package**, and **shot list v2**.
 > written down, and they need to be recovered from Todd before the church-facing work
 > continues.
 
+> **🟢 2026-12-17 — Beliefs-page PDFs re-hosted (the queued "Gate 3").** All five supporting
+> documents now live in `public/resources/` and each has a Resources entry (Beliefs & Policies):
+> Roles of Men and Women, Marriage/Divorce/Remarriage (Aug 2023), Church Discipline (was
+> Rackspace), Constitution & Bylaws (01-2-24), Domestic Abuse (was Mailchimp). `beliefs.ts` now
+> points at them. First step of moving all old-site resources over (inventory in the project's
+> `resource-audit/northwake-resource-inventory.xlsx`). Card descriptions are Claude's wording.
+
 > **🟢 2026-09-23 UPDATE — `/visit`, `/mission/church-planting`, `/help/care`, `/help/mercy-clinic`,
 > `/community/women`, `/community/lily-moms` SHIPPED; homepage ticker removed; first redirect
 > (`/womensministry`).** See the ★ LILY MOMS, ★ WOMEN'S MINISTRY, ★ MERCY HEALTH, ★ CARE MINISTRY, ★ CHURCH PLANTING and ★ COME VISIT sections. Read that section first; the rest of this doc is as of 09-13 except where marked.
@@ -1187,6 +1194,7 @@ The old WordPress site lives at `northwake.com`; `astro.config.mjs` `site` alrea
   cutover but are legacy hosting — re-host too.
 
 ## UNVERIFIED CONTENT — confirm with church (the real launch gate)
+- **Beliefs & Policies PDF cards (2026-12-17):** the five descriptions are Claude's wording; the Church Discipline policy PDF is undated — still the current version?
 - **★ `/community/students` image strip (2026-10-12):** three real student-ministry photos
   supplied by Todd (camp group on steps, students seated by the map wall, a small group
   talking) — **minors are identifiable: confirm photo/media consent** (same as the Kids page).
