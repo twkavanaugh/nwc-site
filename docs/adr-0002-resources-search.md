@@ -62,6 +62,9 @@ people need to type "marriage" or "advent" and see matches.
 
 ## Amendment 1 (Todd, 2026-10-11): `/blog/archive`
 
+> **Superseded 2026-12-17 by ADR 0003** (`adr-0003-blog-archive-pagefind.md`): the archive
+> is now one page per year, searched with Pagefind. This script now runs on `/resources` only.
+
 `/blog` is now paginated (static `/blog/page/N`, zero JS), so an on-page filter there
 would only search one page. Instead, a new `/blog/archive` lists **every** post in one
 compact list, and the same script, under every limit above, filters it. It is a separate

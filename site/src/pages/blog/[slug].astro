@@ -40,14 +40,21 @@ const photo = photoFor(entry, seriesMap);
     ]}
   />
 
-  <article class="bp">
+  <!-- Pagefind (ADR 0003): only blog posts carry data-pagefind-body, so the search on
+       /blog/archive indexes posts and nothing else. Meta feeds the result rows: `date` (ISO, formatted by
+       the archive script) here and `author` on the byline below. -->
+  <article
+    class="bp"
+    data-pagefind-body
+    data-pagefind-meta={`date:${d.date.toISOString().slice(0, 10)}`}
+  >
     <header class="bp-head">
-      {series && <div class="meta bp-series">{series}</div>}
+      {series && <div class="meta bp-series" data-pagefind-ignore>{series}</div>}
       <h1 class="bp-title">{d.title}</h1>
-      <div class="bp-meta">
+      <div class="bp-meta" data-pagefind-ignore>
         <div>
           <div class="meta bp-meta-k">By</div>
-          <div class="bp-meta-v">{d.author}</div>
+          <div class="bp-meta-v" data-pagefind-meta="author">{d.author}</div>
         </div>
         <div class="bp-meta-rule" aria-hidden="true"></div>
         <div>
@@ -75,7 +82,7 @@ const photo = photoFor(entry, seriesMap);
       {
         d.scripture?.ref && (
           <aside class="bp-read">
-            <div class="meta bp-read-k">Read</div>
+            <div class="meta bp-read-k" data-pagefind-ignore>Read</div>
             <div class="bp-read-ref">{d.scripture.ref}</div>
             {d.scripture.text && <p class="bp-read-text">{d.scripture.text}</p>}
           </aside>
@@ -86,7 +93,7 @@ const photo = photoFor(entry, seriesMap);
         <Content />
       </div>
 
-      <footer class="bp-author">
+      <footer class="bp-author" data-pagefind-ignore>
         <div class="bp-avatar" aria-hidden="true">{initialsOf(d.author)}</div>
         <div>
           <div class="meta bp-author-k">About the author</div>
@@ -97,7 +104,7 @@ const photo = photoFor(entry, seriesMap);
         </div>
       </footer>
 
-      <div class="bp-back">
+      <div class="bp-back" data-pagefind-ignore>
         <a class="btn btn-ghost" href="/blog">← All blog posts</a>
       </div>
     </div>

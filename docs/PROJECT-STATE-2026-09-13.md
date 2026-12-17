@@ -13,6 +13,14 @@ package**, and **shot list v2**.
 > written down, and they need to be recovered from Todd before the church-facing work
 > continues.
 
+> **🟢 2026-12-17 — Blog archive by year + Pagefind (ADR 0003).** Ahead of moving ~470 old
+> TwelveTwelve posts: `/blog/archive` is now the newest year, `/blog/archive/<year>` the rest,
+> with year links. The search box there is Pagefind (first-party glue, our own result rows) and
+> searches the full text of every post in every year. `postbuild` runs `pagefind --site dist`;
+> only blog posts are indexed (`data-pagefind-body`). In `npm run dev` there's no index, so no
+> search box; use `npm run build && npm run preview` to test search. ADR 0002's inline filter
+> now runs on `/resources` only. **Blog migration itself not started; waiting on Todd's OK.**
+
 > **🟢 2026-12-17 — Care & outreach, batch 4.** New posts: `key-scriptures-oppression-and-abuse`
 > (Care, verbatim incl. the source's duplicated Ps 10:17-18), `grieving-with-hope` (Care; Liz
 > Williams's notes + Grief Resources re-hosted; the talk audio waits on the audio home — see punch
