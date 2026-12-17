@@ -12,4 +12,4 @@ draft: false
 
 **Questions for Reflection**
 
-Do you see yourself as a person with limited abilities and gifts?  Or perhaps you see yourself as a jack-of-all-trades but master of none?  Do you see yourself as highly competent and independent?  Paul has something to say to each of these perspectives.  Do some self-assessing and ask, “Do I think of myself more highly than others?  How am I seeking to serve others, and how am I benefiting from their gifts?”
+Do you see yourself as a person with limited abilities and gifts? Or perhaps you see yourself as a jack-of-all-trades but master of none? Do you see yourself as highly competent and independent? Paul has something to say to each of these perspectives. Do some self-assessing and ask, “Do I think of myself more highly than others? How am I seeking to serve others, and how am I benefiting from their gifts?”

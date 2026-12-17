@@ -22,11 +22,11 @@ In Isaiah 10:33-34, God describes himself as wielding the axe against the trees:
 
 > *Behold, the Lord GOD of hosts will lop the boughs with terrifying power; the great in height will be hewn down, and the lofty will be brought low. He will cut down the thickets of the forest with an axe, and Lebanon will fall by the Majestic One.*
 
-Do you ever have a sad feeling when you drive by a construction site that was covered in trees just last week, and now it’s just a mess of logs and brush?  God says that is what he was doing to his rebellious people Israel.
+Do you ever have a sad feeling when you drive by a construction site that was covered in trees just last week, and now it’s just a mess of logs and brush? God says that is what he was doing to his rebellious people Israel.
 
 Paul uses the same language here in Romans: tree branches broken off. They stumbled, transgressed, failed, rejected, and were broken off.
 
-In my power, broken things stay broken. Stumbling people stay down. Trespassers go to jail. But since God is in charge, stumbling people learn to walk again;  broken trees become places of growth; and all the sad things come untrue.
+In my power, broken things stay broken. Stumbling people stay down. Trespassers go to jail. But since God is in charge, stumbling people learn to walk again; broken trees become places of growth; and all the sad things come untrue.
 
 When the Jewish people rebelled and ran from God, He mowed them down. In doing so, he was making a place for new life — new growth from the places we thought were dead.
 

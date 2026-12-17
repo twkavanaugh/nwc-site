@@ -12,7 +12,7 @@ draft: false
 
 Over the past few weeks, we as a congregation have sat under the teachings of the Psalms. We have studied Psalms 6, 8, 13, 51, 136, and 145, and up to this point the focus has been on the individual. The words “I,” “me,” and “my” are used repeatedly, and we have considered how we as individuals can use these prayers as guides for our personal prayer life.
 
-But when we come to Psalm 90 the focus shifts from the individual to the community.  The first line of this Psalm says “Lord, you have been our dwelling place.” From the very first line there is no denying that a group is participating in this prayer. Another thing to note is that this prayer is listed as a lament Psalm, which means this communal prayer was a prayer of despair, need, and seeking.
+But when we come to Psalm 90 the focus shifts from the individual to the community. The first line of this Psalm says “Lord, you have been our dwelling place.” From the very first line there is no denying that a group is participating in this prayer. Another thing to note is that this prayer is listed as a lament Psalm, which means this communal prayer was a prayer of despair, need, and seeking.
 
 Why do I think this important? Because what could we as a church, as the body of North Wake, learn from this communal Psalm?
 

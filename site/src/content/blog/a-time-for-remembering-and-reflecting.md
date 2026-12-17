@@ -10,7 +10,7 @@ draft: false
 ---
 > *<sup>25</sup> Now to him who is able to strengthen you according to my gospel and the preaching of Jesus Christ, according to the revelation of the mystery that was kept secret for long ages <sup>26</sup> but has now been disclosed and through the prophetic writings has been made known to all nations, according to the command of the eternal God, to bring about the obedience of faith— <sup>27</sup> to the only wise God be glory forevermore through Jesus Christ! Amen.*
 
-We’ve traversed the vast landscape of the book of Romans for over a year now.  God has revealed His glory, confronted our stubbornness, and called us to a more faithful way of living that requires great reflection.  As I think back through all that we’ve learned, I’m overwhelmed by what a beautiful gift this book has been to my personal communion with Jesus.  Listed below are three of many reflective questions to ponder as we close the final page of this book.  I encourage you to read back through your notes or listen back to some of the sermons that beg for more attention.  We’ll be a better people for it!
+We’ve traversed the vast landscape of the book of Romans for over a year now. God has revealed His glory, confronted our stubbornness, and called us to a more faithful way of living that requires great reflection. As I think back through all that we’ve learned, I’m overwhelmed by what a beautiful gift this book has been to my personal communion with Jesus. Listed below are three of many reflective questions to ponder as we close the final page of this book. I encourage you to read back through your notes or listen back to some of the sermons that beg for more attention. We’ll be a better people for it!
 
 ### On Grace and Transformation
 

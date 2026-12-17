@@ -39,7 +39,7 @@ draft: false
 > *10 All my enemies shall be ashamed and greatly troubled;*\
 > *they shall turn back and be put to shame in a moment.*
 
-In his small but beautiful book on the *Psalms*, Dietrich Bonhoeffer reflects on the fact that  “there is in the Psalms no quick and easy resignation to suffering. There is always struggle, anxiety, doubt.” Indeed, sometimes God’s behavior seems “too difficult to grasp. But even in the deepest hopelessness God alone remains the one addressed.”
+In his small but beautiful book on the *Psalms*, Dietrich Bonhoeffer reflects on the fact that “there is in the Psalms no quick and easy resignation to suffering. There is always struggle, anxiety, doubt.” Indeed, sometimes God’s behavior seems “too difficult to grasp. But even in the deepest hopelessness God alone remains the one addressed.”
 
 The beginning of Psalm 6 is permeated by this address, or what Bonhoeffer calls a “battle against God for God.” He explains: “The wrathful God is confronted countless times with his promise, his previous blessings, the honor of his name among men. If I am guilty, why does God not forgive me? If I am not guilty, why does he not bring my misery to an end and thus demonstrate my innocence to my enemies?”
 

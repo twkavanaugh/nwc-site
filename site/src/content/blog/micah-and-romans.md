@@ -18,7 +18,7 @@ What scriptures are you studying right now? I have just finished going through t
 
 As I read through Micah, it reminded me that the God who loves and cares and calls people to come deeper in Romans is the same God that has always been. This past Sunday Carson addressed the impact the story of Israel had on Paul as he wrote Romans, and he discussed the impact it should have had on how they saw Christ. One of our ADC classes is teaching how the Law of the Old Testament is important to Paul’s writings as well as how it affects our understanding of Romans.
 
-In order to see these themes, sometimes we have to plunge deep into the forest. I don’t want to say weeds because weeds aren’t something we want to keep. We want to keep what we learn as we study God’s word.  By plunging into the forest, we are strengthening our roots and building ourselves a firm foundation.
+In order to see these themes, sometimes we have to plunge deep into the forest. I don’t want to say weeds because weeds aren’t something we want to keep. We want to keep what we learn as we study God’s word. By plunging into the forest, we are strengthening our roots and building ourselves a firm foundation.
 
 This meditation for preparation is a little different because I want to encourage you to read the passage above and look for themes that we have seen within Romans. A few themes you can identify and look for are as follows: God’s love, God’s judgment, God’s compassion, and God’s forgiveness of sin. Identify verses within this passage of Micah where you see these themes, and then identify verses within Romans that speak to these same attributes and actions of God.
 

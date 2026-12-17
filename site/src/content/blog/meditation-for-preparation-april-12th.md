@@ -12,7 +12,7 @@ draft: false
 
 Suggested prayer for my own receiving:
 
-> Lord Jesus, King of Kings, I struggle when a human government leader does not act as “God’s Servant;” when they do not “avenge evildoers” but seem to promote and allow evil. Transform my heart to look to you Jesus for good government. You are  the perfect prince, who “in majesty rides out victoriously for the cause of truth, and meekness, and righteousness.”
+> Lord Jesus, King of Kings, I struggle when a human government leader does not act as “God’s Servant;” when they do not “avenge evildoers” but seem to promote and allow evil. Transform my heart to look to you Jesus for good government. You are the perfect prince, who “in majesty rides out victoriously for the cause of truth, and meekness, and righteousness.”
 
 As I think of someone who might struggle to hear this passage, I pray:
 
@@ -20,4 +20,4 @@ As I think of someone who might struggle to hear this passage, I pray:
 
 Suggested prayer for the preaching this Sunday:
 
-> Holy Spirit, giver of understanding,  preaching this passage is difficult for anyone who has experienced corrupt, ungodly government that works against your design for leadership. Please bring us clarity and understanding of precisely what you meant when you had Paul write this.
+> Holy Spirit, giver of understanding, preaching this passage is difficult for anyone who has experienced corrupt, ungodly government that works against your design for leadership. Please bring us clarity and understanding of precisely what you meant when you had Paul write this.

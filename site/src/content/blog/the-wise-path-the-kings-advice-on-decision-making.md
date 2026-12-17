@@ -6,7 +6,7 @@ series: meditation-for-preparation
 featured: false
 draft: false
 ---
-We make thousands of decisions every day. Most are minor—what to wear,  what to eat, what email to answer first. But eventually, we all face the big ones—career shifts, relationship dilemmas, financial crossroads, or ethical boundaries. In those moments, the noise of the world can be overwhelming, and our own emotions can cloud our judgment.
+We make thousands of decisions every day. Most are minor—what to wear, what to eat, what email to answer first. But eventually, we all face the big ones—career shifts, relationship dilemmas, financial crossroads, or ethical boundaries. In those moments, the noise of the world can be overwhelming, and our own emotions can cloud our judgment.
 
 The Book of Proverbs serves as a divine roadmap for these exact moments. It doesn’t give us a specific cheat sheet for every modern problem, but it does give us a framework for cultivating a wise heart.
 
