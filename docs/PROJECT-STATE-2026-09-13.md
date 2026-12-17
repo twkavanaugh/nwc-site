@@ -13,6 +13,15 @@ package**, and **shot list v2**.
 > written down, and they need to be recovered from Todd before the church-facing work
 > continues.
 
+> **🟢 2026-12-17 — Prayer & devotional guides, batch 3.** Eight Discipleship catalog entries
+> (`type: pdf`, re-hosted): Passion Week Devotional Guide (Apr 2026, 3.7MB, over the CMS cap
+> like the marriage guide), Lectio Divina (full guide), Prayers of Confession & Repentance,
+> Praying for Unity, Bible Reading Plan Bookmark, Personal Bible Study Sheet, Transformation
+> Guide, Personal Testimony How-To. Skipped as duplicates of files already here: the Examen
+> bookmark, the 2025 Beloved Charter, the "couples" Half Day of Prayer Guide (word-identical).
+> **Held for a missions security check:** 30 Days of Prayer for Ramadan and the Lunar New Year
+> Prayer Guide ("provided by one of our FFFs"), same concern as the Far Flung Family blog post.
+
 > **🟢 2026-12-17 — Course pages, batch 1.** Same one-post-per-course pattern as DCG: new posts
 > `isaiah-god-welcomes-the-world`, `i-am-how-god-shows-himself`, `one-next-step` (ebook re-hosted,
 > 1.5MB), `bible-teaching-resources` (from `/2tim22/`; Teaching with Q&A PDF re-hosted); the
