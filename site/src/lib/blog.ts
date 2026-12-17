@@ -35,6 +35,7 @@ export function excerptOf(entry: BlogEntry, maxWords = 40): string {
   const text = para
     .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
     .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/\\([\\`*_{}\[\]()#+\-.!?<>|~])/g, "$1") // Markdown escapes: "\?" → "?"
     .replace(/[*_`]/g, "")
     .replace(/\s+/g, " ")
     .trim();
