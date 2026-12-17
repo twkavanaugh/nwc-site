@@ -13,6 +13,35 @@ package**, and **shot list v2**.
 > written down, and they need to be recovered from Todd before the church-facing work
 > continues.
 
+> **🟢 2026-12-17 — Care & outreach, batch 4.** New posts: `key-scriptures-oppression-and-abuse`
+> (Care, verbatim incl. the source's duplicated Ps 10:17-18), `grieving-with-hope` (Care; Liz
+> Williams's notes + Grief Resources re-hosted; the talk audio waits on the audio home — see punch
+> list), `loving-our-neighbors` (George Robinson's 2016 post; 10 PDFs re-hosted; dropped "Talk to me,
+> Rob Craig, Greg Mathias or Noah Joyner" as likely out of date), `epaphras-prayer-cards`
+> (sign-up form dropped), `advent-resources` (Families; Amazon links trimmed). **Held:** Identifying
+> Oppression in Marriage (Darby Strickland/CCEF) and The Promised One (Christianity Today) for a
+> copyright check; Prayers at the Start of a New School Year (2021 anonymous student requests incl.
+> mental-health/self-harm items, Covid-era); Prayers for a Meeting (page is broken builder fragments).
+
+> **🟢 2026-12-17 — Prayer & devotional guides, batch 3.** Eight Discipleship catalog entries
+> (`type: pdf`, re-hosted): Passion Week Devotional Guide (Apr 2026, 3.7MB, over the CMS cap
+> like the marriage guide), Lectio Divina (full guide), Prayers of Confession & Repentance,
+> Praying for Unity, Bible Reading Plan Bookmark, Personal Bible Study Sheet, Transformation
+> Guide, Personal Testimony How-To. Skipped as duplicates of files already here: the Examen
+> bookmark, the 2025 Beloved Charter, the "couples" Half Day of Prayer Guide (word-identical).
+> **Held for a missions security check:** 30 Days of Prayer for Ramadan and the Lunar New Year
+> Prayer Guide ("provided by one of our FFFs"), same concern as the Far Flung Family blog post.
+
+> **🟢 2026-12-17 — Course pages, batch 1.** Same one-post-per-course pattern as DCG: new posts
+> `isaiah-god-welcomes-the-world`, `i-am-how-god-shows-himself`, `one-next-step` (ebook re-hosted,
+> 1.5MB), `bible-teaching-resources` (from `/2tim22/`; Teaching with Q&A PDF re-hosted); the
+> `fall-in-love-with-the-family-of-god` stub now has its 6 TOOL Google Docs (Noah named, no mailto).
+> Lesson outlines/handouts/audio stay on Google Docs/Drive (they survive cutover). Dropped: past
+> class dates, sign-up iframes, photos. **Held for staff:** Parenting + Marriage (existing
+> approvals), Tech-Wise (part of the Parenting questions; its filter-test links go to explicit
+> sites' legal pages), Being Christian in an Election Year (politically sensitive; AI-style notes
+> with several wrong references), Welcome (outline only, "under development"), Special Seminars
+> (empty page), the 2Tim2.2 forum sign-up (dated, unverified emails).
 > **🟢 2026-12-17 — Beliefs-page PDFs re-hosted (the queued "Gate 3").** All five supporting
 > documents now live in `public/resources/` and each has a Resources entry (Beliefs & Policies):
 > Roles of Men and Women, Marriage/Divorce/Remarriage (Aug 2023), Church Discipline (was
@@ -1193,7 +1222,22 @@ The old WordPress site lives at `northwake.com`; `astro.config.mjs` `site` alrea
   `wp-content/uploads/…` PDFs (×3) → re-hosted resources. Rackspace + Mailchimp PDFs survive
   cutover but are legacy hosting — re-host too.
 
+- **AUDIO HOME — church staff set it up, not Todd (Todd, 2026-12-17).** The old site's audio is
+  uploaded to WordPress and dies at cutover: ~60 Women's Retreat talks (2012–2026, 23–43MB each,
+  ~2GB; `/nwwomens-retreat-talks/` + `/womensministry/`), Women Caring for Women ("Grieving with
+  Hope", AD Miles "Walking Through Suffering"), and 7 pageant sing-along tracks (keep only if
+  reused). Too big for the repo (15MB cap). Plan: staff create a **church-owned podcast channel**
+  (e.g. Spotify for Creators, free) under a church email, so the church owns and can reach it;
+  then the talks are uploaded there and the site links each episode (a Resources "external link",
+  or a Retreat Talks post). Must be done **before cutover**. Rule for staff going forward:
+  sermons → as now; other talks → the podcast channel; PDFs ≤3MB → Pages CMS; bigger PDFs →
+  church Google Drive. Inventory: project file `resource-audit/northwake-resource-inventory.xlsx`.
+- **Redirects for the migrated resource pages (2026-12-17):** `/adc/isaiah/`, `/adc/iam/`,
+  `/adc/fallinlove/`, `/onenextstep/`, `/2tim22/`, `/resources/scriptures-oppression/`,
+  `/epaphras/`, `/adventresources/`, `/women-caring-for-women/`, `/tips-on-loving-our-neighbors/`
+  → their new `/resources/<slug>` posts.
 ## UNVERIFIED CONTENT — confirm with church (the real launch gate)
+- **Course posts (2026-12-17):** card descriptions are Claude's wording. Isaiah 61's "Listen" link on the old page pointed at the Isaiah 56 recording, so it was left out: is there a 61 recording? Fall in Love: OK to publish `noahj@northwake.com`? (rendered as plain name for now). One Next Step: chapter 4 has a heading only on the old page too.
 - **Beliefs & Policies PDF cards (2026-12-17):** the five descriptions are Claude's wording; the Church Discipline policy PDF is undated — still the current version?
 - **★ `/community/students` image strip (2026-10-12):** three real student-ministry photos
   supplied by Todd (camp group on steps, students seated by the map wall, a small group
