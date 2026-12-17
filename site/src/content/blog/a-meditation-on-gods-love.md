@@ -14,36 +14,36 @@ The love of God is so huge, so multifaceted.  You can’t grab it all at once, a
 
 **Psalm 136**
 
-> **<sup>1</sup>** Give thanks to the Lord, for he is good. *His love endures forever.*
-> **<sup>2</sup>** Give thanks to the God of gods. *His love endures forever.*
+> **<sup>1</sup>** Give thanks to the Lord, for he is good. *His love endures forever.*\
+> **<sup>2</sup>** Give thanks to the God of gods. *His love endures forever.*\
 > **<sup>3</sup>** Give thanks to the Lord of lords: *His love endures forever.*
 >
-> **<sup>4</sup>** to him who alone does great wonders, *His love endures forever.*
-> **<sup>5</sup>** who by his understanding made the heavens, *His love endures forever.*
-> **<sup>6</sup>** who spread out the earth upon the waters, *His love endures forever.*
-> **<sup>7</sup>** who made the great lights—*His love endures forever.*
-> **<sup>8</sup>** the sun to govern the day, *His love endures forever.*
+> **<sup>4</sup>** to him who alone does great wonders, *His love endures forever.*\
+> **<sup>5</sup>** who by his understanding made the heavens, *His love endures forever.*\
+> **<sup>6</sup>** who spread out the earth upon the waters, *His love endures forever.*\
+> **<sup>7</sup>** who made the great lights—*His love endures forever.*\
+> **<sup>8</sup>** the sun to govern the day, *His love endures forever.*\
 > **<sup>9</sup>** the moon and stars to govern the night; *His love endures forever.*
 >
-> **<sup>10</sup>** to him who struck down the firstborn of Egypt *His love endures forever.*
-> **<sup>11</sup>** and brought Israel out from among them *His love endures forever.*
+> **<sup>10</sup>** to him who struck down the firstborn of Egypt *His love endures forever.*\
+> **<sup>11</sup>** and brought Israel out from among them *His love endures forever.*\
 > **<sup>12</sup>** with a mighty hand and outstretched arm; *His love endures forever.*
 >
-> **<sup>13</sup>** to him who divided the Red Sea asunder *His love endures forever.*
-> **<sup>14</sup>** and brought Israel through the midst of it, *His love endures forever.*
+> **<sup>13</sup>** to him who divided the Red Sea asunder *His love endures forever.*\
+> **<sup>14</sup>** and brought Israel through the midst of it, *His love endures forever.*\
 > **<sup>15</sup>** but swept Pharaoh and his army into the Red Sea; *His love endures forever.*
 >
 > **<sup>16</sup>** to him who led his people through the wilderness; *His love endures forever.*
 >
-> **<sup>17</sup>** to him who struck down great kings, *His love endures forever.*
-> **<sup>18</sup>** and killed mighty kings—*His love endures forever.*
-> **<sup>19</sup>** Sihon king of the Amorites *His love endures forever.*
-> **<sup>20</sup>** and Og king of Bashan—*His love endures forever.*
-> **<sup>21</sup>** and gave their land as an inheritance, *His love endures forever.*
+> **<sup>17</sup>** to him who struck down great kings, *His love endures forever.*\
+> **<sup>18</sup>** and killed mighty kings—*His love endures forever.*\
+> **<sup>19</sup>** Sihon king of the Amorites *His love endures forever.*\
+> **<sup>20</sup>** and Og king of Bashan—*His love endures forever.*\
+> **<sup>21</sup>** and gave their land as an inheritance, *His love endures forever.*\
 > **<sup>22</sup>** an inheritance to his servant Israel. *His love endures forever.*
 >
-> **<sup>23</sup>** He remembered us in our low estate *His love endures forever.*
-> **<sup>24</sup>** and freed us from our enemies. *His love endures forever.*
+> **<sup>23</sup>** He remembered us in our low estate *His love endures forever.*\
+> **<sup>24</sup>** and freed us from our enemies. *His love endures forever.*\
 > **<sup>25</sup>** He gives food to every creature. *His love endures forever.*
 >
 > **<sup>26</sup>** Give thanks to the God of heaven. *His love endures forever.*

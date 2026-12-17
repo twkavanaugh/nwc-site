@@ -28,15 +28,15 @@ We as parents must take to heart that our foundation of parenting is based in th
 
 What if we started our parenting with the mindset of Proverbs 3:3-7?
 
-> *Let not steadfast love and faithfulness forsake you;*
-> *bind them around your neck;*
-> *write them on the tablet of your heart.*
-> *So you will find favor and good success*
-> *in the sight of God and man.Trust in the Lord with all your heart,*
-> *and do not lean on your own understanding.*
-> *In all your ways acknowledge him,*
-> *and he will make straight your paths.*
-> *Be not wise in your own eyes;*
+> *Let not steadfast love and faithfulness forsake you;*\
+> *bind them around your neck;*\
+> *write them on the tablet of your heart.*\
+> *So you will find favor and good success*\
+> *in the sight of God and man.Trust in the Lord with all your heart,*\
+> *and do not lean on your own understanding.*\
+> *In all your ways acknowledge him,*\
+> *and he will make straight your paths.*\
+> *Be not wise in your own eyes;*\
 > *fear the Lord, and turn away from evil.*
 
 I would love for my parenting to be marked with steadfast love toward my children and faithfulness to the instructions of the Lord. I want my kids to know that no matter what, they have parents who love them and will continually point them to the love and faithfulness of the Lord.

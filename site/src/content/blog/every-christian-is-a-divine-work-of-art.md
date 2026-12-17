@@ -12,15 +12,15 @@ draft: false
 >
 > *<sup>19</sup> You will say to me then, “Why does he still find fault? For who can resist his will?” <sup>20</sup> But who are you, O man, to answer back to God? Will what is molded say to its molder, “Why have you made me like this?” <sup>21</sup> Has the potter no right over the clay, to make out of the same lump one vessel for honorable use and another for dishonorable use? <sup>22</sup> What if God, desiring to show his wrath and to make known his power, has endured with much patience vessels of wrath prepared for destruction, <sup>23</sup> in order to make known the riches of his glory for vessels of mercy, which he has prepared beforehand for glory— <sup>24</sup> even us whom he has called, not from the Jews only but also from the Gentiles? <sup>25</sup> As indeed he says in Hosea,*
 >
-> *“Those who were not my people I will call ‘my people,’*
-> *and her who was not beloved I will call ‘beloved.’”*
-> *<sup>26</sup> “And in the very place where it was said to them, ‘You are not my people,’*
+> *“Those who were not my people I will call ‘my people,’*\
+> *and her who was not beloved I will call ‘beloved.’”*\
+> *<sup>26</sup> “And in the very place where it was said to them, ‘You are not my people,’*\
 > *there they will be called ‘sons of the living God.’”*
 >
 > *<sup>27</sup> And Isaiah cries out concerning Israel: “Though the number of the sons of Israel be as the sand of the sea, only a remnant of them will be saved, <sup>28</sup> for the Lord will carry out his sentence upon the earth fully and without delay.” <sup>29</sup> And as Isaiah predicted,*
 
-> *“If the Lord of hosts had not left us offspring,*
-> *we would have been like Sodom*
+> *“If the Lord of hosts had not left us offspring,*\
+> *we would have been like Sodom*\
 > *and become like Gomorrah.”*
 
 In C.S. Lewis’s book *The Problem of Pain,* he touches on two things that help us as we read this passage: our free will and the relationship of the Potter to the Clay:

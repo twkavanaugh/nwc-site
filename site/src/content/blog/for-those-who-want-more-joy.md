@@ -14,7 +14,7 @@ Our passage from Romans this week hints at one brand of joy God offers us.  Paul
 
 > I myself am convinced, my brothers and sisters, that you yourselves are full of goodness, filled with knowledge and competent to instruct one another. Yet I have written you quite boldly on some points to remind you of them again, because of the grace God gave meto be a minister of Christ Jesus to the Gentiles. He gave me the priestly duty of proclaiming the gospel of God, so that the Gentiles might become an offering acceptable to God, sanctified by the Holy Spirit. Therefore I glory in Christ Jesus in my service to God. I will not venture to speak of anything except what Christ has accomplished through me in leading the Gentiles to obey God by what I have said and done—by the power of signs and wonders, through the power of the Spirit of God. So from Jerusalem all the way around to Illyricum, I have fully proclaimed the gospel of Christ. It has always been my ambition to preach the gospel where Christ was not known, so that I would not be building on someone else’s foundation. Rather, as it is written:
 >
-> “Those who were not told about him will see,
+> “Those who were not told about him will see,\
 > and those who have not heard will understand.”
 
 Romans 15: 14-21

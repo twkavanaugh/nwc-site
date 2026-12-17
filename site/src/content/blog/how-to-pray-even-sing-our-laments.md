@@ -8,20 +8,20 @@ scripture:
 featured: false
 draft: false
 ---
-> 13 How long, O Lord? Will you forget me forever?
-> How long will you hide your face from me?
-> 2 How long must I take counsel in my soul
-> and have sorrow in my heart all the day?
+> 13 How long, O Lord? Will you forget me forever?\
+> How long will you hide your face from me?\
+> 2 How long must I take counsel in my soul\
+> and have sorrow in my heart all the day?\
 > How long shall my enemy be exalted over me?
 >
-> 3 Consider and answer me, O Lord my God;
-> light up my eyes, lest I sleep the sleep of death,
-> 4 lest my enemy say, “I have prevailed over him,”
+> 3 Consider and answer me, O Lord my God;\
+> light up my eyes, lest I sleep the sleep of death,\
+> 4 lest my enemy say, “I have prevailed over him,”\
 > lest my foes rejoice because I am shaken.
 >
-> 5 But I have trusted in your steadfast love;
-> my heart shall rejoice in your salvation.
-> 6 I will sing to the Lord,
+> 5 But I have trusted in your steadfast love;\
+> my heart shall rejoice in your salvation.\
+> 6 I will sing to the Lord,\
 > because he has dealt bountifully with me.
 
 This Psalm teaches us how to pray and even sing our laments to God.  God inspired David to write this Psalm to reveal both His desire for us to come to him honestly with our questions and sorrows and the way in which we anchor ourselves to His immovable, steadfast love.  Take a moment to reflect on these questions.
