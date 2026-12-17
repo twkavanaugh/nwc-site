@@ -13,6 +13,14 @@ package**, and **shot list v2**.
 > written down, and they need to be recovered from Todd before the church-facing work
 > continues.
 
+> **🟢 2026-12-17 — Old blog URL redirects.** All 721 old post URLs (`northwake.com/<slug>/`)
+> now have a static redirect (Astro `redirects`, same meta-refresh pages as `/womensministry`),
+> listed in `site/src/data/old-blog-redirects.json` and spread into `astro.config.mjs`: 439 go
+> to the post's new `/blog/<slug>`, 4 go to Resources (Women Caring for Women → grieving-with-hope,
+> Tips on Loving Our Neighbors → loving-our-neighbors, Testimony How-To and Domestic Abuse
+> resources → /resources), the rest (left-out and draft posts) → `/blog`. **If staff publish a
+> draft, point its old URL at the new page in that JSON.** No collisions with current routes.
+
 > **🟢 2026-12-17 — Blog migration, batch 3: essays + Teaching articles.** 118 posts (2008–2026):
 > 111 essays and the 7 Teaching articles (adult-discipleship lessons; author = the teacher named
 > in the title/byline, e.g. Jason Burgess for the Romans intro). No series (adding one needs a
@@ -1275,6 +1283,9 @@ The old WordPress site lives at `northwake.com`; `astro.config.mjs` `site` alrea
   `/adc/fallinlove/`, `/onenextstep/`, `/2tim22/`, `/resources/scriptures-oppression/`,
   `/epaphras/`, `/adventresources/`, `/women-caring-for-women/`, `/tips-on-loving-our-neighbors/`
   → their new `/resources/<slug>` posts.
+  *(Blog part done 2026-12-17: every old blog post URL redirects — incl. `/women-caring-for-women/`
+  and `/tips-on-loving-our-neighbors/`, which were blog posts. The other 8 above are old PAGES,
+  not posts: still to add.)*
 ## UNVERIFIED CONTENT — confirm with church (the real launch gate)
 - **Blog drafts (reproduced published text), 2026-12-17:** `meditation-for-preparation-oct-18th`
   (Karen Grubb, Oct 2026) is a full entry from Tim and Kathy Keller's *God's Wisdom for Navigating
