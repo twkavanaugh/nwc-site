@@ -1,0 +1,142 @@
+---
+import CarePage from "../layouts/CarePage.astro";
+import { BUSINESS } from "../data/business";
+
+// Contact page (/contact) — added 2026-12-17 at Todd's request ("a generic one").
+// Layout: CarePage, statement banner (no photo). Every fact comes from business.ts; the
+// office phone and email were CONFIRMED by Todd 2026-09-26.
+//
+// NOT on the page (not provided — don't invent): office hours, a contact form, staff
+// names/emails, a prayer-request route. Logged in the state doc. "Where to start" only
+// points at pages that already exist.
+
+const tel = `tel:+1${BUSINESS.phone.replace(/\D/g, "")}`;
+const mailto = `mailto:${BUSINESS.email}`;
+const worship = BUSINESS.serviceTimes.map((t) => t.replace(" AM", "")).join(" & ") + " AM";
+
+const facts = [
+  { label: "Call", value: BUSINESS.phone },
+  { label: "Email", value: BUSINESS.email },
+  { label: "Visit", value: `${BUSINESS.streetAddress}, ${BUSINESS.city}` },
+  { label: "Sunday worship", value: worship },
+];
+
+// Common reasons people get in touch → the page that already answers them.
+const routes = [
+  { title: "Planning a visit", body: "Service times, parking, and what Sunday morning looks like.", href: "/visit", cta: "Plan a visit" },
+  { title: "Help with bills", body: "The Care Team offers emergency help with housing and utility costs.", href: "/help/care", cta: "Care Ministry" },
+  { title: "Counseling", body: "HOPE Counseling has its own scheduler, phone line, and email.", href: "/help/hope-counseling", cta: "HOPE Counseling" },
+  { title: "Medical or dental care", body: "Free care for neighbors in need through Mercy Health Clinic.", href: "/help/mercy-clinic", cta: "Mercy Health Clinic" },
+  { title: "Becoming a member", body: "How to make North Wake your church home.", href: "/about/membership", cta: "Membership" },
+  { title: "Reporting abuse by a leader", body: "Reach the Abuse Point of Contact team directly.", href: "/resources/apoc", cta: "APOC team" },
+];
+---
+
+<CarePage
+  title="Contact · North Wake Church"
+  description={`Contact North Wake Church in Wake Forest, NC. Call ${BUSINESS.phone}, email ${BUSINESS.email}, or visit us at ${BUSINESS.streetAddress}.`}
+  trail={[{ label: "Home", href: "/" }, { label: "Contact" }]}
+  hero={{
+    variant: "statement",
+    eyebrow: "Contact us",
+    lead: "We'd love to",
+    accent: "hear from you.",
+    lede: "Call or email the church office, or stop by. Whatever you need, we'll help you find the right person.",
+    primary: { label: "Email the office", href: mailto },
+    ghost: { label: `Call ${BUSINESS.phone}`, href: tel },
+  }}
+  facts={{ label: "How to reach the church office", items: facts }}
+  contact={{
+    lead: "Come see us at",
+    accent: `${BUSINESS.streetAddress}.`,
+    text: "Everyone is welcome on Sunday mornings. For anything else, call or email the church office.",
+    lines: [
+      { value: BUSINESS.phone, href: tel },
+      { value: BUSINESS.email, href: mailto },
+    ],
+    details: [
+      { label: "Address", value: `${BUSINESS.streetAddress}, ${BUSINESS.city}, ${BUSINESS.state} ${BUSINESS.postalCode}` },
+      { label: "Worship", value: `Sundays at ${worship}` },
+    ],
+    primary: { label: "Get directions", href: BUSINESS.mapsUrl, external: true },
+  }}
+>
+  <section class="ct-routes-sec" aria-labelledby="ct-routes-title">
+    <div class="wrap">
+      <h2 id="ct-routes-title" class="display-s">Looking for something <em class="em-accent">specific?</em></h2>
+      <p class="ct-routes-lede">These pages may answer your question, or put you in touch with the right team.</p>
+      <ul class="ct-routes" role="list">
+        {
+          routes.map((r) => (
+            <li>
+              <a class="ct-route" href={r.href}>
+                <h3 class="title ct-route-h">{r.title}</h3>
+                <p class="ct-route-body">{r.body}</p>
+                <span class="ct-route-cta">
+                  {r.cta} <span aria-hidden="true">→</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</CarePage>
+
+<style>
+  .ct-routes-lede {
+    margin: 14px 0 0;
+    max-width: 56ch;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+  .ct-routes {
+    list-style: none;
+    margin: 40px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .ct-route {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 24px 26px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-card);
+    color: inherit;
+    transition: border-color 120ms ease, background 120ms ease;
+  }
+  .ct-route:hover {
+    border-color: var(--ink-3);
+    background: var(--bg-2);
+  }
+  .ct-route-h {
+    margin: 0;
+  }
+  .ct-route-body {
+    flex: 1;
+    margin: 8px 0 18px;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+  .ct-route-cta {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--accent);
+  }
+  @media (max-width: 960px) {
+    .ct-routes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 600px) {
+    .ct-routes {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
