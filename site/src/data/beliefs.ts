@@ -82,9 +82,9 @@ export const BELIEFS: Belief[] = [
   },
 ];
 
-// Supporting documents. Every URL is still on legacy hosting (old WordPress,
-// Rackspace, Mailchimp) — they all break or rot at the domain cutover. Re-hosting
-// them as Resources entries is the queued next gate (state doc ★ WHAT WE BELIEVE).
+// Supporting documents. The five PDFs were re-hosted in public/resources/ (2026-12-17)
+// and each also has a Resources entry (Beliefs & Policies) so staff can replace a
+// revised version in Pages CMS. Baptism still points at the old site (queued).
 // `href: undefined` renders the row inert ("Available soon") — honest placeholder.
 export interface BeliefDoc {
   title: string;
@@ -104,12 +104,12 @@ export const DOC_GROUPS: { label: string; docs: BeliefDoc[] }[] = [
       {
         title: "The Roles of Men and Women at North Wake",
         kind: "PDF",
-        href: "https://northwake.com/wp-content/uploads/2025/09/Mens-Womens-Roles-in-Ministry_NWC-Paper.pdf",
+        href: "/resources/roles-of-men-and-women.pdf",
       },
       {
         title: "Our Perspective on Marriage, Divorce, and Remarriage",
         kind: "PDF",
-        href: "https://northwake.com/wp-content/uploads/2023/10/NW-Marriage-Divorce-and-Remarriage-Statement-Aug-2023.pdf",
+        href: "/resources/marriage-divorce-remarriage-statement.pdf",
       },
     ],
   },
@@ -119,12 +119,12 @@ export const DOC_GROUPS: { label: string; docs: BeliefDoc[] }[] = [
       {
         title: "Our Policy on Redemptive Church Discipline",
         kind: "PDF",
-        href: "http://07a34c3432a906af7092-3b1148b80a7150d2b27189f35d5ff9dc.r28.cf2.rackcdn.com/uploaded/d/0e1195057_discipline-policy.pdf",
+        href: "/resources/church-discipline-policy.pdf",
       },
       {
         title: "The Constitution and Bylaws of North Wake Church",
         kind: "PDF",
-        href: "https://northwake.com/wp-content/uploads/2024/01/NW-Constitution-and-Bylaws-01-2-24.pdf",
+        href: "/resources/constitution-and-bylaws.pdf",
       },
     ],
   },
@@ -133,7 +133,7 @@ export const DOC_GROUPS: { label: string; docs: BeliefDoc[] }[] = [
 export const DOMESTIC_ABUSE_DOC: BeliefDoc = {
   title: "Read our Statement on Domestic Abuse",
   kind: "PDF",
-  href: "https://mcusercontent.com/7d495f89f8a10ee02758a05be/files/6db7c240-0a93-4136-80e4-2550cc2c6af6/North_Wake_Statement_on_Domestic_Abuse_FINAL.pdf",
+  href: "/resources/statement-on-domestic-abuse.pdf",
 };
 
 // Migrated from northwake.com/apoc-2/ (2026-10-10) — internal page now.
