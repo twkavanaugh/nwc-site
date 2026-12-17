@@ -12,7 +12,7 @@ interface Props {
   description: string;
   trail: { label: string; href?: string }[];
   hero: Omit<PageHeroProps, "variant" | "photo" | "photoNote">;
-  photo?: { src: string; alt: string };
+  photo?: { src: string; alt: string; caption?: string; focus?: "right" }; // focus: what a phone crop keeps
   closing?: { quote: string; primary?: CtaProps; ghost?: CtaProps };
 }
 const { title, description, trail, hero, photo, closing } = Astro.props;
@@ -21,7 +21,14 @@ const { title, description, trail, hero, photo, closing } = Astro.props;
 <Layout title={title} description={description}>
   <Breadcrumb trail={trail} />
   <PageHero {...hero} variant="statement" />
-  {photo && <img class="st-photo" src={photo.src} alt={photo.alt} decoding="async" />}
+  {
+    photo && (
+      <figure class="st-figure">
+        <img class:list={["st-photo", photo.focus && `st-photo--${photo.focus}`]} src={photo.src} alt={photo.alt} decoding="async" />
+        {photo.caption && <figcaption class="meta wrap">{photo.caption}</figcaption>}
+      </figure>
+    )
+  }
   <slot />
   {
     closing && (
@@ -39,12 +46,22 @@ const { title, description, trail, hero, photo, closing } = Astro.props;
 </Layout>
 
 <style>
+  .st-figure {
+    margin: 0;
+  }
+  .st-figure figcaption {
+    padding-top: 12px;
+  }
   .st-photo {
+    display: block;
     width: 100%;
     height: clamp(240px, 36vw, 520px);
     object-fit: cover;
     object-position: center 62%;
     background: var(--bg-inverse);
+  }
+  .st-photo--right {
+    object-position: 88% 62%;
   }
   .st-close {
     background: var(--bg-2);

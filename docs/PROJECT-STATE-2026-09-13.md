@@ -112,7 +112,14 @@ package**, and **shot list v2**.
 > a church-office contact band; a missions / training contact is still an open item.
 > `PageHero` photo takes a `caption`; `SplitText` has a "side" slot (details under the headline).
 > `#personal-ministry`, `#elder-preparation`, `#missionary-sending` are unchanged.
-> Left to move: What We Believe, Who Is Jesus, Visit (the last user of `WarmBandHero`).
+> Batch 5 = What We Believe, Who Is Jesus (both `StatementPage`), Come Visit (`MinistryPage`).
+> Words unchanged. `StatementPage` photo takes `caption` and `focus`. `WarmBandHero` is DELETED.
+> The inert buttons now email the church office: Visit "Tell us you're coming" (one `COMING`
+> constant; swap in a form when there is one), Who Is Jesus "Tell us" and "Coffee or tea, on us"
+> (`TALK`). Todd was told; confirm the office expects these. Visit's empty map box is gone (a map
+> embed still needs a written decision); `#find-us` is the contact band. The Polenov file was
+> trimmed 14px on the right (frame edge in the scan).
+> Step 3 is complete once Todd approves this batch. Next: step 4, the homepage.
 > Older sections below that
 > mention mono labels, eyebrows or 700-weight headlines describe the site before this.
 
