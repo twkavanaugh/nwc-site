@@ -451,7 +451,8 @@ h4 {
 
 /* A page that closes on a full-width band runs straight into the footer (no pale gap). */
 .cband + footer.footer,
-.st-close + footer.footer {
+.st-close + footer.footer,
+.home-jesus + footer.footer {
   margin-top: 0;
 }
 
@@ -600,9 +601,7 @@ h4 {
   .wrap .mature-exp-card,
   .wrap .mature-schedule-card,
   .wrap .rhythm-card,
-  .wrap .feed-card,
-  .wrap .community-card,
-  .wrap .care-card {
+  .wrap .feed-card {
     padding-left: 24px;
     padding-right: 24px;
   }

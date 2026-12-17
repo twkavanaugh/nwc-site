@@ -119,7 +119,19 @@ package**, and **shot list v2**.
 > (`TALK`). Todd was told; confirm the office expects these. Visit's empty map box is gone (a map
 > embed still needs a written decision); `#find-us` is the contact band. The Polenov file was
 > trimmed 14px on the right (frame edge in the scan).
-> Step 3 is complete once Todd approves this batch. Next: step 4, the homepage.
+> Todd approved batch 5 ("ok go"). **Step 3 is complete.**
+> **STEP 4 (2026-12-16, awaiting Todd's review): the homepage**, from the approved mockup. Order:
+> photo hero with times/address/directions, Know-Grow-Go, first Sunday, quote band, community
+> list, current series (CMS), events (CMS), care, Who Is Jesus. The events section is LEFT OUT
+> when nothing is upcoming and returns with the next event (tested with temporary events).
+> "Get directions" now works. Corrected to match each ministry's own page: Students (was
+> "Wednesdays 6:30 PM"), Mercy (free, not "low-cost"), Care Ministry (housing/utility help, not
+> "meals, visits"). Men and Adult Discipleship left the homepage list because they have no page;
+> **the footer still links to both and both are 404s** (open decision). The mockup's "since
+> [YEAR]" line is out until the church gives a founding year. The mockup's sermon list waits for
+> step 5. Hero text contrast measured 320-1920px, AA everywhere. No longer used on any page:
+> `home-downtown-mural.jpg` (stock), `home-welcome.jpg`, `who-is-jesus-polenov.webp`, `home-hero.jpg`.
+> Next: step 5, the sermon list from the podcast feed.
 > Older sections below that
 > mention mono labels, eyebrows or 700-weight headlines describe the site before this.
 
@@ -241,7 +253,7 @@ transfer the GitHub repo to a church org; reassign Render (swap account email, r
 ## Pages — current state (20 routes build)
 | Route | Status |
 |---|---|
-| `/` (homepage) | ✅ COMPLETE — watercolor hero; Events section queries the collection; placeholder photos in mission triad, sermon-card art, welcome band, people photo |
+| `/` (homepage) | ✅ Rebuilt 2026-12-16 (redesign step 4, on branch) — all photos are real church photos |
 | `/community/students` | ✅ COMPLETE |
 | `/about/mission` | ✅ COMPLETE — Devotional redesign |
 | `/community/grow-groups` | ✅ **COMPLETE (2026-09-26)** — Warm Band hero, facts (computed), heartbeat, 4 rhythms, day-grouped directory from the CMS, dark contact band (mailto + tel). 8 inbound links were 404s |
