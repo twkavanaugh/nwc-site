@@ -144,6 +144,8 @@ package**, and **shot list v2**.
 > box updates at once). Feed unreachable → both lists are left out, build still passes (tested).
 > The stock flag photo is gone from `/sermons` (`sermons-hero-STOCK-PLACEHOLDER.jpg` is unused).
 > The CMS series card still says Luke, now right beside the real latest sermons: needs updating.
+> **Set aside until after launch (Todd, 2026-12-17):** Local Outreach and Serve the Church are
+> off the menu. Wording and how to restore them: `docs/AFTER-LAUNCH.md`.
 > Older sections below that
 > mention mono labels, eyebrows or 700-weight headlines describe the site before this.
 
