@@ -13,6 +13,16 @@ package**, and **shot list v2**.
 > written down, and they need to be recovered from Todd before the church-facing work
 > continues.
 
+> **🟢 2026-12-17 — Course pages, batch 1.** Same one-post-per-course pattern as DCG: new posts
+> `isaiah-god-welcomes-the-world`, `i-am-how-god-shows-himself`, `one-next-step` (ebook re-hosted,
+> 1.5MB), `bible-teaching-resources` (from `/2tim22/`; Teaching with Q&A PDF re-hosted); the
+> `fall-in-love-with-the-family-of-god` stub now has its 6 TOOL Google Docs (Noah named, no mailto).
+> Lesson outlines/handouts/audio stay on Google Docs/Drive (they survive cutover). Dropped: past
+> class dates, sign-up iframes, photos. **Held for staff:** Parenting + Marriage (existing
+> approvals), Tech-Wise (part of the Parenting questions; its filter-test links go to explicit
+> sites' legal pages), Being Christian in an Election Year (politically sensitive; AI-style notes
+> with several wrong references), Welcome (outline only, "under development"), Special Seminars
+> (empty page), the 2Tim2.2 forum sign-up (dated, unverified emails).
 > **🟢 2026-12-17 — Beliefs-page PDFs re-hosted (the queued "Gate 3").** All five supporting
 > documents now live in `public/resources/` and each has a Resources entry (Beliefs & Policies):
 > Roles of Men and Women, Marriage/Divorce/Remarriage (Aug 2023), Church Discipline (was
@@ -1194,6 +1204,7 @@ The old WordPress site lives at `northwake.com`; `astro.config.mjs` `site` alrea
   cutover but are legacy hosting — re-host too.
 
 ## UNVERIFIED CONTENT — confirm with church (the real launch gate)
+- **Course posts (2026-12-17):** card descriptions are Claude's wording. Isaiah 61's "Listen" link on the old page pointed at the Isaiah 56 recording, so it was left out: is there a 61 recording? Fall in Love: OK to publish `noahj@northwake.com`? (rendered as plain name for now). One Next Step: chapter 4 has a heading only on the old page too.
 - **Beliefs & Policies PDF cards (2026-12-17):** the five descriptions are Claude's wording; the Church Discipline policy PDF is undated — still the current version?
 - **★ `/community/students` image strip (2026-10-12):** three real student-ministry photos
   supplied by Todd (camp group on steps, students seated by the map wall, a small group
