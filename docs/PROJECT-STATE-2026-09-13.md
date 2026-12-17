@@ -13,6 +13,17 @@ package**, and **shot list v2**.
 > written down, and they need to be recovered from Todd before the church-facing work
 > continues.
 
+> **🟢 2026-12-17 — Blog migration, batch 3: essays + Teaching articles.** 118 posts (2008–2026):
+> 111 essays and the 7 Teaching articles (adult-discipleship lessons; author = the teacher named
+> in the title/byline, e.g. Jason Burgess for the Romans intro). No series (adding one needs a
+> `.pages.yml` edit), so they render text-only. **Left out:** Facet of Christ (102), posts under
+> 120 words (101, links/notices), 3 announcements, 4 old Beliefs statements (now PDFs), 4 already
+> on Resources (Loving Our Neighbors, Testimony How-To, Women Caring for Women, Domestic Abuse
+> resources), 7 dated appeals (Harvey, Ukraine, Lottie Moon 2018, COVID notices, Living Room,
+> social-media resources), and the 2 missions-held posts. 3 drafts (see UNVERIFIED). Every
+> post word-diffed; rendered pages scanned. Full keep/leave list with reasons + URL map:
+> project's `blog-migration/essays-and-teaching.csv`. **Next: old-URL redirects.**
+
 > **🟢 2026-12-17 — Blog migration, batch 2: Meditations 2016–2025 (all the rest).** 293 posts
 > (2025: 52, 2024: 51, 2023: 52, 2022: 52, 2021: 53, 2020: 31, 2016: 2), same rules as batch 1,
 > plus: `<pre>` lyrics become line-broken paragraphs, pasted indents are dropped (they'd render
@@ -1279,6 +1290,13 @@ The old WordPress site lives at `northwake.com`; `astro.config.mjs` `site` alrea
   (Ligonier), `gen12-blessed-to-be-a-blessing` (2023, Dayton), `united-to-christ-in-death-…`
   (Sproul/Ligonier). `generational-disciple-making` is adapted from George Robinson's own book
   (he's a North Wake author), so it's published.
+- **Blog batch 3 (essays), 2026-12-17:** drafts `4-reasons-to-wear-a-mask-even-if-you-hate-it`
+  (2020 COVID stance; still wanted?), `our-africa-mission-trip` (missions security check),
+  `8-ideas-for-a-meaningful-thanksgiving` ("Adapted from" a published source). Author names
+  derived from old-site usernames, confirm spelling: Greg Mathias, Jake Mason, Ryan Wood, Shanna
+  Heath (Stephanie Jackson matches her other account). The 2008 marriage statement's author was a
+  web-admin account, shown as "North Wake". `recommended-reading-on-heaven` had no title on the
+  old site; the title is Claude's (it's Stu Bulman's reading list).
 - **Course posts (2026-12-17):** card descriptions are Claude's wording. Isaiah 61's "Listen" link on the old page pointed at the Isaiah 56 recording, so it was left out: is there a 61 recording? Fall in Love: OK to publish `noahj@northwake.com`? (rendered as plain name for now). One Next Step: chapter 4 has a heading only on the old page too.
 - **Beliefs & Policies PDF cards (2026-12-17):** the five descriptions are Claude's wording; the Church Discipline policy PDF is undated — still the current version?
 - **★ `/community/students` image strip (2026-10-12):** three real student-ministry photos
