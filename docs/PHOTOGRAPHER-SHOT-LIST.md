@@ -92,3 +92,6 @@ away from the edges.
 - **HOPE Counseling:** an empty, welcoming counseling room. No counselees, no staged session.
 - **Care Ministry:** Care Team volunteers. Never anyone identifiable as a recipient.
 - **Feed Ministry:** the pantry and its volunteers. No identifiable guests without consent.
+- **Women's Ministry:** a candid women's gathering, with consent from anyone recognizable.
+- **LILY Moms:** a LILY morning. Children only with parental consent; hands, mugs and tables are safe.
+- **Mature Adults:** a gathering or outing.

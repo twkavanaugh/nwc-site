@@ -13,13 +13,14 @@ export interface PageHeroProps {
   accent: string;
   tail?: string;
   lede: string;
+  logo?: { src: string; alt: string; width: number; height: number }; // a ministry's own artwork, never recolored
   photo?: { src: string; alt: string; focus?: "left" | "right" };
   photoNote?: string; // no photo yet → says what is coming
   primary?: CtaProps;
   ghost?: CtaProps;
 }
 
-const { variant = "split", eyebrow, lead, accent, tail, lede, photo, photoNote, primary, ghost } = Astro.props as PageHeroProps;
+const { variant = "split", eyebrow, lead, accent, tail, lede, logo, photo, photoNote, primary, ghost } = Astro.props as PageHeroProps;
 const split = variant === "split";
 ---
 
@@ -33,6 +34,7 @@ const split = variant === "split";
           </svg>
         )
       }
+      {logo && <img class="ph-hero-logo" {...logo} />}
       <p class="eyebrow ph-hero-eyebrow">{eyebrow}</p>
       <h1 id="page-title" class="display-m ph-hero-h1">{lead} <em class="em-accent">{accent}</em>{tail}</h1>
       <p class="lede ph-hero-lede">{lede}</p>
@@ -73,6 +75,10 @@ const split = variant === "split";
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     gap: 64px;
     align-items: center;
+  }
+  .ph-hero-logo {
+    display: block;
+    margin-bottom: 28px;
   }
   .ph-hero-eyebrow {
     margin: 0 0 20px;

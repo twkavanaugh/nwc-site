@@ -91,7 +91,15 @@ package**, and **shot list v2**.
 > the church has given none). Feed: the Hours section became the facts strip, its inert buttons
 > now go to directions or the "Three ways in" section, and "Building 2" is still UNVERIFIED.
 > Photos still needed: Care Team (never a recipient), Feed pantry, HOPE counseling room.
-> Left to move: Women, LILY Moms, Mature Adults, Students, Kids, Church Planting, International,
+> Batch 2 = Women, LILY Moms, Mature Adults (all `MinistryPage`). New shared pieces: `SplitText`
+> (headline left, text right) and `PhotoBand` (flower photo + cards; text contrast measured at
+> 5.1:1 or better, 320–1600px). LILY Moms: still no registration link and the two Gmails are still
+> gated, so the inert Register/Email buttons are gone and questions go to the church office
+> (UNVERIFIED that the office wants them); set `REGISTER_URL` / `EMAILS_APPROVED` and the real
+> buttons return. Mature Adults: the past "Tuesday, May 5" gathering and its inert RSVP/email
+> buttons were removed; questions go to the church office (UNVERIFIED, same). Photos needed for all
+> three.
+> Left to move: Students, Kids, Church Planting, International,
 > Training, Membership, What We Believe, Who Is Jesus, Visit.
 > Older sections below that
 > mention mono labels, eyebrows or 700-weight headlines describe the site before this.
