@@ -79,3 +79,19 @@ export function initialsOf(name: string): string {
 // Blog index pagination (2026-10-11): rows per page AFTER the featured post on page 1.
 // /blog, /blog/page/2, … are static pages (zero JS). Full list + search: /blog/archive.
 export const BLOG_PAGE_SIZE = 12;
+
+// Blog archive by year (2026-12-17, ADR 0003): /blog/archive shows the newest year,
+// /blog/archive/<year> every other year. Dates are UTC midnight → group in UTC.
+export function yearOf(entry: BlogEntry): number {
+  return entry.data.date.getUTCFullYear();
+}
+
+/** Years that have at least one published post, newest first. */
+export function archiveYears(posts: BlogEntry[]): number[] {
+  return [...new Set(posts.map(yearOf))].sort((a, b) => b - a);
+}
+
+/** The archive URL for a year; the newest year lives at /blog/archive itself. */
+export function archiveHref(year: number, newest: number): string {
+  return year === newest ? "/blog/archive" : `/blog/archive/${year}`;
+}
