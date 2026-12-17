@@ -1,149 +1,141 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Cta from "../components/Cta.astro";
+import SectionIntro from "../components/SectionIntro.astro";
+import SermonList from "../components/SermonList.astro";
+import { SERMONS } from "../data/sermons";
+import { getLatestSermons } from "../lib/sermons";
 import { BUSINESS } from "../data/business";
 import { getCollection } from "astro:content";
 import { getGrowGroupCount } from "../lib/grow-groups";
-// Homepage series card — staff-edited in Pages CMS ("Current Sermon Series", a
-// single form). check-content.mjs fails the build if title/artwork are missing.
+// Series section — staff-edited in Pages CMS ("Current Sermon Series", a single form).
+// check-content.mjs fails the build if title/artwork are missing.
 import currentSeries from "../data/current-series.json";
 import { isUpcoming, byStartDateAsc, formatMonth, formatDay, formatThrough, isMultiDay } from "../lib/date";
-// Live count from the Grow Groups directory (staff-edited in Pages CMS) — was a hardcoded "12".
+
+// Homepage (redesign step 4, built from Todd's approved mockup, 2026-12-16).
+// Rhythm: photo hero · plain · warm · photo band · plain · warm · (events) · dark · painting.
+
+// Live count from the Grow Groups directory (staff-edited in Pages CMS).
 const growGroupCount = await getGrowGroupCount();
 
-// Homepage "Upcoming" — top 3 upcoming events from the collection, same date
-// filter/sort as /events. Replaces the old hardcoded, unsorted, yearless list.
-// Featured-first: events with `featured: true` (CMS "Feature on homepage") take
-// the first slots, date-sorted; remaining slots fill with the soonest others, so
-// the section never goes empty just because nothing is checked.
-const upcoming = (await getCollection("events"))
-  .filter(isUpcoming)
-  .sort(byStartDateAsc);
+// Events — top 3 upcoming from the collection. Featured-first: events with `featured: true`
+// (CMS "Feature on homepage") take the first slots, date-sorted; the soonest others fill the
+// rest. With nothing upcoming the whole section is left out; it returns with the next event.
+const upcoming = (await getCollection("events")).filter(isUpcoming).sort(byStartDateAsc);
 const upcomingHome = [
   ...upcoming.filter((e) => e.data.featured),
   ...upcoming.filter((e) => !e.data.featured),
 ].slice(0, 3);
 
-// Homepage — Pass 1 of 3: Overlay hero, Service Times band.
-// (Marquee/ticker strip REMOVED 2026-09-23 — the church did not like it.)
-// Translated from brand/prototype/page-home.jsx (HeroOverlay ~57, ServiceTimes
-// ~158) + shell.jsx (Marquee) + styles.css (.marquee). React/onNav stripped;
-// onNav buttons are now real <a href> per the route map.
+// "9:00 AM", "10:45 AM" → "9:00 & 10:45 AM" (shared meridiem collapsed).
+const times = BUSINESS.serviceTimes;
+const meridiems = new Set(times.map((t) => t.split(" ")[1]));
+const serviceTimesLabel =
+  meridiems.size === 1
+    ? `${times.map((t) => t.split(" ")[0]).join(" & ")} ${[...meridiems][0]}`
+    : times.join(" & ");
 
-// Worship service times derive from BUSINESS.serviceTimes (single source of truth).
-// Service band: first time without meridiem · second time full -> "9:00 · 10:45 AM".
-const [svcTime1, svcTime2] = BUSINESS.serviceTimes;
-const svcTime1NoMeridiem = svcTime1.replace(/\s*(AM|PM)$/i, "");
+// Newest sermons from the podcast feed; [] if it can't be read, and the artwork fills the space.
+const latestSermons = await getLatestSermons(3);
 
+// All three are real church photos.
+const words = [
+  { verb: "Know", line: "the love of God in Jesus Christ", body: "Every Sunday and every week, we orient our lives around the gospel: God meets us in Jesus, and that changes everything.", img: "/mission-know.jpg", alt: "The worship band leading the congregation in song, with the lyrics on the screen above" },
+  { verb: "Grow", line: "in love for one another", body: "In Grow Groups, classes and shared meals, we open Scripture, pray honestly and carry each other's burdens.", img: "/mission-grow.jpg", alt: "A father at North Wake carrying his young son on his shoulders", focus: "right" },
+  { verb: "Go", line: "to our neighbors near and far", body: "From Wake Forest to the nations, we send and serve through local outreach, mercy ministry and global missions.", img: "/mission-go.jpg", alt: "The Wake Forest town clock downtown at dusk", focus: "right" },
+];
+
+const firstSunday = [
+  { h: "Come as you are", b: "Jeans, a suit, somewhere in between. Guest parking is up front." },
+  { h: "Grab a coffee at the Welcome Wall", b: "Someone will help you find a seat, or walk you to Kids check-in." },
+  { h: "Worship together", b: "Songs, prayer, Scripture and a sermon that takes the Bible seriously, and your questions too." },
+];
+
+// Only ministries with a page of their own. Adult Discipleship was listed until 2026-12-16,
+// but its link led to "page not found". Add a row when the page exists.
+// Each detail matches what that ministry's page says.
+const ministries = [
+  { name: "Grow Groups", detail: `${growGroupCount} groups · weekly, in homes`, href: "/community/grow-groups" },
+  { name: "Kids", detail: "Birth–5th grade · Sunday mornings", href: "/community/kids" },
+  { name: "Students", detail: "6th–12th grade · Sundays", href: "/community/students" },
+  { name: "Women", detail: "Bible studies · spring retreat", href: "/community/women" },
+  { name: "Men", detail: "Quarterly meals · fall retreat", href: "/community/men" },
+  { name: "LILY Moms", detail: "1st & 3rd Wednesdays, Oct–May", href: "/community/lily-moms" },
+  { name: "Mature Adults", detail: "1st & 3rd Tuesdays", href: "/community/mature-adults" },
+];
+
+const care = [
+  { name: "HOPE Counseling", body: "Biblical counseling, on a donation basis", href: "/help/hope-counseling" },
+  { name: "Mercy Health Clinic", body: "Free medical and dental care", href: "/help/mercy-clinic" },
+  { name: "Feed Ministry", body: "Groceries, prayer and conversation", href: "/help/feed" },
+  { name: "Care Ministry", body: "Emergency help with housing and utility bills", href: "/help/care" },
+];
 ---
 
 <Layout
   title="North Wake Church"
   description="North Wake Church is a family of faith in Wake Forest, NC — gathering each Sunday to worship Jesus and scattering through the week to love our neighbors near and far."
 >
-  <!-- ===================== HERO — "Scene + People" (devotional) ===================== -->
-  <!-- A) Photo hero — worship photo under a dark scrim, on-image type -->
-  <section class="shero">
-    <div class="shero-stage">
-      <div class="shero-bg" aria-label="A worship team leading a Sunday gathering at North Wake Church"></div>
-      <!-- Dark legibility scrim over the photo (page-local literal exception:
-           real-image scrim, not a theme color — cf. /resources featured card). -->
-      <div class="shero-scrim"></div>
-
-      <div class="wrap-narrow shero-content">
-        <div class="eyebrow fade-up shero-eyebrow">
-          <span class="dot"></span>A family of faith · <span class="shero-eyebrow-place">Wake Forest, NC</span>
-        </div>
-        <h1 class="serif fade-up shero-title" style="animation-delay: 60ms;">
-          A place to <span class="em-accent">know</span>, <span class="em-accent">grow</span>, and <span class="em-accent">go</span> in love.
-        </h1>
-        <p class="serif fade-up shero-lede" style="animation-delay: 140ms;">
-          Right here near downtown Wake Forest — gathering each Sunday to worship Jesus,
-          and scattering through the week to love one another and our neighbors near and far.
-        </p>
-        <div class="shero-actions fade-up" style="animation-delay: 200ms;">
-          <a class="btn btn-on-image-primary" href="/visit">Plan a visit <span class="arr">→</span></a>
-          <a class="btn btn-on-image-ghost" href="/sermons">Watch Sunday's sermon</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- B) Transition — serif line carries the eye from the place to the people -->
-  <section class="shero-transition-sec">
-    <div class="wrap-narrow shero-transition">
-      <div class="shero-rule" aria-hidden="true"></div>
-      <p class="serif shero-transition-line">
-        The gospel brings us together in a community shaped by grace, where we learn to love one another as Jesus has loved us.
+  <!-- Hero: photo, headline, and the two things a visitor needs (when, where) -->
+  <section class="hero" aria-labelledby="page-title">
+    <img
+      class="hero-img"
+      src="/visit-welcome.jpg"
+      alt="People chatting and laughing at a welcome table outside the church, beside a banner reading &quot;Welcome, we're glad you're here!&quot;"
+      width="1920"
+      height="1280"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="wrap hero-content">
+      <p class="eyebrow hero-eyebrow">A family of faith in Wake Forest</p>
+      <h1 id="page-title" class="hero-title">A place to know, grow, and go <em>in love.</em></h1>
+      <p class="hero-lede">
+        Near downtown Wake Forest, gathering each Sunday to worship Jesus and scattering
+        through the week to love our neighbors.
       </p>
-    </div>
-  </section>
-
-  <!-- C) The people — framed 21:9 photo with a quiet caption -->
-  <section class="shero-people-sec">
-    <div class="wrap">
-      <div class="shero-people">
-        <!-- STOCK PLACEHOLDER (Unsplash, luis-morera) — replace with the real
-             Sunday-gathering photo per docs/PHOTOGRAPHER-SHOT-LIST.md. -->
-        <div class="shero-people-photo" aria-label="Painted mural panels on a brick wall in downtown Wake Forest"></div>
-        <!-- Caption scrim (page-local literal exception: photo-darkening gradient). -->
-        <div class="shero-people-caption">
-          <div class="serif shero-people-caption-text">Planted in Wake Forest, rooted in the Gospel, living in faith, hope, and love.</div>
-        </div>
+      <div class="hero-actions">
+        <a class="btn btn-lg btn-on-image-primary" href="/visit">Plan your first Sunday</a>
+        <a class="btn btn-lg btn-on-image-ghost" href="/sermons">Watch the latest sermon</a>
       </div>
-    </div>
-  </section>
-
-  <!-- ===================== SERVICE TIMES BAND ===================== -->
-  <section class="service">
-    <div class="wrap">
-      <div class="service-band">
+      <div class="hero-bar">
         <div>
-          <div class="mono service-eyebrow">Sundays</div>
-          <div class="display-s service-time">{svcTime1NoMeridiem} <span class="sep-dot">·</span> {svcTime2}</div>
+          <p class="hero-bar-label">Sunday worship</p>
+          <p class="hero-bar-value">{serviceTimesLabel}</p>
         </div>
-        <div class="service-loc">
-          <div class="mono service-eyebrow">Location</div>
-          <div class="title service-addr">{BUSINESS.streetAddress} · {BUSINESS.city}, {BUSINESS.state}</div>
-          <div class="small service-note">Free parking · Kids check-in opens 30 min before service</div>
+        <div>
+          <p class="hero-bar-label">Find us</p>
+          <p class="hero-bar-value">{BUSINESS.streetAddress}, <span class="nowrap">{BUSINESS.city}</span></p>
         </div>
-        {/* TODO: "Get directions" has no internal route; wire to a maps link once
-            the address is verified. Inert for now (matches prototype's no-op). */}
-        <button type="button" class="btn btn-ghost service-cta">
-          Get directions <span class="arr">→</span>
-        </button>
+        <a class="hero-bar-link" href={BUSINESS.mapsUrl} target="_blank" rel="noopener">
+          <span>Get directions <span aria-hidden="true">↗</span></span>
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- ===================== MISSION TRIAD ===================== -->
-  <section class="mission">
+  <!-- Know / Grow / Go -->
+  <section aria-labelledby="words-title">
     <div class="wrap">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow head-eyebrow"><span class="dot"></span>Why we exist</div>
-          <h2 class="display-m mission-head">Three words help to shape what we do</h2>
-        </div>
-        <p class="body right">
-          Our mission isn't a slogan — it's the orbit our church moves in. Sunday
-          gathering, weekday community, sent into Wake Forest and beyond.
-        </p>
+      <div class="words-head">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M14 2v24M2 14h24" />
+        </svg>
+        <h2 id="words-title" class="display-s">Three words shape <em class="em-accent">everything we do.</em></h2>
       </div>
-      <div class="mission-grid">
+      <div class="words">
         {
-          [
-            // All three are real church photos.
-            { verb: "Know", headline: "the love of God in Jesus Christ.", body: "We orient every Sunday and every week around the gospel — that God meets us in Jesus, and that meeting changes everything.", img: "/mission-know.jpg", alt: "The worship band leading the congregation in song, with the lyrics on the screen above" },
-            { verb: "Grow", headline: "in love for one another.", body: "We don't grow in isolation. In Grow Groups, classes, and shared meals, we open Scripture, pray honestly, and bear each other's burdens.", img: "/mission-grow.jpg", alt: "A father carrying his young son on his shoulders at a Grow Groups gathering", focus: "right" },
-            { verb: "Go", headline: "in love to reach our neighbors near and far.", body: "From Wake Forest to the nations, we send and serve — through local outreach, mercy ministry, and global missions.", img: "/mission-go.jpg", alt: "The Wake Forest town clock downtown at dusk", focus: "right" },
-          ].map((it, i) => (
-            <article class="mission-item">
-              <img class:list={["mission-photo", it.focus && `mission-photo--focus-${it.focus}`]} src={it.img} alt={it.alt} loading="lazy" />
-              <div class="mission-num-row">
-                <span class="mono mission-num">0{i + 1}</span>
-                <span class="display-s mission-verb">{it.verb}</span>
+          words.map((w) => (
+            <article class="word">
+              <img class:list={["word-photo", w.focus && `word-photo--${w.focus}`]} src={w.img} alt={w.alt} loading="lazy" decoding="async" />
+              <div>
+                <h3 class="word-verb">{w.verb}</h3>
+                <p class="word-line">{w.line}</p>
+                <p class="word-body">{w.body}</p>
               </div>
-              <h3 class="title mission-headline">{it.headline}</h3>
-              <p class="body mission-body">{it.body}</p>
             </article>
           ))
         }
@@ -151,1018 +143,776 @@ const svcTime1NoMeridiem = svcTime1.replace(/\s*(AM|PM)$/i, "");
     </div>
   </section>
 
-  <!-- ===================== PLAN-VISIT TEASER ===================== -->
-  <section class="visit">
-    <div class="wrap">
-      <div class="visit-grid">
-        <div class="visit-aside">
-          <div class="eyebrow head-eyebrow"><span class="dot"></span>Plan a visit</div>
-          <h2 class="display-m visit-title">What to expect on Sunday.</h2>
-          <p class="lede visit-lede">
-            Walking into a new church can feel like a lot. Here's exactly what your
-            first Sunday at North Wake will look like — no surprises.
-          </p>
-          <div class="visit-actions">
-            <a class="btn btn-primary" href="/visit">I'm new — start here <span class="arr">→</span></a>
-          </div>
-          <div class="visit-ph">
-            <!-- Real church photo (B&W, walk-up conversation outside the building).
-                 Deliberately SHORT (21:9) band. -->
-            <img
-              class="visit-photo"
-              src="/home-welcome.jpg"
-              alt="Three men laughing together on the sidewalk outside the church, holding coffee, books and handouts"
-              loading="lazy"
-            />
-          </div>
-        </div>
-        <div>
+  <!-- First Sunday -->
+  <section class="warm" aria-labelledby="first-title">
+    <div class="wrap duo">
+      <img
+        class="first-photo"
+        src="/visit-hero-doorway.jpg"
+        alt="A smiling greeter with a name badge standing at the church's open front doors as a guest walks in"
+        loading="lazy"
+        decoding="async"
+      />
+      <div>
+        <h2 id="first-title" class="display-s">Your first Sunday, <em class="em-accent">no surprises.</em></h2>
+        <p class="intro">Walking into a new church can feel like a lot. Here's what to expect.</p>
+        <ol class="first" role="list">
           {
-            [
-              { k: "01", h: "Come as you are", b: "Jeans, a suit, somewhere in between — we don't dress to impress, we come to worship." },
-              { k: "02", h: "Find a friendly face", b: "Grab a coffee at the Welcome Wall. Our team is there to help you find your seat (and your people)." },
-              { k: "03", h: "Worship together", b: "Songs, prayer, and a sermon that takes the Bible seriously and your questions seriously, too." },
-              { k: "04", h: "Kids are well cared for", b: "Safe, joyful, gospel-centered programming for birth through 5th grade in both services." },
-            ].map((p) => (
-              <div class="visit-point">
-                <span class="mono visit-k">{p.k}</span>
+            firstSunday.map((s, i) => (
+              <li>
+                <span class="first-num" aria-hidden="true">{i + 1}</span>
                 <div>
-                  <h3 class="display-s visit-h">{p.h}</h3>
-                  <p class="body visit-b">{p.b}</p>
+                  <h3>{s.h}</h3>
+                  <p>{s.b}</p>
                 </div>
-              </div>
+              </li>
             ))
           }
-        </div>
+        </ol>
+        <Cta label="Plan your visit" href="/visit" />
       </div>
     </div>
   </section>
 
-  <!-- ===================== FIND COMMUNITY ===================== -->
-  <section class="community">
+  <!-- Quote band. The photo is decoration → empty alt. -->
+  <section class="band">
+    <img class="band-img" src="/home-hero-worship.jpg" alt="" loading="lazy" decoding="async" />
+    <div class="band-scrim" aria-hidden="true"></div>
+    <div class="wrap band-content">
+      <p class="band-line">
+        The gospel brings us together in a community shaped by grace, where we learn to love one another as Jesus has loved us.
+      </p>
+      <p class="band-note">Planted in Wake Forest, rooted in the Gospel, living in faith, hope, and love.</p>
+    </div>
+  </section>
+
+  <!-- Community -->
+  <section aria-labelledby="community-title">
     <div class="wrap">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow head-eyebrow"><span class="dot"></span>Find community</div>
-          <h2 class="display-m community-head">North Wake is a people, not a building.</h2>
-        </div>
-        <p class="body right">
-          Sunday is a doorway, but life happens around the table. Find your people —
-          a Grow Group, a class, a ministry that fits the season you're in.
+      <SectionIntro
+        id="community-title"
+        lead="A people,"
+        accent={"not\u00a0a\u00a0building."}
+        text="Sunday is the doorway. Life happens around the table. Find the people who fit the season you're in."
+      />
+      <div class="duo duo--list">
+        <img
+          class="community-photo"
+          src="/students-small-group.jpg"
+          alt="Five students turned toward each other in a row of seats, talking in a small group"
+          loading="lazy"
+          decoding="async"
+        />
+        <ul class="rows" role="list">
+          {
+            ministries.map((m) => (
+              <li>
+                <a class="row" href={m.href}>
+                  <span class="row-name">{m.name}</span>
+                  <span class="row-detail">{m.detail}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Current series (CMS) beside the latest sermons (podcast feed). The artwork is a 16:9
+       slide, always shown whole. -->
+  <section class="warm" aria-labelledby="series-title">
+    <div class="wrap duo duo--series">
+      <div>
+        <img class="series-art" src={currentSeries.image} alt={currentSeries.imageAlt} loading="lazy" decoding="async" />
+        <p class="series-kicker">Now teaching{currentSeries.season?.trim() && ` · ${currentSeries.season.trim()}`}</p>
+        <h2 id="series-title" class="display-s">{currentSeries.title}</h2>
+        {currentSeries.subtitle?.trim() && <p class="intro">{currentSeries.subtitle}</p>}
+        {currentSeries.description?.trim() && <p class="intro">{currentSeries.description}</p>}
+      </div>
+      <div>
+        {latestSermons.length > 0 && (
+          <Fragment>
+            <h2 class="title series-latest">Latest sermons</h2>
+            <SermonList sermons={latestSermons} />
+          </Fragment>
+        )}
+        <div class="series-cta"><Cta label="All sermons" href="/sermons" /></div>
+        <p class="series-links">
+          <a href={SERMONS.apple} target="_blank" rel="noopener">Apple Podcasts<span class="sr-only"> (opens in a new tab)</span></a>
+          <a href={SERMONS.spotify} target="_blank" rel="noopener">Spotify<span class="sr-only"> (opens in a new tab)</span></a>
         </p>
       </div>
-
-      <div class="hairline-grid community-grid">
-        {
-          [
-            { name: "Grow Groups", meta: `${growGroupCount} active groups · weekly`, body: "Mid-sized groups meeting in homes across Wake Forest. Share a meal, open Scripture, pray honestly, repeat.", href: "/community/grow-groups" },
-            { name: "Adult Discipleship", meta: "8-week classes · Sundays 9 AM", body: "Theology and life classes for every season — from foundations of the faith to parenting, marriage, and money.", href: "/community/adult-discipleship" },
-            { name: "Students", meta: "6th–12th · Wednesdays 6:30 PM", body: "A ministry for students and families to follow Jesus together — rooted in Colossians 1: presenting everyone mature in Christ.", href: "/community/students" },
-            { name: "Kids", meta: "Birth–5th · Sunday mornings", body: "A safe, joyful place where kids hear that Jesus loves them and learn to love him back. Check-in 30 min before service.", href: "/community/kids" },
-            { name: "Women", meta: "Bible studies · retreats", body: "Studies in the Word, friendships across generations, and gatherings that point women to the steadfast love of Christ.", href: "/community/women" },
-            { name: "Men", meta: "Breakfast · book studies", body: "Men sharpening men — meeting over coffee and Scripture to grow into faithful husbands, fathers, and friends.", href: "/community/men" },
-          ].map((g) => (
-            <a class="community-card" href={g.href}>
-              <div class="mono community-meta">{g.meta}</div>
-              <h3 class="display-s community-name">{g.name}</h3>
-              <p class="body community-body">{g.body}</p>
-              <div class="community-cta">
-                <span class="small label">Learn more</span>
-                <span class="row-arr">→</span>
-              </div>
-            </a>
-          ))
-        }
-      </div>
-
-      <div class="community-all">
-        <a class="btn btn-ghost" href="/community/grow-groups">See all ministries <span class="arr">→</span></a>
-      </div>
     </div>
   </section>
 
-  <!-- ===================== LATEST SERMON ===================== -->
-  <section class="latest">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow head-eyebrow"><span class="dot"></span>Now teaching</div>
-          <h2 class="display-m latest-head">Our Current Study Series:</h2>
+  <!-- Events (CMS) — only when something is coming up -->
+  {
+    upcomingHome.length > 0 && (
+      <section aria-labelledby="events-title">
+        <div class="wrap">
+          <SectionIntro id="events-title" lead="Coming up" accent="at North Wake." />
+          <ul class="rows" role="list">
+            {upcomingHome.map((e) => (
+              <li>
+                <a class="row event" href={`/events/${e.id}`}>
+                  <span class="event-date">{formatMonth(e.data.startDate)} {formatDay(e.data.startDate)}</span>
+                  <span class="row-name">{e.data.title}</span>
+                  <span class="row-detail">
+                    {[isMultiDay(e.data) && formatThrough(e.data.endDate!), e.data.time ?? e.data.subtitle].filter(Boolean).join(" · ")}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div class="events-all"><Cta label="Full calendar" href="/events" variant="ghost" /></div>
         </div>
-        <p class="body right">
-          We're teaching through a book of the Bible each season. Listen along, or browse
-          the full archive by speaker, series, or book.
+      </section>
+    )
+  }
+
+  <!-- Care -->
+  <section class="care" aria-labelledby="care-title">
+    <div class="wrap duo duo--care">
+      <div>
+        <h2 id="care-title" class="display-s">When life is hard, <em>you don't walk alone.</em></h2>
+        <p class="care-intro">
+          Four ministries serve the hurting, the hungry and the worn out, members and neighbors alike.
         </p>
+        <ul class="care-list" role="list">
+          {
+            care.map((c) => (
+              <li>
+                <a href={c.href}>
+                  <span class="care-name">{c.name}</span>
+                  <span class="care-body">{c.body}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
       </div>
-
-      <a class="sermon-card" href="/sermons">
-        <div class="sermon-art">
-          <img
-            class="sermon-art-img"
-            src={currentSeries.image}
-            alt={currentSeries.imageAlt}
-            loading="lazy"
-          />
-        </div>
-        <div class="sermon-body">
-          <div class="mono sermon-kicker">
-            Current series{currentSeries.season?.trim() && ` · ${currentSeries.season.trim()}`}
-          </div>
-          <h3 class="display-m sermon-title">{currentSeries.title}</h3>
-          {currentSeries.subtitle?.trim() && <p class="sermon-sub">{currentSeries.subtitle}</p>}
-          {currentSeries.description?.trim() && <p class="body sermon-lede">{currentSeries.description}</p>}
-          <div class="sermon-foot">
-            <span class="mono sermon-listen">Listen to the latest message →</span>
-            {/* Card-level link already targets /sermons; this is a styled span,
-                not a nested anchor (invalid HTML). */}
-            <span class="btn btn-ghost">Sermon archive</span>
-          </div>
-        </div>
-      </a>
+      <img
+        class="care-photo"
+        src="/mercy-hero-clinic.jpg"
+        alt="Two Mercy Health Clinic volunteers at a table with a patient, going over paperwork"
+        loading="lazy"
+        decoding="async"
+      />
     </div>
   </section>
 
-  <!-- ===================== CARE (dark band) ===================== -->
-  <section class="care">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow head-eyebrow care-eyebrow"><span class="dot"></span>Find help</div>
-          <h2 class="display-m care-title">When life is hard, you don't walk alone.</h2>
-        </div>
-        <p class="body right care-note">
-          North Wake operates four ministries that exist to serve the wounded, the
-          hungry, and the worn-out — members and neighbors alike.
-        </p>
-      </div>
-
-      <div class="care-grid">
-        {
-          [
-            { name: "Hope Counseling Center", tag: "Counseling", body: "Christ-centered, Scripture-driven biblical counseling for the church and the community.", href: "/help/hope-counseling" },
-            { name: "Mercy Health Clinic", tag: "Health", body: "Free and low-cost medical care offered as a tangible expression of God's love.", href: "/help/mercy-clinic" },
-            { name: "Feed Ministry", tag: "Food pantry", body: "More than groceries — meaningful conversations, prayer, and witness alongside material help.", href: "/help/feed" },
-            { name: "Care Ministry", tag: "Care", body: "Meals, visits, and presence for members walking through illness, grief, and hard seasons.", href: "/help/care" },
-          ].map((c) => (
-            <a class="care-card" href={c.href}>
-              <span class="mono care-tag">{c.tag}</span>
-              <h3 class="title care-name">{c.name}</h3>
-              <p class="small care-body">{c.body}</p>
-              <div class="care-cta">
-                <span>Learn more</span>
-                <span>→</span>
-              </div>
-            </a>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== EVENTS + WHO IS JESUS ===================== -->
-  <section class="events">
-    <div class="wrap">
-      <div class="events-grid">
-        <div>
-          <div class="eyebrow head-eyebrow"><span class="dot"></span>What's next</div>
-          <h2 class="display-m events-title">Events.</h2>
-          <div class="events-list">
-            {
-              upcomingHome.length === 0 ? (
-                <p class="events-empty">No events right now — check back soon.</p>
-              ) : (
-                upcomingHome.map((e) => (
-                  <a class="row-link event-row" href={`/events/${e.id}`}>
-                    <div class="event-left">
-                      <div class="event-date">
-                        <div class="mono event-month">{formatMonth(e.data.startDate)}</div>
-                        <div class="display-s event-day">{formatDay(e.data.startDate)}</div>
-                      </div>
-                      <div>
-                        <div class="title event-name">{e.data.title}</div>
-                        {isMultiDay(e.data) && (
-                          <div class="event-through">{formatThrough(e.data.endDate!)}</div>
-                        )}
-                        {(e.data.time ?? e.data.subtitle) && (
-                          <div class="small">{e.data.time ?? e.data.subtitle}</div>
-                        )}
-                      </div>
-                    </div>
-                    <span class="row-arr event-arr">→</span>
-                  </a>
-                ))
-              )
-            }
-          </div>
-          <div class="events-actions">
-            <a class="btn btn-ghost" href="/events">Full calendar <span class="arr">→</span></a>
-          </div>
-        </div>
-
-        <aside class="jesus-aside">
-          <div class="eyebrow head-eyebrow jesus-eyebrow"><span class="dot"></span>Curious about faith?</div>
-          <h3 class="display-m jesus-title">Who is Jesus?</h3>
-          <p class="body jesus-body">
-            Maybe you're not a Christian. Maybe you used to be. Maybe you've never
-            thought about it seriously. This is a page written for honest questions —
-            no jargon, no pressure.
-          </p>
-          <div class="jesus-actions">
-            <a class="btn btn-accent jesus-btn" href="/who-is-jesus">Read it <span class="arr">→</span></a>
-            <p class="jesus-credit">On the Lake of Tiberias · Vasily Polenov, 1888</p>
-          </div>
-          {/* Narrow cards only (≤1200): the whole painting, faded in at its top edge.
-              Wide cards show it as the card background instead. Decorative. */}
-          <img
-            class="jesus-art"
-            src="/who-is-jesus-polenov.webp"
-            alt=""
-            width="1134"
-            height="1009"
-            loading="lazy"
-            decoding="async"
-          />
-        </aside>
-      </div>
+  <!-- Who is Jesus -->
+  <section class="home-jesus" aria-labelledby="jesus-title">
+    <img class="jesus-img" src="/who-is-jesus-hero-polenov.jpg" alt="" width="1906" height="966" loading="lazy" decoding="async" />
+    <div class="jesus-fade" aria-hidden="true"></div>
+    <div class="wrap jesus-content">
+      <p class="series-kicker">Curious about faith?</p>
+      <h2 id="jesus-title" class="display-m">Who is <em class="em-accent">Jesus?</em></h2>
+      <p class="intro">
+        Maybe you're not a Christian. Maybe you used to be. This page is for honest
+        questions, with no jargon and no pressure.
+      </p>
+      <div class="jesus-cta"><Cta label="Start reading" href="/who-is-jesus" /></div>
+      <p class="jesus-credit">On the Lake of Tiberias · Vasily Polenov, 1888</p>
     </div>
   </section>
 </Layout>
 
 <style>
-  /* ============ HERO — "Scene + People" (devotional) ============ */
-  /* A) Photo hero. The prototype spec's [data-theme="dim"] is NOT used (dropped
-     site-wide, design-tokens.md §7); on-photo type uses the on-image / inverse
-     semantics instead, same translation as the /resources featured card. */
-  .shero {
-    padding: 0;
+  /* ---------- Shared on this page ---------- */
+  .warm {
+    background: var(--bg-2);
   }
-  .shero-stage {
-    position: relative;
-    width: 100%;
-    min-height: 76vh;
-    display: flex;
-    overflow: hidden;
-  }
-  .shero-bg {
-    position: absolute;
-    inset: 0;
-    background-image: url("/home-hero-worship.jpg");
-    background-size: cover;
-    /* Keeps the band and the center aisle in frame when cover crops the sides. */
-    background-position: center 40%;
-    background-color: var(--bg-inverse); /* shows only if the photo fails */
-  }
-  /* DOCUMENTED page-local literal exception: real-image scrim (rgba of ink-900
-     #1a1814), not a theme color. Stops set by a worst-pixel WCAG AA check at
-     1440/1024/768/375 (spec start 0.60 middle let the string/ceiling lights
-     behind "go", the lede and the eyebrow dip below AA). If a new crop reads
-     too bright, deepen the stops; never lighten the text. */
-  .shero-scrim {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      180deg,
-      rgba(26, 24, 20, 0.74) 0%,
-      rgba(26, 24, 20, 0.7) 45%,
-      rgba(26, 24, 20, 0.8) 100%
-    );
-  }
-  .shero-content {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+  .duo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 64px;
     align-items: center;
-    text-align: center;
-    width: 100%;
-    padding-top: 96px; /* clears the sticky nav so the eyebrow never tucks under it */
-    padding-bottom: 72px;
   }
-  .shero-eyebrow {
-    margin-bottom: 36px;
-    color: var(--ink-on-inverse-2);
-    display: flex;
-    justify-content: center;
-  }
-  /* Keep the city/state an unbreakable unit at every width, so if the eyebrow
-     has to wrap the break falls cleanly after the "·" and "Wake Forest, NC"
-     never splits (no orphaned "NC"). */
-  .shero-eyebrow-place {
+  .nowrap {
     white-space: nowrap;
   }
-  .shero-eyebrow .dot {
-    background: var(--on-image-accent);
+  .intro {
+    margin: 16px 0 0;
+    max-width: 46ch;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--ink-2);
   }
-  .shero-title {
-    font-weight: 400;
-    font-size: clamp(46px, 7.5vw, 120px);
-    line-height: 1.02;
-    letter-spacing: -0.02em;
-    color: var(--ink-on-inverse);
-    margin: 0;
-    max-width: 16ch;
-    text-wrap: balance;
+
+  /* ---------- Hero ---------- */
+  section.hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: min(760px, 88vh);
+    padding: 0;
+    overflow: hidden;
+    background: var(--bg-inverse);
   }
-  /* Accent words: clay-600 fails on the dark scrim; on-image clay passes. */
-  .shero-title .em-accent {
+  .hero-img,
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  /* The photo starts 20% in, so the people stand beside the headline, not behind it. */
+  .hero-img {
+    left: 20%;
+    width: 80%;
+    object-fit: cover;
+    object-position: left 22%;
+  }
+  /* Token-based scrim: dark behind the words, open on the right so the photo stays bright.
+     --dark-to = where the words end, --clear-at = where the photo is fully open. Set by a
+     darkest/brightest-pixel WCAG AA check from 320 to 1920; if a new photo reads too bright,
+     move --dark-to right. Never lighten the text. */
+  .hero-scrim {
+    --dark-to: 44%;
+    --clear-at: 68%;
+    background:
+      linear-gradient(180deg, transparent 45%, color-mix(in srgb, var(--bg-inverse) 72%, transparent) 100%),
+      linear-gradient(
+        90deg,
+        var(--bg-inverse) 20%,
+        color-mix(in srgb, var(--bg-inverse) 70%, transparent) var(--dark-to),
+        color-mix(in srgb, var(--bg-inverse) 12%, transparent) var(--clear-at)
+      );
+  }
+  .hero-content {
+    position: relative;
+    width: 100%;
+    padding-top: 96px;
+    padding-bottom: 40px;
+  }
+  .hero-eyebrow {
+    margin: 0 0 18px;
+    color: var(--on-image-fg);
+  }
+  .hero-title {
+    max-width: 13ch;
+    font-size: clamp(42px, 5.9vw, 88px);
+    line-height: 1.04;
+    color: var(--on-image-fg);
+  }
+  .hero-title em {
     color: var(--on-image-accent);
   }
-  .shero-lede {
-    font-weight: 400;
-    font-size: clamp(19px, 2vw, 25px);
-    line-height: 1.6;
-    color: var(--ink-on-inverse-2);
-    margin: 30px auto 0;
-    max-width: 40ch;
+  .hero-lede {
+    margin: 22px 0 0;
+    max-width: 44ch;
+    font-size: clamp(18px, 1.6vw, 21px);
+    line-height: 1.55;
+    color: var(--on-image-fg);
   }
-  .shero-actions {
+  .hero-actions {
     display: flex;
-    gap: 12px;
-    justify-content: center;
-    margin-top: 38px;
     flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .hero-bar {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 0.9fr;
+    gap: 1px;
+    margin-top: 52px;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background: var(--line-on-inverse-strong);
+  }
+  .hero-bar > * {
+    padding: 18px 24px;
+    background: color-mix(in srgb, var(--bg-inverse) 82%, transparent);
+  }
+  .hero-bar p {
+    margin: 0;
+  }
+  .hero-bar-label {
+    font-size: 15px;
+    color: var(--ink-on-inverse-2);
+  }
+  .hero-bar .hero-bar-value {
+    margin-top: 2px;
+    font-family: var(--serif);
+    font-size: clamp(21px, 2vw, 26px);
+    line-height: 1.3;
+    color: var(--ink-on-inverse);
+  }
+  .hero-bar-link {
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--accent-on-inverse);
+  }
+  .hero-bar-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
-  /* B) Transition line */
-  .shero-transition-sec {
-    padding-top: 72px;
-    padding-bottom: 0;
-  }
-  .shero-transition {
+  /* ---------- Know / Grow / Go ---------- */
+  .words-head {
+    margin-bottom: 60px;
     text-align: center;
   }
-  .shero-rule {
-    width: 1px;
-    height: 48px;
-    background: var(--line-strong);
-    margin: 0 auto 28px;
+  .words-head svg {
+    display: block;
+    margin: 0 auto 22px;
+    color: var(--accent);
   }
-  .shero-transition-line {
+  .words {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+  }
+  .word-photo {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-card);
+    background: var(--bg-2);
+  }
+  .word-photo--right {
+    object-position: 80% center;
+  }
+  .word-verb {
+    margin-top: 24px;
     font-style: italic;
     font-weight: 400;
-    font-size: clamp(24px, 3vw, 38px);
-    line-height: 1.35;
-    letter-spacing: -0.015em;
-    color: var(--ink);
-    max-width: 24ch;
-    margin: 0 auto;
-    text-wrap: balance;
-  }
-
-  /* C) People photo */
-  .shero-people-sec {
-    padding-top: 56px;
-    padding-bottom: 0;
-  }
-  .shero-people {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-  }
-  .shero-people-photo {
-    aspect-ratio: 21 / 9;
-    width: 100%;
-    /* --bg-2 keeps the frame legible if the photo fails to load. */
-    background-image: url("/home-downtown-mural.jpg");
-    background-size: cover;
-    background-position: center 35%;
-    background-color: var(--bg-2);
-  }
-  /* Quiet placeholder marker (over the light --bg-2 fallback; token colors).
-     Deleted with the TODO block in the markup once the photo lands. */
-  .shero-people-pending {
-    position: absolute;
-    top: 18px;
-    right: 22px;
-    z-index: 2;
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-    background: color-mix(in srgb, var(--bg) 90%, transparent);
-    border: 1px solid var(--line);
-    padding: 5px 10px;
-    border-radius: var(--radius-sm);
-  }
-  /* DOCUMENTED page-local literal exception: photo-darkening caption gradient +
-     white-on-photo caption text (not theme colors). */
-  .shero-people-caption {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    padding: 40px 40px 28px;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.55) 100%);
-  }
-  .shero-people-caption-text {
-    font-style: italic;
-    font-size: clamp(18px, 1.8vw, 24px);
-    color: rgba(255, 255, 255, 0.95);
-    max-width: 30ch;
-  }
-  @media (max-width: 720px) {
-    .shero-people-caption {
-      padding: 24px 22px 20px;
-    }
-    /* Phone eyebrow — same fix as the kids hero (hero-pilot mobile pass): drop
-       flex-centering back to inline/block flow so the accent dot stays attached
-       to the first word instead of orphaning onto its own line, and ease the
-       size/tracking down slightly (eyebrows are micro-type, exempt from the 16px
-       floor) so the label fits and any wrap is the clean post-"·" break. */
-    .shero-content {
-      padding-top: 72px;
-    }
-    .shero-eyebrow {
-      display: block;
-      text-align: center;
-      font-size: 12px;
-      letter-spacing: 0.14em;
-    }
-  }
-
-  /* ------------------------------ SERVICE TIMES ----------------------------- */
-  .service {
-    padding: 80px 0;
-  }
-  .service-band {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-    gap: 56px;
-    padding: 32px 0;
-    border-top: 1px solid var(--line-strong);
-    border-bottom: 1px solid var(--line-strong);
-  }
-  .service-eyebrow {
-    margin-bottom: 6px;
-  }
-  .service-time {
-    font-weight: 500;
-  }
-  .service-time .sep-dot {
-    color: var(--ink-3);
-  }
-  .service-loc {
-    border-left: 1px solid var(--line);
-    padding-left: 56px;
-  }
-  .service-addr {
-    font-weight: 500;
-  }
-  .service-note {
-    margin-top: 4px;
-  }
-
-  @media (max-width: 720px) {
-    .service-band {
-      grid-template-columns: 1fr;
-      gap: 28px;
-    }
-    .service-loc {
-      border-left: 0;
-      padding-left: 0;
-    }
-  }
-
-  /* ----------------------- SHARED: eyebrow dot + placeholder ---------------- */
-  /* Section eyebrow + its accent dot (global .eyebrow .dot only sets color). */
-  .head-eyebrow {
-    margin-bottom: 18px;
-    color: var(--ink-3);
-  }
-  .head-eyebrow .dot {
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent);
-    margin-right: 10px;
-    transform: translateY(-2px);
-  }
-
-  /* .ph / .ph-label / .ph-dark moved to global.css (shared across pages). */
-
-  /* ------------------------------ MISSION TRIAD ---------------------------- */
-  .mission-head {
-    max-width: 14ch;
-  }
-  .mission .right {
-    color: var(--ink-2);
-  }
-  .mission-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 32px;
-  }
-  .mission-item {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-  /* Fills the former .ph slot: same 4/5 portrait proportion + radius, image
-     cover-cropped. Replaces the striped placeholder now that photos exist. */
-  .mission-photo {
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    border-radius: var(--radius-ph);
-    display: block;
-  }
-  /* Landscape photo in a 4:5 crop — keep the subjects on the right in frame. */
-  .mission-photo--focus-right {
-    object-position: 88% 50%;
-  }
-  .mission-num-row {
-    display: flex;
-    align-items: baseline;
-    gap: 14px;
-  }
-  .mission-num {
+    font-size: 38px;
     color: var(--accent);
   }
-  .mission-verb {
-    color: var(--accent);
+  .word-line {
+    margin: 8px 0 0;
+    font-size: 18px;
     font-weight: 600;
   }
-  .mission-headline {
-    max-width: 20ch;
-    font-weight: 500;
-  }
-  .mission-body {
-    margin: 0;
-    max-width: 34ch;
+  .word-body {
+    margin: 8px 0 0;
+    font-size: 17px;
+    line-height: 1.6;
     color: var(--ink-2);
   }
 
-  /* --------------------------- PLAN-VISIT TEASER --------------------------- */
-  .visit-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 80px;
+  /* ---------- First Sunday ---------- */
+  .first-photo {
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    border-radius: var(--radius-card);
+  }
+  .first {
+    list-style: none;
+    margin: 32px 0;
+    padding: 0;
+    border-top: 1px solid var(--line-strong);
+  }
+  .first li {
+    display: flex;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .first-num {
+    flex: none;
+    width: 24px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 24px;
+    line-height: 1.2;
+    color: var(--accent);
+  }
+  .first h3 {
+    font-family: var(--sans);
+    font-size: 18px;
+    line-height: 1.4;
+    letter-spacing: normal;
+  }
+  .first p {
+    margin: 4px 0 0;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+
+  /* ---------- Quote band ---------- */
+  .band {
+    position: relative;
+    padding: 136px 0;
+    overflow: hidden;
+    text-align: center;
+    background: var(--bg-inverse);
+  }
+  .band-img,
+  .band-scrim {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .band-img {
+    object-fit: cover;
+    object-position: center 55%;
+  }
+  .band-scrim {
+    background: color-mix(in srgb, var(--bg-inverse) 70%, transparent);
+  }
+  .band-content {
+    position: relative;
+  }
+  .band-line {
+    margin: 0 auto;
+    max-width: 30ch;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(25px, 3vw, 40px);
+    line-height: 1.35;
+    text-wrap: balance;
+    color: var(--on-image-fg);
+  }
+  .band-note {
+    margin: 26px auto 0;
+    max-width: 70ch;
+    font-size: 17px;
+    line-height: 1.5;
+    text-wrap: balance;
+    color: var(--ink-on-inverse-2);
+  }
+
+  /* ---------- Community + events rows ---------- */
+  .duo--list {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: 48px;
+    align-items: stretch;
+  }
+  .community-photo {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    border-radius: var(--radius-card);
+  }
+  .rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line-strong);
+  }
+  .rows li {
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 24px;
+    padding: 21px 8px;
+    transition: background 160ms ease;
+  }
+  .row:hover {
+    background: var(--bg-2);
+  }
+  .row-name {
+    font-family: var(--serif);
+    font-size: 26px;
+    line-height: 1.25;
+  }
+  .row-detail {
+    font-size: 16px;
+    text-align: right;
+    color: var(--ink-3);
+  }
+  .event-date {
+    flex: none;
+    width: 92px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 20px;
+    color: var(--accent);
+  }
+  .event .row-name {
+    flex: 1;
+  }
+  .events-all {
+    margin-top: 36px;
+  }
+
+  /* ---------- Current series ---------- */
+  .duo--series {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
     align-items: start;
   }
-  .visit-aside {
-    position: sticky;
-    top: 100px;
+  .series-latest {
+    margin-bottom: 14px;
   }
-  .visit-title {
-    max-width: 12ch;
+  .series-kicker {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--accent);
   }
-  .visit-lede {
+  .series-art {
+    width: 100%;
+    height: auto; /* never cropped: the slide has words on it */
+    margin-bottom: 28px;
+    border-radius: var(--radius-card);
+  }
+  .series-cta {
     margin-top: 28px;
   }
-  .visit-actions {
-    margin-top: 32px;
+  .series-links {
     display: flex;
-    gap: 12px;
-  }
-  .visit-ph {
-    margin-top: 56px;
-  }
-  /* Short wide welcome band (~21:9). object-position biased to the top so all
-     three heads stay inside the short crop of the 3:2 source; no distortion
-     (cover, not stretch). */
-  .visit-photo {
-    width: 100%;
-    aspect-ratio: 21 / 9;
-    object-fit: cover;
-    object-position: center 5%;
-    border-radius: var(--radius-card);
-    display: block;
-  }
-  .visit-point {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 28px;
-    padding: 32px 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .visit-k {
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    margin: 22px 0 0;
+    font-size: 16px;
+    font-weight: 600;
     color: var(--accent);
-    padding-top: 4px;
   }
-  .visit-h {
-    font-weight: 500;
-    margin-bottom: 12px;
-  }
-  .visit-b {
-    margin: 0;
-    max-width: 44ch;
-    color: var(--ink-2);
+  .series-links a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
-  /* ------------------------------ FIND COMMUNITY -------------------------- */
-  .community {
-    background: var(--bg-2);
-  }
-  .community-head {
-    max-width: 16ch;
-  }
-  .community .right {
-    color: var(--ink-2);
-  }
-  /* gap:1px over a --line background paints the hairline grid rules */
-  /* hairline mechanism now from global .hairline-grid; only columns stay local */
-  .community-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .community-card {
-    background: var(--bg-2);
-    padding: 36px 32px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    min-height: 240px;
-    color: inherit;
-    transition: background 200ms ease;
-  }
-  /* JS onMouseEnter/Leave in the prototype → CSS :hover here */
-  .community-card:hover {
-    background: var(--bg);
-  }
-  .community-meta {
-    color: var(--ink-3);
-  }
-  .community-name {
-    font-weight: 500;
-  }
-  .community-body {
-    margin: 0;
-    color: var(--ink-3);
-  }
-  .community-cta {
-    margin-top: auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-top: 16px;
-  }
-  .community-card .label {
-    font-weight: 500;
-    color: var(--accent);
-  }
-  .community-card .row-arr {
-    color: var(--accent);
-  }
-  .community-all {
-    text-align: center;
-    margin-top: 64px;
-  }
-
-  /* ------------------------------ LATEST SERMON --------------------------- */
-  .latest-head {
-    max-width: 16ch;
-  }
-  .latest .right {
-    color: var(--ink-3);
-  }
-  .sermon-card {
-    display: grid;
-    /* minmax(0, …): a bare `fr` column won't shrink below its content, and at
-       ~720–900px the body column overflowed the page by ~29px (fixed 2026-10-10). */
-    /* Art column wider than the old square tile so the 16:9 slide reads at size. */
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    border: 1px solid var(--line-strong);
-    color: inherit;
-    transition: background 200ms ease, border-color 200ms ease;
-  }
-  /* JS hover in the prototype → CSS :hover */
-  .sermon-card:hover {
-    background: var(--bg-2);
-  }
-  /* Series artwork is a 16:9 title slide with lettering on it, so it is shown WHOLE
-     (never cropped): the column stretches to the card's height and the 16:9 image
-     sits centred in it on --bg-2. */
-  .sermon-art {
-    background: var(--bg-2);
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-right: 1px solid var(--line-strong);
-  }
-  .sermon-art-img {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover; /* only trims an upload that isn't exactly 16:9 */
-    display: block;
-  }
-  .sermon-art-tl {
-    position: absolute;
-    top: 18px;
-    left: 18px;
-    color: var(--ink-3);
-  }
-  .sermon-art-title {
-    font-family: var(--display);
-    font-size: 56px;
-    font-weight: 500;
-    letter-spacing: -0.04em;
-    color: var(--ink);
-    line-height: 0.95;
-    text-align: center;
-  }
-  .sermon-art-bl {
-    position: absolute;
-    bottom: 18px;
-    left: 18px;
-    color: var(--accent);
-  }
-  .sermon-body {
-    padding: 44px 48px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-  .sermon-kicker {
-    color: var(--ink-3);
-  }
-  .sermon-title {
-    max-width: 16ch;
-    margin: 0;
-  }
-  .sermon-sub {
-    margin: 0;
-    font-size: 18px;
-    font-weight: 500;
-    color: var(--ink-2);
-  }
-  .sermon-lede {
-    margin: 0;
-    font-size: 17px;
-    color: var(--ink-2);
-    max-width: 52ch;
-    line-height: 1.65;
-  }
-  .sermon-foot {
-    margin-top: 20px;
-    padding-top: 24px;
-    border-top: 1px solid var(--line);
-    display: flex;
-    flex-wrap: wrap; /* the listen line + button stack when the column is narrow */
-    gap: 16px;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .sermon-listen {
-    color: var(--accent);
-  }
-
-  /* --------------------------- CARE (dark band) --------------------------- */
-  /* Dark band uses INVERSE semantic tokens (per design-tokens.md) — no inline
-     white rgba. Faint card fills use color-mix over --ink-on-inverse so even
-     the surface tints stay token-derived. */
+  /* ---------- Care ---------- */
   .care {
+    padding: 112px 0;
     background: var(--bg-inverse);
     color: var(--ink-on-inverse);
   }
-  .care-eyebrow {
-    color: var(--ink-on-inverse-2);
+  .duo--care {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   }
-  .care-title {
-    max-width: 16ch;
-  }
-  .care-note {
-    margin: 0;
-    color: var(--ink-on-inverse-2);
-  }
-  .care-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
-  }
-  .care-card {
-    padding: 32px 28px 28px;
-    border: 1px solid var(--line-on-inverse);
-    border-radius: var(--radius-card);
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    min-height: 280px;
-    color: inherit;
-    background: color-mix(in srgb, var(--ink-on-inverse) 3%, transparent);
-    transition: background 200ms ease, border-color 200ms ease;
-  }
-  /* JS onMouseEnter/Leave in the prototype → CSS :hover */
-  .care-card:hover {
-    background: color-mix(in srgb, var(--ink-on-inverse) 6%, transparent);
-    border-color: var(--border-on-inverse);
-  }
-  .care-tag {
+  .care h2 em {
     color: var(--accent-on-inverse);
+  }
+  .care-intro {
+    margin: 16px 0 0;
+    max-width: 46ch;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--ink-on-inverse-2);
+  }
+  .care-list {
+    list-style: none;
+    margin: 36px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+  .care-list li {
+    border-top: 1px solid var(--line-on-inverse-strong);
+  }
+  .care-list a {
+    display: block;
+    height: 100%;
+    padding: 20px 0 28px;
+  }
+  .care-name,
+  .care-body {
+    display: block;
   }
   .care-name {
-    margin-top: 4px;
-    font-weight: 500;
+    font-family: var(--serif);
+    font-size: 23px;
+    line-height: 1.3;
+  }
+  .care-list a:hover .care-name {
+    color: var(--accent-on-inverse);
   }
   .care-body {
-    margin: 0;
-    line-height: 1.55;
+    margin-top: 6px;
+    font-size: 16px;
+    line-height: 1.5;
     color: var(--ink-on-inverse-2);
   }
-  .care-cta {
-    margin-top: auto;
-    padding-top: 20px;
-    font-size: 15px; /* CTA text row — 15px floor at all viewports */
-    color: var(--accent-on-inverse);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  /* ------------------------- EVENTS + WHO IS JESUS ------------------------ */
-  .events-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 80px;
-  }
-  .events-title {
-    margin-bottom: 40px;
-  }
-  .event-left {
-    display: flex;
-    align-items: center;
-    gap: 32px;
-  }
-  .event-date {
-    width: 64px;
-  }
-  .event-month {
-    color: var(--accent);
-  }
-  .event-day {
-    font-weight: 500;
-    line-height: 1;
-  }
-  /* "Through Sep 30" on multi-day events — 16px content floor (it carries meaning). */
-  .event-through {
-    font-size: 16px;
-    color: var(--ink-2);
-  }
-  .event-name {
-    font-weight: 500;
-    margin-bottom: 4px;
-  }
-  .event-arr {
-    color: var(--accent);
-  }
-  .events-actions {
-    margin-top: 32px;
-  }
-  .events-empty {
-    margin: 0;
-    font-size: 16px;
-    color: var(--ink-3);
-  }
-
-  /* Painting card (Todd, 2026-10-10): Polenov, "On the Lake of Tiberias" (1888,
-     public domain). A cream wash fades in from the left behind the type so the
-     figure and lake stay clear on the right. The wash is token-derived
-     (color-mix over --bg), so dark ink type sits on a light ground. */
-  .jesus-aside {
-    position: relative;
-    overflow: hidden;
-    color: var(--ink);
-    padding: 56px 48px 40px;
+  .care-photo {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    max-height: 600px;
+    object-fit: cover;
+    object-position: 38% center;
     border-radius: var(--radius-card);
-    display: flex;
-    flex-direction: column;
-    background:
-      linear-gradient(
-        90deg,
-        color-mix(in srgb, var(--bg) 95%, transparent) 0%,
-        color-mix(in srgb, var(--bg) 92%, transparent) 52%,
-        color-mix(in srgb, var(--bg) 55%, transparent) 66%,
-        color-mix(in srgb, var(--bg) 0%, transparent) 84%
-      ),
-      url("/who-is-jesus-polenov.webp") 80% center / cover no-repeat,
-      var(--bg-2);
   }
-  .jesus-eyebrow {
-    color: var(--ink-2);
+
+  /* ---------- Who is Jesus ---------- */
+  .home-jesus {
+    position: relative;
+    padding: 124px 0;
+    overflow: hidden;
   }
-  .jesus-title {
-    color: var(--ink);
-    max-width: 10ch;
-    margin-bottom: 24px;
+  .jesus-img,
+  .jesus-fade {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
   }
-  .jesus-body {
-    margin: 0 0 28px;
-    max-width: 30ch;
-    color: var(--ink-2);
+  .jesus-img {
+    object-fit: cover;
+    object-position: right center;
   }
-  .jesus-actions {
-    margin-top: auto;
+  .jesus-fade {
+    background: linear-gradient(
+      90deg,
+      var(--bg) 0%,
+      color-mix(in srgb, var(--bg) 92%, transparent) 42%,
+      color-mix(in srgb, var(--bg) 0%, transparent) 72%
+    );
   }
-  /* Artwork credit — caption micro-type (exempt from the 16px floor; the button
-     above carries the meaning). */
+  .jesus-content {
+    position: relative;
+    width: 100%;
+  }
+  .jesus-content .intro {
+    max-width: 38ch;
+  }
+  .jesus-cta {
+    margin-top: 28px;
+  }
   .jesus-credit {
-    margin: 18px 0 0;
-    font-size: 13px;
-    line-height: 1.4;
+    margin: 36px 0 0;
+    font-size: 15px;
     color: var(--ink-2);
   }
-  .jesus-art {
-    display: none;
-  }
-  /* ≤1200 the card is too narrow for type beside the figure (276–393px in the
-     two-column grid, full width on phones). Type sits on the warm card ground; the
-     whole painting sits BELOW it, bleeding to the card edges, faded in at its top
-     edge by a mask (alpha only). The negative side margins pair with the card's
-     side padding: change one, change the other. */
-  @media (max-width: 1200px) {
-    .jesus-aside {
-      background: var(--bg-2);
-      padding-bottom: 0;
-    }
-    .jesus-art {
-      display: block;
-      width: calc(100% + 96px); /* = 2 × the 48px side padding */
-      max-width: none;
-      height: auto;
-      margin: 28px -48px 0;
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, var(--ink) 30%);
-      mask-image: linear-gradient(to bottom, transparent 0%, var(--ink) 30%);
-    }
-  }
-  @media (max-width: 720px) {
-    .jesus-aside {
-      padding: 40px 24px 0;
-    }
-    .jesus-art {
-      width: calc(100% + 48px); /* = 2 × the 24px side padding */
-      margin: 24px -24px 0;
+
+  @media (min-width: 1400px) {
+    .hero-scrim {
+      --dark-to: 51%;
+      --clear-at: 72%;
     }
   }
 
-  /* Mobile collapses — enhancement beyond the prototype (it had no mobile
-     rules for these grids); prevents unusable multi-column layouts on phones. */
-  @media (max-width: 880px) {
-    .mission-grid,
-    .community-grid,
-    .care-grid {
-      grid-template-columns: 1fr 1fr;
+  /* ---------- Narrower screens ---------- */
+  @media (max-width: 1079px) {
+    .hero-scrim {
+      --dark-to: 66%;
+      --clear-at: 92%;
     }
   }
-  @media (max-width: 720px) {
-    .mission-grid,
-    .community-grid,
-    .care-grid {
-      grid-template-columns: 1fr;
-    }
-    .visit-grid {
-      grid-template-columns: 1fr;
+  @media (max-width: 980px) {
+    .duo,
+    .duo--list,
+    .duo--series,
+    .duo--care {
+      grid-template-columns: minmax(0, 1fr);
       gap: 40px;
     }
-    .visit-aside {
-      position: static;
+    .community-photo {
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-position: center 30%;
     }
-    .sermon-card {
-      grid-template-columns: 1fr;
+    .care-photo {
+      aspect-ratio: 3 / 2;
     }
-    .sermon-art {
-      border-right: 0;
-      border-bottom: 1px solid var(--line-strong);
-    }
-    .events-grid {
-      grid-template-columns: 1fr;
-      gap: 48px;
-    }
-  }
-
-  /* Know / Grow / Go below desktop (2026-10-10). The 4:5 portrait photos were
-     sized for thirds of the page; full-width they ran 845px tall (3.3 screens at
-     720) and the 2-col tablet grid left "Go" alone on a row. These rules come
-     AFTER the shared 880/720 grid collapses above, so they win for .mission-grid. */
-  /* 561–880: each card becomes a row — square photo left (2fr), text right (3fr). */
-  @media (max-width: 880px) and (min-width: 561px) {
-    .mission-grid {
-      grid-template-columns: 1fr;
-      gap: 36px;
-    }
-    .mission-item {
+    .word {
       display: grid;
       grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-      grid-template-rows: auto auto 1fr;
-      column-gap: 28px;
-      row-gap: 12px;
-      align-items: start;
+      gap: 28px;
+      align-items: center;
     }
-    .mission-photo {
-      grid-row: 1 / -1;
-      aspect-ratio: 1 / 1;
+    .words {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 36px;
     }
-    .mission-num-row,
-    .mission-headline,
-    .mission-body {
-      grid-column: 2;
+    .word-verb {
+      margin-top: 0;
+    }
+    /* The fade needs width to work, so the painting sits under the words instead. */
+    .home-jesus {
+      padding: 72px 0 0;
+    }
+    .jesus-fade {
+      display: none;
+    }
+    .jesus-img {
+      position: static;
+      height: auto;
+      margin-top: 40px;
+      aspect-ratio: 3 / 2;
+      object-position: 78% center;
+    }
+    .home-jesus {
+      display: flex;
+      flex-direction: column-reverse;
     }
   }
-  /* ≤560 (phones): stay stacked, but crop the photo wide (3:2) instead of tall. */
+  @media (max-width: 720px) {
+    section.hero {
+      min-height: 0;
+    }
+    .hero-img {
+      left: 0;
+      width: 100%;
+      object-position: 12% 22%;
+    }
+    /* Words run the full width here, so the dark has to as well. */
+    .hero-scrim {
+      background: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--bg-inverse) 66%, transparent) 0%,
+        color-mix(in srgb, var(--bg-inverse) 78%, transparent) 100%
+      );
+    }
+    .hero-content {
+      padding-top: 72px;
+      padding-bottom: 22px;
+    }
+    .hero-bar {
+      grid-template-columns: 1fr;
+      margin-top: 40px;
+    }
+    .hero-bar > * {
+      padding: 14px 20px;
+    }
+    .band {
+      padding: 88px 0;
+    }
+    .care {
+      padding: 72px 0;
+    }
+    .word-body,
+    .first p {
+      font-size: 18px;
+    }
+    .words-head {
+      margin-bottom: 40px;
+    }
+  }
   @media (max-width: 560px) {
-    .mission-photo {
+    .hero-actions > .btn {
+      flex: 1 1 100%;
+      justify-content: center;
+    }
+    .word {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+    .word-photo {
       aspect-ratio: 3 / 2;
+    }
+    .row {
+      flex-direction: column;
+      padding: 16px 0;
+    }
+    .row-name {
+      font-size: 23px;
+    }
+    .row-detail {
+      text-align: left;
+    }
+    .event-date {
+      width: auto;
+    }
+    .care-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .care-list a {
+      padding: 16px 0 20px;
     }
   }
 </style>

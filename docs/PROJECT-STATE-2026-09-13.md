@@ -68,6 +68,88 @@ package**, and **shot list v2**.
 > ⚠ Luke is a 2024 series; the church is currently in Proverbs. It's kept as a demo until staff upload
 > the Proverbs slide (see UNVERIFIED).
 
+> **🟡 2026-12-16 — REDESIGN STEP 1 (on branch `claude/project-thread-uhlwpr`, awaiting Todd's
+> review; NOT live until merged).** Headlines are now Besley 600 (Todd picked it
+> after rejecting Newsreader) with an italic accent phrase; the monospace font, most section eyebrows and the 01/02 counters are gone.
+> Rules are in `brand/design-tokens.md` §3 (this reverses the Inter Tight 700 decision).
+> `.mono` is now `.meta`; new `.step-num` for ordered steps. No CMS, schema or content changes.
+> Plan: (2) shared hero / facts strip / contact band + three page templates, (3) migrate pages a
+> few at a time, (4) homepage per the approved mockup, (5) sermon list from the podcast feed
+> replacing BranchCast. Pause for Todd's feedback between steps.
+> **STEP 2 (2026-12-16, same branch):** shared pieces `PageHero` (split / statement),
+> `FactsStrip`, `ContactBand`, `SectionIntro`, `StepList`, `Cta` in `src/components/`; layouts
+> `MinistryPage`, `CarePage`, `StatementPage` in `src/layouts/` (each file's header says when to
+> use it). First page on each: Grow Groups, HOPE Counseling, Mission & Vision. Breadcrumbs are
+> plain text on every page (parents without a page no longer look clickable). The other pages
+> keep `WarmBandHero` or their own hero until step 3; delete `WarmBandHero` when its last page
+> moves. Grow Groups uses `/mission-grow.jpg` as a **STAND-IN (Todd: "that is not a grow group
+> photo … keep it for now")**: REPLACE with a real group in a home; HOPE still needs a photo. New headings from the
+> approved mockup, UNVERIFIED with the church: "We'll help you find your people.", "Find a
+> group.", "Ready to talk? We're here.", "The heartbeat of North Wake". 
+> **STEP 3 (started 2026-12-16):** pages move over in small batches. Batch 1 = the rest of
+> Help: Care, Mercy Clinic, Feed (all `CarePage`; Mercy and Feed have no numbered steps because
+> the church has given none). Feed: the Hours section became the facts strip, its inert buttons
+> now go to directions or the "Three ways in" section, and "Building 2" is still UNVERIFIED.
+> Photos still needed: Care Team (never a recipient), Feed pantry, HOPE counseling room.
+> Batch 2 = Women, LILY Moms, Mature Adults (all `MinistryPage`). New shared pieces: `SplitText`
+> (headline left, text right) and `PhotoBand` (flower photo + cards; text contrast measured at
+> 5.1:1 or better, 320–1600px). LILY Moms: still no registration link and the two Gmails are still
+> gated, so the inert Register/Email buttons are gone and questions go to the church office
+> (UNVERIFIED that the office wants them); set `REGISTER_URL` / `EMAILS_APPROVED` and the real
+> buttons return. Mature Adults: the past "Tuesday, May 5" gathering and its inert RSVP/email
+> buttons were removed; questions go to the church office (UNVERIFIED, same). Photos needed for all
+> three.
+> Batch 3 = Students, Kids, Membership (all `MinistryPage`). Todd OK'd sending ministry questions
+> to the church office where no ministry email is confirmed ("yeah, lets keep moving",
+> 2026-12-16), so Students and Kids do that too; their inert email/parent-info/Instagram buttons
+> and the unverified children@ address are gone. Kids: the past May 10, 2026 child dedication
+> date was removed (add the next one when known); "Roamin' Through Romans … this season" is
+> UNVERIFIED as current; the banner is still the STOCK photo; three empty photo boxes removed.
+> Breadcrumb lost its unused `action` link.
+> Batch 4 = Church Planting, International, Training (all `MinistryPage`). Church copy unchanged;
+> only repeated design labels went (the Church Planting "what we do / how we do it" grid, the
+> Training "Prepare / Assess / Deploy" strip, the second SEBTS badge). Each page now closes with
+> a church-office contact band; a missions / training contact is still an open item.
+> `PageHero` photo takes a `caption`; `SplitText` has a "side" slot (details under the headline).
+> `#personal-ministry`, `#elder-preparation`, `#missionary-sending` are unchanged.
+> Batch 5 = What We Believe, Who Is Jesus (both `StatementPage`), Come Visit (`MinistryPage`).
+> Words unchanged. `StatementPage` photo takes `caption` and `focus`. `WarmBandHero` is DELETED.
+> The inert buttons now email the church office: Visit "Tell us you're coming" (one `COMING`
+> constant; swap in a form when there is one), Who Is Jesus "Tell us" and "Coffee or tea, on us"
+> (`TALK`). Todd was told; confirm the office expects these. Visit's empty map box is gone (a map
+> embed still needs a written decision); `#find-us` is the contact band. The Polenov file was
+> trimmed 14px on the right (frame edge in the scan).
+> Todd approved batch 5 ("ok go"). **Step 3 is complete.**
+> **STEP 4 (2026-12-16, approved by Todd 12-17): the homepage**, from the approved mockup. Order:
+> photo hero with times/address/directions, Know-Grow-Go, first Sunday, quote band, community
+> list, current series (CMS), events (CMS), care, Who Is Jesus. The events section is LEFT OUT
+> when nothing is upcoming and returns with the next event (tested with temporary events).
+> "Get directions" now works. Corrected to match each ministry's own page: Students (was
+> "Wednesdays 6:30 PM"), Mercy (free, not "low-cost"), Care Ministry (housing/utility help, not
+> "meals, visits"). Men and Adult Discipleship left the homepage list because they have no page;
+> the footer linked to both, and both were 404s (Men fixed 12-17, see below). The mockup's "since
+> [YEAR]" line is out until the church gives a founding year. The mockup's sermon list waits for
+> step 5. Hero text contrast measured 320-1920px, AA everywhere. No longer used on any page:
+> `home-downtown-mural.jpg` (stock), `who-is-jesus-polenov.webp`, `home-hero.jpg`.
+> **Men's Ministry page built 2026-12-17** (`/community/men`, `MinistryPage`) from copy Todd sent;
+> now linked in the menu, the homepage list and the (formerly dead) footer link. Photo is the real
+> `home-welcome.jpg`. No leader, dates or ministry email given, so questions go to the office.
+> The footer's Adult Discipleship link is still a 404. Menu text for Students now says "on Sundays"
+> to match its page.
+> **STEP 5 (2026-12-17, awaiting Todd's review): sermons.** Todd chose to KEEP the Branchcast box
+> (the feed has no Bible book/passage, so a full replacement would lose filters). `/sermons` now
+> opens with the latest 5 from the podcast feed; the homepage shows the latest 3 beside the CMS
+> series card. Read at build time by `src/lib/sermons.ts`, drawn by `SermonList` with the
+> browser's own audio player, so NO new script. New sermons appear at the daily rebuild (the
+> box updates at once). Feed unreachable → both lists are left out, build still passes (tested).
+> The stock flag photo is gone from `/sermons` (`sermons-hero-STOCK-PLACEHOLDER.jpg` is unused).
+> The CMS series card still says Luke, now right beside the real latest sermons: needs updating.
+> **Set aside until after launch (Todd, 2026-12-17):** Local Outreach, Serve the Church,
+> Leadership, Adult Discipleship and Young Adults are off the menu (and the dead Adult
+> Discipleship footer link is gone). Wording and how to restore them: `docs/AFTER-LAUNCH.md`.
+> Older sections below that
+> mention mono labels, eyebrows or 700-weight headlines describe the site before this.
+
 ---
 
 ## TL;DR — where things stand
@@ -186,7 +268,7 @@ transfer the GitHub repo to a church org; reassign Render (swap account email, r
 ## Pages — current state (20 routes build)
 | Route | Status |
 |---|---|
-| `/` (homepage) | ✅ COMPLETE — watercolor hero; Events section queries the collection; placeholder photos in mission triad, sermon-card art, welcome band, people photo |
+| `/` (homepage) | ✅ Rebuilt 2026-12-16 (redesign step 4, on branch) — all photos are real church photos |
 | `/community/students` | ✅ COMPLETE |
 | `/about/mission` | ✅ COMPLETE — Devotional redesign |
 | `/community/grow-groups` | ✅ **COMPLETE (2026-09-26)** — Warm Band hero, facts (computed), heartbeat, 4 rhythms, day-grouped directory from the CMS, dark contact band (mailto + tel). 8 inbound links were 404s |
@@ -197,7 +279,7 @@ transfer the GitHub repo to a church org; reassign Render (swap account email, r
 | `/community/kids` | ✅ COMPLETE — serif-on-image photo hero (stock) |
 | `/help/feed` | ✅ COMPLETE |
 | `/community/mature-adults` | ✅ COMPLETE |
-| `/sermons` | ✅ COMPLETE — BranchCast embed + podcast links |
+| `/sermons` | ✅ Latest sermons from the podcast feed + BranchCast embed + podcast links |
 | `/community/lily-moms` | ✅ **COMPLETE (2026-09-24)** — Community split hero + ministry logo, warm heartbeat band, facts, lily photo band with 4 steps + 2 notes, fees, dark LILY Kids band. Emails + Register gated (see ★ LILY MOMS). Nav wired; footer has no LILY entry |
 | `/community/women` | ✅ **COMPLETE (2026-09-23)** — Community split hero, "Know. Grow. Go." serif motto, floral photo band with 6 gathering cards, dark contact band. `/womensministry` redirects here (postcard URL). Nav + footer resolve |
 | `/help/mercy-clinic` | ✅ **COMPLETE (2026-09-23)** — condensed from mercyhealthnw.org; Help-group hero, facts, scope panels, Luke 10:37, values, 2 get-involved cards, dark contact band. Footer link (was a 404) now resolves; nav wired |

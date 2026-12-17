@@ -81,3 +81,19 @@ Several shots involve congregation faces and minors (flagged CONSENT-SENSITIVE a
 ## Delivery
 - Full-resolution originals (we handle web compression/format conversion)
 - No heavy editing/filters needed — natural color grade preferred
+
+## Added 2026-12-16 (redesign)
+
+Banner photos are cropped to a 4:5 portrait on desktop and 4:3 on phones, so keep the subject
+away from the edges.
+
+- **Grow Groups (replace the stand-in):** a real Grow Group meeting in a home. The page is using
+  a church photo that is not of a Grow Group.
+- **HOPE Counseling:** an empty, welcoming counseling room. No counselees, no staged session.
+- **Care Ministry:** Care Team volunteers. Never anyone identifiable as a recipient.
+- **Feed Ministry:** the pantry and its volunteers. No identifiable guests without consent.
+- **Women's Ministry:** a candid women's gathering, with consent from anyone recognizable.
+- **LILY Moms:** a LILY morning. Children only with parental consent; hands, mugs and tables are safe.
+- **Mature Adults:** a gathering or outing.
+- **Kids Ministry (replace the stock photo):** a Sunday class. Parental consent for every child shown.
+- **Membership:** new members being welcomed.

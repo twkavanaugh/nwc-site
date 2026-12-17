@@ -1,0 +1,186 @@
+---
+// PageHero.astro — the one page banner (redesign step 2). Two variants:
+//   "split"     words left, photo right. Ministry and care/info pages.
+//   "statement" centered, no photo, a small cross above. Statement pages.
+// The page's only <h1>. `accent` is the one italic phrase; `tail` is any text after it.
+// Every inner page uses it (redesign step 3).
+import Cta, { type CtaProps } from "./Cta.astro";
+
+export interface PageHeroProps {
+  variant?: "split" | "statement";
+  eyebrow: string; // keep it short: one line on a phone
+  lead: string;
+  accent: string;
+  tail?: string;
+  lede: string;
+  logo?: { src: string; alt: string; width: number; height: number }; // a ministry's own artwork, never recolored
+  photo?: { src: string; alt: string; focus?: "left" | "right"; caption?: string }; // caption: who is pictured
+  photoNote?: string; // no photo yet → says what is coming
+  primary?: CtaProps;
+  ghost?: CtaProps;
+}
+
+const { variant = "split", eyebrow, lead, accent, tail, lede, logo, photo, photoNote, primary, ghost } = Astro.props as PageHeroProps;
+const split = variant === "split";
+---
+
+<section class:list={["ph-hero", `ph-hero--${variant}`]} aria-labelledby="page-title">
+  <div class:list={["wrap", split && "ph-hero-grid"]}>
+    <div class="ph-hero-text">
+      {
+        !split && (
+          <svg class="ph-hero-cross" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M14 2v24M2 14h24" />
+          </svg>
+        )
+      }
+      {logo && <img class="ph-hero-logo" {...logo} />}
+      <p class="eyebrow ph-hero-eyebrow">{eyebrow}</p>
+      <h1 id="page-title" class="display-m ph-hero-h1">{lead} <em class="em-accent">{accent}</em>{tail}</h1>
+      <p class="lede ph-hero-lede">{lede}</p>
+      {
+        (primary || ghost) && (
+          <div class="ph-hero-actions">
+            {primary && <Cta {...primary} />}
+            {ghost && <Cta {...ghost} variant="ghost" />}
+          </div>
+        )
+      }
+    </div>
+    {
+      split &&
+        (photo ? (
+          <figure class="ph-hero-figure">
+            <img
+              class:list={["ph-hero-photo", photo.focus && `ph-hero-photo--${photo.focus}`]}
+              src={photo.src}
+              alt={photo.alt}
+              loading="eager"
+              decoding="async"
+            />
+            {photo.caption && <figcaption class="meta ph-hero-caption">{photo.caption}</figcaption>}
+          </figure>
+        ) : (
+          <div class="ph-hero-photo ph-hero-empty">
+            <p>{photoNote ?? "Photo to come."}</p>
+          </div>
+        ))
+    }
+  </div>
+</section>
+
+<style>
+  .ph-hero {
+    padding: 72px 0 64px;
+  }
+  .ph-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 64px;
+    align-items: center;
+  }
+  .ph-hero-logo {
+    display: block;
+    margin-bottom: 28px;
+  }
+  .ph-hero-eyebrow {
+    margin: 0 0 20px;
+  }
+  .ph-hero-lede {
+    margin: 26px 0 0;
+    max-width: 46ch;
+    text-wrap: pretty;
+    color: var(--ink-2);
+  }
+  .ph-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .ph-hero-figure {
+    margin: 0;
+  }
+  .ph-hero-caption {
+    margin-top: 12px;
+  }
+  .ph-hero-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    max-height: 620px;
+    object-fit: cover;
+    border-radius: var(--radius-card);
+    background: var(--bg-2);
+  }
+  .ph-hero-photo--left {
+    object-position: 25% center;
+  }
+  .ph-hero-photo--right {
+    object-position: 82% center;
+  }
+  .ph-hero-empty {
+    display: flex;
+    align-items: flex-end;
+    padding: 28px;
+  }
+  .ph-hero-empty p {
+    margin: 0;
+    max-width: 24ch;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 19px;
+    line-height: 1.4;
+    color: var(--ink-3);
+  }
+
+  .ph-hero--statement {
+    padding: 112px 0 96px;
+    text-align: center;
+  }
+  .ph-hero-cross {
+    display: block;
+    margin: 0 auto 26px;
+    color: var(--accent);
+  }
+  .ph-hero--statement .ph-hero-h1 {
+    max-width: 17ch;
+    margin: 0 auto;
+  }
+  .ph-hero--statement .ph-hero-lede {
+    max-width: 52ch;
+    margin: 30px auto 0;
+  }
+  .ph-hero--statement .ph-hero-actions {
+    justify-content: center;
+  }
+
+  @media (max-width: 880px) {
+    .ph-hero-grid {
+      grid-template-columns: 1fr;
+      gap: 44px;
+    }
+    .ph-hero-photo {
+      aspect-ratio: 4 / 3;
+    }
+    /* Nothing to show yet, so don't spend a screen on it. */
+    .ph-hero-empty {
+      aspect-ratio: auto;
+      min-height: 160px;
+    }
+  }
+  @media (max-width: 720px) {
+    .ph-hero {
+      padding: 44px 0 48px;
+    }
+    .ph-hero--statement {
+      padding: 64px 0 56px;
+    }
+  }
+  @media (max-width: 560px) {
+    .ph-hero-actions > :global(.btn) {
+      flex: 1 1 100%;
+      justify-content: center;
+    }
+  }
+</style>

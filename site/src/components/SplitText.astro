@@ -1,0 +1,72 @@
+---
+// SplitText.astro — a section with its headline on the left and reading text on the right.
+// Default slot = body text (plain <p>/<h3>/<ul>). Slot "serif" = one larger serif statement
+// above it. Slot "side" = a few short details under the headline. `tone="warm"` puts the section on the warm band.
+interface Props {
+  id: string; // the headline's id
+  lead: string;
+  accent?: string;
+  tail?: string;
+  tone?: "plain" | "warm";
+}
+const { id, lead, accent, tail, tone = "plain" } = Astro.props;
+---
+
+<section class:list={["split", tone === "warm" && "split--warm"]} aria-labelledby={id}>
+  <div class="wrap split-grid">
+    <div>
+      <h2 id={id} class="display-s split-h">{lead}{accent && <Fragment>{" "}<em class="em-accent">{accent}</em></Fragment>}{tail}</h2>
+      <slot name="side" />
+    </div>
+    <div>
+      {Astro.slots.has("serif") && <div class="split-serif"><slot name="serif" /></div>}
+      <div class="split-body"><slot /></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .split--warm {
+    background: var(--bg-2);
+  }
+  .split-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 64px;
+    align-items: start;
+  }
+  .split-h {
+    max-width: 15ch;
+  }
+  .split-serif {
+    max-width: 44ch;
+    font-family: var(--serif);
+    font-size: clamp(21px, 2vw, 26px);
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+  .split-serif :global(p) {
+    margin: 0;
+  }
+  .split-serif + .split-body:not(:empty) {
+    margin-top: 24px;
+  }
+  .split-body {
+    max-width: 60ch;
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+  .split-body :global(p) {
+    margin: 0;
+  }
+  .split-body :global(p + p) {
+    margin-top: 18px;
+  }
+  @media (max-width: 880px) {
+    .split-grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+  }
+</style>

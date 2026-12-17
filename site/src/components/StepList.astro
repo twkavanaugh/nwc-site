@@ -1,0 +1,73 @@
+---
+// StepList.astro — a row of short items, each with an italic serif marker on top.
+// `numbered` for real steps where the order matters; otherwise give each item a `marker`
+// word ("Weekly"). Never number an unordered list.
+export interface Step {
+  title: string;
+  body: string;
+  marker?: string;
+}
+interface Props {
+  items: Step[];
+  numbered?: boolean;
+}
+const { items, numbered = false } = Astro.props;
+const List = numbered ? "ol" : "ul";
+---
+
+<List class="steps" role="list">
+  {
+    items.map((s, i) => (
+      <li>
+        {numbered ? (
+          <p class="step-num steps-mark">
+            <span class="sr-only">Step </span>{i + 1}
+          </p>
+        ) : (
+          s.marker && <p class="steps-mark steps-word">{s.marker}</p>
+        )}
+        <h3 class="title steps-h">{s.title}</h3>
+        <p class="steps-body">{s.body}</p>
+      </li>
+    ))
+  }
+</List>
+
+<style>
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 40px;
+  }
+  .steps-mark {
+    margin: 0;
+  }
+  .steps-word {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1.3;
+    color: var(--accent);
+  }
+  .steps-h {
+    margin-top: 10px;
+    line-height: 1.3;
+  }
+  .steps-body {
+    margin: 8px 0 0;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+  @media (max-width: 720px) {
+    .steps {
+      gap: 32px;
+    }
+    .steps-body {
+      font-size: 18px;
+    }
+  }
+</style>

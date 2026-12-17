@@ -1,0 +1,151 @@
+---
+// ContactBand.astro — the dark "talk to someone" band that closes a page.
+// `lines` are the big contact lines (email, phone, or an address with no link); `details` is an optional small list
+// for anything else (address, donations). Dark band → inverse tokens only.
+import Cta, { type CtaProps } from "./Cta.astro";
+
+export interface ContactBandProps {
+  id?: string; // jump-link target
+  lead: string;
+  accent: string;
+  text?: string;
+  lines: { value: string; href?: string }[];
+  details?: { label: string; value: string; href?: string; external?: boolean }[];
+  primary?: CtaProps;
+}
+const { id = "contact", lead, accent, text, lines, details = [], primary } = Astro.props as ContactBandProps;
+---
+
+<section id={id} class="cband" aria-labelledby={`${id}-title`}>
+  <div class="wrap cband-grid">
+    <h2 id={`${id}-title`} class="display-s cband-h">{lead} <em>{accent}</em></h2>
+    <div>
+      {text && <p class="cband-text">{text}</p>}
+      <ul class="cband-lines" role="list">
+        {
+          lines.map((l) => {
+            // An email may only wrap after its @.
+            const [user, domain] = l.value.split("@");
+            return (
+              <li>
+                {l.href ? (
+                  <a href={l.href}>{domain ? <Fragment>{user}@<wbr />{domain}</Fragment> : l.value}</a>
+                ) : (
+                  l.value
+                )}
+              </li>
+            );
+          })
+        }
+      </ul>
+      {
+        details.length > 0 && (
+          <dl class="cband-details">
+            {details.map((d) => (
+              <div>
+                <dt class="meta">{d.label}</dt>
+                <dd>
+                  {d.href ? (
+                    <a href={d.href} {...(d.external ? { target: "_blank", rel: "noopener" } : {})}>
+                      {d.value}
+                      {d.external && <span class="sr-only"> (opens in a new tab)</span>}
+                    </a>
+                  ) : (
+                    d.value
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )
+      }
+      {primary && <div class="cband-actions"><Cta {...primary} variant="on-inverse" /></div>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .cband {
+    background: var(--bg-inverse);
+    color: var(--ink-on-inverse-2);
+    scroll-margin-top: 80px; /* clears the sticky nav on a jump link */
+  }
+  .cband-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 64px;
+    align-items: center;
+  }
+  .cband-h {
+    color: var(--ink-on-inverse);
+    max-width: 18ch;
+    overflow-wrap: break-word; /* a web address in the headline */
+  }
+  .cband-h em {
+    color: var(--accent-on-inverse);
+  }
+  .cband-text {
+    margin: 0;
+    max-width: 50ch;
+    text-wrap: pretty;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+  .cband-lines {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-family: var(--serif);
+    font-size: clamp(20px, 2vw, 25px);
+    line-height: 1.5;
+    color: var(--ink-on-inverse);
+  }
+  .cband-text + .cband-lines {
+    margin-top: 18px;
+  }
+  .cband a:not(.btn) {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: var(--border-on-inverse);
+  }
+  .cband a:not(.btn):hover {
+    color: var(--accent-on-inverse);
+  }
+  .cband-details {
+    margin: 26px 0 0;
+    border-top: 1px solid var(--line-on-inverse-strong);
+  }
+  .cband-details > div {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 16px;
+    align-items: baseline;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line-on-inverse);
+  }
+  .cband-details dd {
+    margin: 0;
+    font-size: 17px;
+    color: var(--ink-on-inverse);
+  }
+  .cband-actions {
+    margin-top: 28px;
+  }
+  @media (max-width: 880px) {
+    .cband-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+  @media (max-width: 560px) {
+    .cband-details > div {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+    .cband-actions > :global(.btn) {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>

@@ -1,0 +1,80 @@
+---
+// CarePage.astro — layout for a practical page: someone needs help and wants to know what
+// to do (HOPE Counseling, Care Ministry, Mercy Clinic…).
+// Order: banner → facts → how to begin (numbered steps) → everything else (slot) → contact
+// band. The steps come BEFORE the story on purpose; that is the difference from MinistryPage.
+// No steps to give (Mercy, Feed)? Leave `begin` out and put the most practical section first.
+// Named slots: "facts-note" (a line under the facts), "begin-note" (a rule under the steps).
+import Layout from "./Layout.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import PageHero, { type PageHeroProps } from "../components/PageHero.astro";
+import FactsStrip, { type Fact } from "../components/FactsStrip.astro";
+import SectionIntro from "../components/SectionIntro.astro";
+import StepList, { type Step } from "../components/StepList.astro";
+import Cta, { type CtaProps } from "../components/Cta.astro";
+import ContactBand, { type ContactBandProps } from "../components/ContactBand.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  trail: { label: string; href?: string }[];
+  hero: PageHeroProps;
+  facts: { label: string; items: Fact[] };
+  begin?: {
+    id?: string; // jump-link target
+    lead: string;
+    accent?: string;
+    text?: string;
+    steps: Step[];
+    primary?: CtaProps;
+    ghost?: CtaProps;
+  };
+  contact: ContactBandProps;
+}
+const { title, description, trail, hero, facts, begin, contact } = Astro.props;
+const beginId = begin?.id ?? "how-to-begin";
+---
+
+<Layout title={title} description={description}>
+  <Breadcrumb trail={trail} />
+  <PageHero {...hero} />
+  <FactsStrip label={facts.label} facts={facts.items} />
+  <slot name="facts-note" />
+  {begin && (
+  <section id={beginId} class="begin" aria-labelledby={`${beginId}-title`}>
+    <div class="wrap">
+      <SectionIntro id={`${beginId}-title`} lead={begin.lead} accent={begin.accent} text={begin.text} />
+      <StepList items={begin.steps} numbered />
+      {
+        (begin.primary || begin.ghost) && (
+          <div class="begin-actions">
+            {begin.primary && <Cta {...begin.primary} />}
+            {begin.ghost && <Cta {...begin.ghost} variant="ghost" />}
+          </div>
+        )
+      }
+      <slot name="begin-note" />
+    </div>
+  </section>
+  )}
+  <slot />
+  <ContactBand {...contact} />
+</Layout>
+
+<style>
+  .begin {
+    scroll-margin-top: 80px; /* clears the sticky nav on a jump link */
+  }
+  .begin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 44px;
+  }
+  @media (max-width: 560px) {
+    .begin-actions > :global(.btn) {
+      flex: 1 1 100%;
+      justify-content: center;
+    }
+  }
+</style>

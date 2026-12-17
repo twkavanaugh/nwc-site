@@ -7,15 +7,14 @@
  * Fonts are self-hosted from the installed @fontsource-variable packages
  * (bundled by Astro from node_modules — no Google Fonts CDN). They are
  * registered under the exact family names tokens.css expects
- * ("Inter Tight", "JetBrains Mono") via the @font-face blocks below.
+ * ("Inter Tight", "Besley") via the @font-face blocks below.
  * ========================================================================== */
 
 @import "./tokens.css";
 
 /* -----------------------------------------------------------------------------
  * Self-hosted fonts — variable woff2 from @fontsource-variable, aliased to the
- * family names used by --display / --sans / --mono in tokens.css.
- * Weight axis 100–900 covers the 400 / 500 / 700 we use.
+ * family names used by --display / --sans / --serif in tokens.css.
  * -------------------------------------------------------------------------- */
 
 /* Inter Tight (variable, upright) — latin + latin-ext */
@@ -36,59 +35,40 @@
   unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
-/* JetBrains Mono (variable, upright) — latin + latin-ext */
+/* Besley (variable serif) — headlines (--display) and the serif role (--serif).
+   Upright + italic; the italic carries headline accent phrases and scripture/devotional
+   text. Weight axis is 400–900 (anything lighter renders at 400). latin + latin-ext. */
 @font-face {
-  font-family: "JetBrains Mono";
+  font-family: "Besley";
   font-style: normal;
   font-display: swap;
-  font-weight: 100 900;
-  src: url("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  font-weight: 400 900;
+  src: url("@fontsource-variable/besley/files/besley-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "JetBrains Mono";
+  font-family: "Besley";
   font-style: normal;
   font-display: swap;
-  font-weight: 100 900;
-  src: url("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-ext-wght-normal.woff2") format("woff2");
-  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-/* Newsreader (variable serif) — the serif brand role (--serif).
-   Both upright and italic axes; italic is used for scripture/devotional accents.
-   Aliased to "Newsreader" (matching tokens.css), same self-hosted pattern as
-   above. Newsreader's weight axis is 200–800. latin + latin-ext subsets. */
-@font-face {
-  font-family: "Newsreader";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 200 800;
-  src: url("@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  font-weight: 400 900;
+  src: url("@fontsource-variable/besley/files/besley-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: "Newsreader";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 200 800;
-  src: url("@fontsource-variable/newsreader/files/newsreader-latin-ext-wght-normal.woff2") format("woff2");
-  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "Newsreader";
+  font-family: "Besley";
   font-style: italic;
   font-display: swap;
-  font-weight: 200 800;
-  src: url("@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  font-weight: 400 900;
+  src: url("@fontsource-variable/besley/files/besley-latin-wght-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Newsreader";
+  font-family: "Besley";
   font-style: italic;
   font-display: swap;
-  font-weight: 200 800;
-  src: url("@fontsource-variable/newsreader/files/newsreader-latin-ext-wght-italic.woff2") format("woff2");
-  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  font-weight: 400 900;
+  src: url("@fontsource-variable/besley/files/besley-latin-ext-wght-italic.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 /* -----------------------------------------------------------------------------
@@ -186,25 +166,26 @@ h3,
 h4 {
   margin: 0;
   font-family: var(--display);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.025em;
-  line-height: 1.02;
+  line-height: 1.1;
+  text-wrap: balance; /* no one-word last lines */
 }
 
 .display-xl {
   font-family: var(--display);
-  font-size: clamp(56px, 9vw, 156px);
-  line-height: 0.95;
-  font-weight: 700;
-  letter-spacing: -0.035em;
+  font-size: clamp(56px, 8.1vw, 140px);
+  line-height: 1.02;
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 
 .display-l {
   font-family: var(--display);
-  font-size: clamp(44px, 6.4vw, 104px);
-  line-height: 0.98;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-size: clamp(44px, 5.76vw, 94px);
+  line-height: 1.04;
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 
 /* One step down from .display-l (90%) — the Community page heroes (Todd,
@@ -212,31 +193,32 @@ h4 {
    numbers here (and the phone line in section j) to step them again. Two classes
    (0,2,0) so it beats .display-l, including the mobile rule below. */
 .display-l.display-l--step {
-  font-size: clamp(40px, 5.76vw, 94px);
+  font-size: clamp(40px, 5.2vw, 85px);
 }
 
 .display-m {
   font-family: var(--display);
-  font-size: clamp(36px, 4.8vw, 72px);
-  line-height: 1.02;
-  font-weight: 700;
+  font-size: clamp(36px, 4.3vw, 65px);
+  line-height: 1.08;
+  font-weight: 600;
   letter-spacing: -0.025em;
 }
 
 .display-s {
   font-family: var(--display);
   font-size: clamp(28px, 3.4vw, 48px);
-  line-height: 1.05;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 
+/* Small headings stay in the sans, so they read as labels under a serif headline. */
 .title {
-  font-family: var(--display);
+  font-family: var(--sans);
   font-size: 22px;
   line-height: 1.5;
   font-weight: 600;
-  letter-spacing: -0.012em;
+  letter-spacing: normal;
 }
 
 .lede {
@@ -257,38 +239,53 @@ h4 {
   line-height: 1.55;
 }
 
-.mono {
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+/* Small supporting labels: facts ("When", "Where"), dates, file kinds. */
+.meta {
+  font-family: var(--sans); /* explicit: a few of these are real headings */
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
 }
 
+/* The one small-caps label above a page's headline. Section headlines don't get one
+   unless it says something the headline doesn't. */
 .eyebrow {
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ink-3);
+  color: var(--accent);
 }
 
-/* Accent dot — canonical circle (promoted from index/students page-local CSS,
-   now a confirmed multi-page pattern). Dark/accent contexts override --ink-3
-   above with their own color; this dot stays accent unless overridden. */
-.eyebrow .dot {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  margin-right: 10px;
-  transform: translateY(-2px);
+/* Numerals for lists where the order matters (steps). Unordered lists get none. */
+.step-num {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: normal;
+  color: var(--accent);
 }
 
 /* -----------------------------------------------------------------------------
  * e) Page-agnostic helpers
  * -------------------------------------------------------------------------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .divider {
   border: 0;
   border-top: 1px solid var(--line);
@@ -366,6 +363,18 @@ h4 {
   color: var(--accent-ink);
 }
 
+/* For dark bands: clay-600 is too dark against --bg-inverse to read as a button. */
+.btn-on-inverse {
+  background: var(--accent-on-inverse);
+  color: var(--ink);
+}
+
+/* The page's main actions (banner, contact band). */
+.btn-lg {
+  padding: 15px 26px;
+  font-size: 16px;
+}
+
 /* On-image button variants — for the "Serif on Image" hero (text over a darkened
    photo). Token-driven; the ghost border derives from --on-image-fg via color-mix
    so no literal rgba lands here. */
@@ -390,6 +399,9 @@ h4 {
 
 .btn:hover .arr {
   transform: translateX(3px);
+}
+.btn:hover .arr-out {
+  transform: translate(2px, -2px);
 }
 
 /* -----------------------------------------------------------------------------
@@ -437,6 +449,14 @@ h4 {
   transition: transform 200ms ease;
 }
 
+/* A page that closes on a full-width band runs straight into the footer (no pale gap). */
+.cband + footer.footer,
+.st-close + footer.footer,
+.home-jesus + footer.footer,
+.split--warm + footer.footer {
+  margin-top: 0;
+}
+
 /* Breadcrumb retired — replaced by the full-bleed <Breadcrumb> component
    (src/components/Breadcrumb.astro). The old .crumb* trail classes were removed
    once all interior pages migrated. */
@@ -476,10 +496,7 @@ h4 {
 .ph-label {
   position: relative;
   z-index: 2;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-size: 14px;
   color: var(--ink-3);
   background: color-mix(in srgb, var(--bg) 90%, transparent);
   padding: 5px 10px;
@@ -550,26 +567,20 @@ h4 {
   .small {
     font-size: 15px; /* 14 -> 15 */
   }
-  .mono {
-    font-size: 14px; /* 12 -> 14; tracking + uppercase unchanged */
-  }
   .eyebrow {
-    font-size: 14px; /* 12 -> 14; tracking + uppercase + weight unchanged */
-  }
-  .ph-label {
-    font-size: 13px; /* 11 -> 13 */
+    font-size: 14px; /* 15 -> 14, so most labels hold one line */
   }
   .btn {
     font-size: 16px; /* 14 -> 16; padding 14px 22px still yields a ~52px tap height */
   }
   .display-l {
-    font-size: clamp(40px, 6.4vw, 104px); /* floor 44 -> 40; ceiling 104 kept */
+    font-size: clamp(40px, 5.76vw, 94px); /* floor 44 -> 40; rest as desktop */
   }
   .display-l.display-l--step {
-    font-size: clamp(36px, 5.76vw, 94px); /* 90% of the phone .display-l */
+    font-size: clamp(36px, 5.2vw, 85px); /* 90% of the phone .display-l */
   }
   .display-xl {
-    font-size: clamp(48px, 9vw, 156px); /* floor 56 -> 48; ceiling 156 kept */
+    font-size: clamp(48px, 8.1vw, 140px); /* floor 56 -> 48; rest as desktop */
   }
   /* .title, .display-m, .display-s: unchanged per the approved scale. */
 
@@ -591,9 +602,7 @@ h4 {
   .wrap .mature-exp-card,
   .wrap .mature-schedule-card,
   .wrap .rhythm-card,
-  .wrap .feed-card,
-  .wrap .community-card,
-  .wrap .care-card {
+  .wrap .feed-card {
     padding-left: 24px;
     padding-right: 24px;
   }

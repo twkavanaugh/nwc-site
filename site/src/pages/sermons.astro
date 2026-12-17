@@ -1,52 +1,65 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
+import PageHero from "../components/PageHero.astro";
+import SectionIntro from "../components/SectionIntro.astro";
+import SplitText from "../components/SplitText.astro";
+import SermonList from "../components/SermonList.astro";
+import Cta from "../components/Cta.astro";
+import { SERMONS } from "../data/sermons";
+import { getLatestSermons } from "../lib/sermons";
 
-// Sermons — thin shell around the BranchCast archive embed (design source:
-// brand/prototype/page-sermons.jsx). The embed src + podcast links below are
-// the REAL values from the old live site (per docs/CONTENT-MODEL-2026-06-28.md
-// §SERMONS), which override the prototype's mockup skeleton.
-const APPLE_PODCASTS = "https://apple.co/3yuiX7U";
-const SPOTIFY_SHOW = "https://open.spotify.com/show/1jHh4sACzIFhYiV5wh5Mof";
+// Sermons (/sermons). Redesign step 5, 2026-12-17. The latest few come from the podcast feed
+// in our own design; the full archive stays the Branchcast box, because only Branchcast knows
+// each sermon's Bible passage (Todd: keep every filter and the search bar).
+const latest = await getLatestSermons(5);
 ---
 
 <Layout
   title="Sermons — North Wake Church"
   description="Browse the North Wake Church sermon archive — messages preached each Sunday, searchable by date, speaker, series, or book of the Bible. Listen, download, or subscribe by podcast."
 >
-  <!-- Breadcrumb (full-bleed chip bar — first in body; "Resources" has no page
-       yet → non-clickable placeholder chip) -->
   <Breadcrumb
     trail={[{ label: "Home", href: "/" }, { label: "Resources" }, { label: "Sermons" }]}
   />
 
-  <!-- Hero -->
-  <section class="sermons-hero">
-    <div class="wrap-narrow">
-      <div class="eyebrow sermons-eyebrow"><span class="dot"></span>Sermons</div>
-      <h1 class="display-xl sermons-title">Drawing near to God through the study of his Word.</h1>
-      <p class="lede sermons-lede">
-        Browse the full sermon archive — search by date, filter by speaker,
-        series, or book of the Bible. Listen, download, or share.
-      </p>
-      <!-- STOCK PLACEHOLDER (Unsplash, jon-tyson) — replace with real photography
-           per docs/PHOTOGRAPHER-SHOT-LIST.md; alt is provisional. -->
-      <img
-        class="sermons-hero-photo"
-        src="/sermons-hero-STOCK-PLACEHOLDER.jpg"
-        alt="A blue flag with a white dove and the word Peace"
-        loading="lazy"
-      />
-    </div>
-  </section>
+  <PageHero
+    variant="statement"
+    eyebrow="Sermons"
+    lead="Drawing near to God through the"
+    accent="study of his Word."
+    lede={
+      latest.length > 0
+        ? "Start with the latest sermon, or search the full archive by date, speaker, series, or book of the Bible."
+        : "Search the full archive by date, speaker, series, or book of the Bible. Listen, download, or share."
+    }
+    ghost={{ label: "Search the archive", href: "#archive" }}
+  />
 
-  <!-- BranchCast archive embed. -->
-  <section class="sermons-embed-sec">
+  {
+    latest.length > 0 && (
+      <section class="latest" aria-labelledby="latest-title">
+        <div class="wrap">
+          <SectionIntro id="latest-title" lead="The latest" accent="sermons." />
+          <SermonList sermons={latest} feature />
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Full archive: the Branchcast box, with its own search and filters. -->
+  <section id="archive" class="archive" aria-labelledby="archive-title">
     <div class="wrap">
+      <SectionIntro
+        id="archive-title"
+        lead="Search the"
+        accent="full archive."
+        text="Every sermon since 2007, by date, speaker, series, or book of the Bible. Listen here or download."
+      />
       <iframe
         id="sermons-embed-iframe"
         class="sermons-embed"
-        src="https://app.branchcast.com/north-wake-church/embed"
+        src={SERMONS.embedUrl}
         title="North Wake Church sermon archive — search and listen"
         width="100%"
         scrolling="no"
@@ -64,97 +77,34 @@ const SPOTIFY_SHOW = "https://open.spotify.com/show/1jHh4sACzIFhYiV5wh5Mof";
     </div>
   </section>
 
-  <!-- Subscribe / listen elsewhere -->
-  <section class="sermons-subscribe">
-    <div class="wrap">
-      <div class="sermons-subscribe-grid">
-        <div>
-          <div class="eyebrow sermons-subscribe-eyebrow"><span class="dot"></span>Subscribe</div>
-          <h2 class="display-m sermons-subscribe-title">Take it with you.</h2>
-        </div>
-        <div>
-          <p class="body sermons-subscribe-body">
-            The Sunday sermon ships every week as a podcast. Subscribe wherever you listen.
-          </p>
-          <div class="sermons-subscribe-actions">
-            <a class="btn btn-ghost" href={APPLE_PODCASTS} target="_blank" rel="noopener">
-              Listen on Apple Podcasts <span class="arr">→</span>
-            </a>
-            <a class="btn btn-ghost" href={SPOTIFY_SHOW} target="_blank" rel="noopener">
-              Listen on Spotify <span class="arr">→</span>
-            </a>
-          </div>
-        </div>
-      </div>
+  <SplitText id="podcast-title" lead="Take it" accent="with you." tone="warm">
+    <p>The Sunday sermon ships every week as a podcast. Subscribe wherever you listen.</p>
+    <div class="podcast-links">
+      <Cta label="Apple Podcasts" href={SERMONS.apple} external variant="ghost" />
+      <Cta label="Spotify" href={SERMONS.spotify} external variant="ghost" />
     </div>
-  </section>
+  </SplitText>
 </Layout>
 
 <style>
-  /* Hero */
-  .sermons-eyebrow {
-    margin-bottom: 28px;
+  .latest {
+    background: var(--bg-2);
   }
-  .sermons-title {
-    max-width: 16ch;
-    margin-bottom: 32px;
+  .archive {
+    scroll-margin-top: 80px; /* clears the sticky nav on a jump link */
   }
-  .sermons-lede {
-    max-width: 52ch;
-    color: var(--ink-2);
-  }
-  /* Wide hero photo, natural 3:2 (no crop — keeps the dove + "Peace" text intact),
-     bounded by the hero's .wrap-narrow container. */
-  .sermons-hero-photo {
-    width: 100%;
-    height: auto;
-    display: block;
-    margin-top: 40px;
-    border-radius: var(--radius-card);
-  }
-
-  /* Embed — min-height is a pre-resize fallback so the page never renders a
-     collapsed strip if the resizer script is slow or blocked. */
-  .sermons-embed-sec {
-    padding-top: 8px;
-  }
+  /* min-height is a pre-resize fallback so the page never renders a collapsed strip if the
+     resizer script is slow or blocked. */
   .sermons-embed {
     display: block;
     width: 100%;
     min-height: 600px;
     border: 0;
   }
-
-  /* Subscribe */
-  .sermons-subscribe-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.6fr;
-    gap: 64px;
-    align-items: start;
-  }
-  .sermons-subscribe-eyebrow {
-    margin-bottom: 18px;
-  }
-  .sermons-subscribe-title {
-    max-width: 12ch;
-  }
-  .sermons-subscribe-body {
-    font-size: 18px;
-    line-height: 1.7;
-    color: var(--ink-2);
-    margin: 0 0 28px;
-    max-width: 54ch;
-  }
-  .sermons-subscribe-actions {
+  .podcast-links {
     display: flex;
-    gap: 12px;
     flex-wrap: wrap;
-  }
-
-  @media (max-width: 720px) {
-    .sermons-subscribe-grid {
-      grid-template-columns: 1fr;
-      gap: 24px;
-    }
+    gap: 12px;
+    margin-top: 28px;
   }
 </style>

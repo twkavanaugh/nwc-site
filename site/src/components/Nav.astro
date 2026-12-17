@@ -42,6 +42,8 @@ const featuredResource = await getFeaturedResource();
 
 // UNVERIFIED COPY — descriptions + featured rails are placeholders, confirm with church before launch.
 // Items WITHOUT an href are unbuilt routes → rendered dimmed/non-clickable, no arrow.
+// Off the menu until the church has content (Todd, 2026-12-17): Local Outreach, Serve the
+// Church, Leadership, Adult Discipleship, Young Adults. Wording kept in docs/AFTER-LAUNCH.md.
 const GROUPS: MegaGroup[] = [
   {
     label: "About",
@@ -56,7 +58,6 @@ const GROUPS: MegaGroup[] = [
       {
         heading: "Get Involved",
         items: [
-          { label: "Leadership", desc: "The team who shepherds North Wake." },
           { label: "Membership", href: "/about/membership", desc: "Make North Wake your church home." },
         ],
       },
@@ -77,14 +78,12 @@ const GROUPS: MegaGroup[] = [
         items: [
           { label: "International Missions", href: "/mission/international", desc: "The gospel to the nations." },
           { label: "Church Planting", href: "/mission/church-planting", desc: "New churches, near and far." },
-          { label: "Local Outreach", desc: "Loving Wake Forest in word and deed." },
         ],
       },
       {
-        heading: "Equip & Serve",
+        heading: "Equip",
         items: [
           { label: "Ministry Training", href: "/mission/training", desc: "Equipping the saints for the work." },
-          { label: "Serve the Church", desc: "Find your place to give and grow." },
         ],
       },
     ],
@@ -126,17 +125,16 @@ const GROUPS: MegaGroup[] = [
     label: "Community",
     columns: [
       {
-        heading: "Groups & Classes",
+        heading: "Groups",
         items: [
           { label: "Grow Groups", href: "/community/grow-groups", desc: "Weekly community in homes across Wake Forest." },
-          { label: "Adult Discipleship", desc: "Sunday classes for every season of faith." },
         ],
       },
       {
         heading: "Next Generation",
         items: [
           { label: "Kids", href: "/community/kids", desc: "Birth–5th grade, every Sunday." },
-          { label: "Students", href: "/community/students", desc: "6th–12th grade, midweek & Sundays." },
+          { label: "Students", href: "/community/students", desc: "6th–12th grade, on Sundays." },
           { label: "LILY Moms", href: "/community/lily-moms", desc: "Encouragement for moms of little ones." },
         ],
       },
@@ -144,8 +142,7 @@ const GROUPS: MegaGroup[] = [
         heading: "Men, Women & Life Stage",
         items: [
           { label: "Women", href: "/community/women", desc: "Studies, retreats, friendship." },
-          { label: "Men", desc: "Breakfasts and book studies." },
-          { label: "Young Adults", desc: "20s & 30s doing life together." },
+          { label: "Men", href: "/community/men", desc: "Quarterly meals and a fall retreat." },
           { label: "Mature Adults", href: "/community/mature-adults", desc: "Fellowship, faith, and fun." },
         ],
       },
@@ -370,7 +367,7 @@ const GIVE_HREF = BUSINESS.givingUrl;
     flex: none;
   }
   .brand-name {
-    font-family: var(--display);
+    font-family: var(--sans);
     font-size: 17px;
     font-weight: 600;
     letter-spacing: 0.02em; /* opened up for all caps (was -0.012em mixed case) */
@@ -413,7 +410,6 @@ const GIVE_HREF = BUSINESS.givingUrl;
     font-weight: 500;
     color: var(--ink-2);
     border-radius: var(--radius-pill);
-    letter-spacing: -0.005em;
     display: inline-flex;
     align-items: center;
     gap: 5px;
@@ -510,11 +506,8 @@ const GIVE_HREF = BUSINESS.givingUrl;
     flex-direction: column;
   }
   .mega-heading {
-    font-family: var(--mono);
-    font-size: 10.5px;
-    text-transform: uppercase;
-    letter-spacing: 0.09em;
-    color: var(--ink-4);
+    font-size: 14px;
+    color: var(--ink-3);
     padding-bottom: 8px;
   }
 
@@ -535,7 +528,6 @@ const GIVE_HREF = BUSINESS.givingUrl;
     font-size: 15px;
     font-weight: 500;
     color: var(--ink);
-    letter-spacing: -0.005em;
   }
   .mega-item-arr {
     color: var(--accent);
@@ -575,11 +567,8 @@ const GIVE_HREF = BUSINESS.givingUrl;
     flex-direction: column;
   }
   .mega-featured-kicker {
-    font-family: var(--mono);
-    font-size: 10.5px;
-    text-transform: uppercase;
-    letter-spacing: 0.09em;
-    color: var(--ink-4);
+    font-size: 14px;
+    color: var(--ink-3);
     padding-bottom: 10px;
   }
   .mega-featured-title {

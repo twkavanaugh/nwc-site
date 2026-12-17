@@ -1,0 +1,28 @@
+---
+// MinistryPage.astro — layout for a ministry someone might join (Grow Groups, Women…).
+// Order: banner → facts → the ministry's own sections (slot) → contact band.
+// Each section in the slot is a plain <section>; don't restyle the shared pieces per page.
+import Layout from "./Layout.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import PageHero, { type PageHeroProps } from "../components/PageHero.astro";
+import FactsStrip, { type Fact } from "../components/FactsStrip.astro";
+import ContactBand, { type ContactBandProps } from "../components/ContactBand.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  trail: { label: string; href?: string }[];
+  hero: PageHeroProps;
+  facts?: { label: string; items: Fact[] };
+  contact?: ContactBandProps;
+}
+const { title, description, trail, hero, facts, contact } = Astro.props;
+---
+
+<Layout title={title} description={description}>
+  <Breadcrumb trail={trail} />
+  <PageHero {...hero} />
+  {facts && <FactsStrip label={facts.label} facts={facts.items} />}
+  <slot />
+  {contact && <ContactBand {...contact} />}
+</Layout>

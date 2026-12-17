@@ -109,8 +109,7 @@ const filterCss = `
 .tgt { display: block; height: 0; scroll-margin-top: ${NAV_CLEARANCE}px; }
 
 .chip {
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em;
-  text-transform: uppercase; color: var(--ink-2);
+  font-size: 15px; font-weight: 500; color: var(--ink-2);
   padding: 8px 15px; border: 1px solid var(--line-strong);
   border-radius: var(--radius-pill);
   background: var(--bg); /* stays light on the shaded --bg-2 chips band */
@@ -149,7 +148,7 @@ ${list((id) => `#${id}:target ~ .catalog-wrap .count .name-${id}`)} { display: i
   <section class="rz-hero">
     <div class={`wrap${feat ? " rz-hero-grid" : ""}`}>
       <div>
-        <div class="eyebrow rz-eyebrow"><span class="dot"></span>Resources</div>
+        <div class="eyebrow rz-eyebrow">Resources</div>
         <h1 class="display-l rz-title">A shelf for the whole church family.</h1>
         <p class="lede rz-lede">
           Forms, reading plans, guides, and pages written by our staff — gathered in one
@@ -226,7 +225,7 @@ ${list((id) => `#${id}:target ~ .catalog-wrap .count .name-${id}`)} { display: i
 
     <div class="catalog-wrap">
       <div class="catalog-head">
-        <span class="eyebrow"><span class="dot"></span>Library</span>
+        <span class="eyebrow">Library</span>
         <span class="count cat-count">
           Showing <span class="all-name">all resources</span>{
             categories.map((c) => (
@@ -427,16 +426,13 @@ ${list((id) => `#${id}:target ~ .catalog-wrap .count .name-${id}`)} { display: i
   }
   .feat-top {
     display: flex;
-    flex-wrap: wrap; /* at the phone mono bump (14px) the type label drops to line 2 */
+    flex-wrap: wrap; /* on phones the type label drops to line 2 */
     justify-content: space-between;
     gap: 8px 16px;
     white-space: nowrap; /* never break a label mid-phrase */
     margin-bottom: auto; /* pins title/desc/button to the bottom */
     padding-bottom: 40px;
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 14px;
   }
   .feat-kicker {
     color: var(--on-image-accent);
@@ -456,11 +452,8 @@ ${list((id) => `#${id}:target ~ .catalog-wrap .count .name-${id}`)} { display: i
     color: var(--ink-on-inverse-2);
   }
   .feat-title {
-    font-family: var(--serif);
-    font-weight: 400;
     font-size: clamp(30px, 2.8vw, 40px);
     line-height: 1.1;
-    letter-spacing: -0.015em;
     margin: 0 0 14px;
   }
   .feat-desc {
@@ -530,10 +523,7 @@ ${list((id) => `#${id}:target ~ .catalog-wrap .count .name-${id}`)} { display: i
     display: none; /* display:flex above would otherwise beat the hidden attribute */
   }
   .search-label {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    font-size: 14px;
     color: var(--accent); /* clay, so the search box reads as the first thing to use */
     flex-shrink: 0;
   }
@@ -604,11 +594,8 @@ ${list((id) => `#${id}:target ~ .catalog-wrap .count .name-${id}`)} { display: i
     background: var(--bg-2); /* shaded band separates the chips from the search row */
   }
   .chips-label {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--ink-4);
+    font-size: 14px;
+    color: var(--ink-3);
     margin-right: 8px;
   }
 
@@ -620,10 +607,7 @@ ${list((id) => `#${id}:target ~ .catalog-wrap .count .name-${id}`)} { display: i
     gap: 20px;
   }
   .count {
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font-size: 14px;
     color: var(--ink-3);
     text-align: right;
   }
@@ -656,12 +640,9 @@ ${list((id) => `#${id}:target ~ .catalog-wrap .count .name-${id}`)} { display: i
     background: var(--bg);
   }
   .card-soon {
-    font-family: var(--mono);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 400;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ink-4);
+    color: var(--ink-3);
   }
   .card-type .glyph {
     width: 44px;
@@ -677,20 +658,16 @@ ${list((id) => `#${id}:target ~ .catalog-wrap .count .name-${id}`)} { display: i
     min-width: 0;
   }
   .card h3 {
-    font-weight: 700;
-    font-size: 21px;
-    letter-spacing: -0.02em;
+    font-size: 23px;
     line-height: 1.2;
     margin: 0 0 5px;
   }
   .type-kicker {
+    font-family: var(--sans); /* sits inside the serif h3 */
     display: block;
-    font-family: var(--mono);
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink-4);
+    color: var(--ink-3);
     margin-bottom: 7px;
   }
   .card p {
@@ -706,11 +683,8 @@ ${list((id) => `#${id}:target ~ .catalog-wrap .count .name-${id}`)} { display: i
     gap: 6px;
   }
   .card-tags .tag {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-4);
+    font-size: 14px;
+    color: var(--ink-3);
     border: 1px solid var(--line);
     padding: 4px 9px;
   }
@@ -728,7 +702,7 @@ ${list((id) => `#${id}:target ~ .catalog-wrap .count .name-${id}`)} { display: i
   /* Mobile — package 860/560 reconciled onto our 720 system. At ≤720 the global
      .wrap gutter is already 22px; match the full-bleed bar + chips to it, collapse
      the row to 3-col and hide the tags column (package behavior). ≤560 drops the
-     action below the description. All page mono joins the site bump to 14px. */
+     action below the description. */
   @media (max-width: 720px) {
     .filter-bar {
       margin-left: -22px;

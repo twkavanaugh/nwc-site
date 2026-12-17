@@ -1,0 +1,67 @@
+---
+// PhotoBand.astro — a dark photo band with a headline, a short intro and light cards on top.
+// The cards (slot) must be opaque, so reading them never depends on the photo.
+// The scrim is token-based and HELD dark behind the headline and intro (bright petals sit
+// there); it lightens lower down, behind the cards. The photo is decoration → empty alt.
+interface Props {
+  id: string; // jump-link target; the headline gets `${id}-title`
+  photo: string;
+  lead: string;
+  accent: string;
+  text: string;
+}
+const { id, photo, lead, accent, text } = Astro.props;
+---
+
+<section id={id} class="pband" aria-labelledby={`${id}-title`}>
+  <img class="pband-img" src={photo} alt="" loading="lazy" decoding="async" />
+  <div class="pband-scrim" aria-hidden="true"></div>
+  <div class="wrap pband-wrap">
+    <h2 id={`${id}-title`} class="display-s pband-h">{lead} <em>{accent}</em></h2>
+    <p class="pband-text">{text}</p>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .pband {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-inverse);
+    scroll-margin-top: 80px; /* clears the sticky nav on a jump link */
+  }
+  .pband-img,
+  .pband-scrim {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .pband-img {
+    object-fit: cover;
+  }
+  .pband-scrim {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--bg-inverse) 74%, transparent) 0%,
+      color-mix(in srgb, var(--bg-inverse) 74%, transparent) 44%,
+      color-mix(in srgb, var(--bg-inverse) 34%, transparent) 100%
+    );
+  }
+  .pband-wrap {
+    position: relative;
+  }
+  .pband-h {
+    color: var(--ink-on-inverse);
+  }
+  .pband-h em {
+    color: var(--accent-on-inverse);
+  }
+  .pband-text {
+    margin: 16px 0 44px;
+    max-width: 58ch;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--ink-on-inverse);
+  }
+</style>

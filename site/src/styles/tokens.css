@@ -97,10 +97,9 @@
   /* ---------------------------------------------------------------------------
    * 3. Typography families (md §3) — exact font-stack strings.
    * ------------------------------------------------------------------------- */
-  --display: "Inter Tight", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --display: "Besley", Georgia, "Times New Roman", serif;
   --sans: "Inter Tight", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --serif: "Besley", Georgia, "Times New Roman", serif;
 
   /* ---------------------------------------------------------------------------
    * 5. Radius (md §5)

@@ -38,7 +38,7 @@ never a code bug. Ctrl+C, `npm run dev`, hard-refresh. The production build is u
    exceptions exist for real-image scrims — each is commented at its site.
 3. **`site/src/styles/tokens.css` is GENERATED one-way from `brand/design-tokens.md`. Never
    hand-edit it.**
-4. **16px content floor** at every viewport. Mono/eyebrow/caption micro-type is exempt but
+4. **16px content floor** at every viewport. Small-label/eyebrow/caption micro-type is exempt but
    must never be the sole carrier of meaning.
 5. **`site/src/data/business.ts` is the SSOT** for church facts (NAP, service times, giving
    URL). Never hardcode them in a page.
