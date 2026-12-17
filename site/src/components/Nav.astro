@@ -42,6 +42,8 @@ const featuredResource = await getFeaturedResource();
 
 // UNVERIFIED COPY — descriptions + featured rails are placeholders, confirm with church before launch.
 // Items WITHOUT an href are unbuilt routes → rendered dimmed/non-clickable, no arrow.
+// Off the menu until the church has content (Todd, 2026-12-17): Local Outreach, Serve the
+// Church, Leadership, Adult Discipleship, Young Adults. Wording kept in docs/AFTER-LAUNCH.md.
 const GROUPS: MegaGroup[] = [
   {
     label: "About",
@@ -56,7 +58,6 @@ const GROUPS: MegaGroup[] = [
       {
         heading: "Get Involved",
         items: [
-          { label: "Leadership", desc: "The team who shepherds North Wake." },
           { label: "Membership", href: "/about/membership", desc: "Make North Wake your church home." },
         ],
       },
@@ -70,8 +71,6 @@ const GROUPS: MegaGroup[] = [
     },
   },
   {
-    // "Local Outreach" and "Serve the Church" are off the menu until the church has content
-    // (Todd, 2026-12-17). Their wording is kept in docs/AFTER-LAUNCH.md.
     label: "Mission",
     columns: [
       {
@@ -126,10 +125,9 @@ const GROUPS: MegaGroup[] = [
     label: "Community",
     columns: [
       {
-        heading: "Groups & Classes",
+        heading: "Groups",
         items: [
           { label: "Grow Groups", href: "/community/grow-groups", desc: "Weekly community in homes across Wake Forest." },
-          { label: "Adult Discipleship", desc: "Sunday classes for every season of faith." },
         ],
       },
       {
@@ -145,7 +143,6 @@ const GROUPS: MegaGroup[] = [
         items: [
           { label: "Women", href: "/community/women", desc: "Studies, retreats, friendship." },
           { label: "Men", href: "/community/men", desc: "Quarterly meals and a fall retreat." },
-          { label: "Young Adults", desc: "20s & 30s doing life together." },
           { label: "Mature Adults", href: "/community/mature-adults", desc: "Fellowship, faith, and fun." },
         ],
       },
