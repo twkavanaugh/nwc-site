@@ -13,6 +13,16 @@ package**, and **shot list v2**.
 > written down, and they need to be recovered from Todd before the church-facing work
 > continues.
 
+> **🟢 2026-12-17 — Blog migration, batch 2: Meditations 2016–2025 (all the rest).** 293 posts
+> (2025: 52, 2024: 51, 2023: 52, 2022: 52, 2021: 53, 2020: 31, 2016: 2), same rules as batch 1,
+> plus: `<pre>` lyrics become line-broken paragraphs, pasted indents are dropped (they'd render
+> as code), a repeated title in a different year gets `-<year>` on its slug. Every post was
+> word-diffed against the original and the rendered HTML scanned for stray Markdown (one
+> literal "*********" divider in `a-love-poem` is in the original). **13 held as drafts**
+> (reproduced published text, see UNVERIFIED). The whole series is now 324 published posts.
+> URL map: project's `blog-migration/meditations-2016-2025.csv`. Converter + checks:
+> `blog-migration/tools/`.
+
 > **🟢 2026-12-17 — Blog migration, batch 1: 2026 Meditations for Preparation.** 36 posts from
 > northwake.com (the other 10 of 2026 were already here). Rules: the post's own headline becomes
 > the title (ALL-CAPS → title case); posts without one are "Meditation for Preparation: <Sunday>"
@@ -1259,6 +1269,16 @@ The old WordPress site lives at `northwake.com`; `astro.config.mjs` `site` alrea
   (Karen Grubb, Oct 2026) is a full entry from Tim and Kathy Keller's *God's Wisdom for Navigating
   Life*; `gods-chosen-remnant` (Jan 2026) is "Taken from" a Tabletalk daily study. Both are
   `draft: true`. Staff decide: publish with permission, or leave out.
+  **Batch 2 adds 13 more** (all `draft: true`, each says "Adapted/Taken from" a published
+  source): `sowing-to-the-spirit` (Foster), `god-feeds-his-people-again` (ESV Gospel
+  Transformation Bible), `keeping-the-cross-at-the-center` (Gilbert), `o-come-o-come-emmanuel`
+  (Third Church sermon), `strength-and-contentment-in-all-things` (Every Moment Holy),
+  `take-up-your-cross` (Nasser), `mercy-the-theme-of-our-song-daniel-9` (Tripp),
+  `the-genius-of-the-wrong-people` (Platt), `advent-anticipation-expectation-and-awe` (Tripp),
+  `why-do-good-things-happen-to-bad-people` (GotQuestions), `3-confessed-1-persevered`
+  (Ligonier), `gen12-blessed-to-be-a-blessing` (2023, Dayton), `united-to-christ-in-death-…`
+  (Sproul/Ligonier). `generational-disciple-making` is adapted from George Robinson's own book
+  (he's a North Wake author), so it's published.
 - **Course posts (2026-12-17):** card descriptions are Claude's wording. Isaiah 61's "Listen" link on the old page pointed at the Isaiah 56 recording, so it was left out: is there a 61 recording? Fall in Love: OK to publish `noahj@northwake.com`? (rendered as plain name for now). One Next Step: chapter 4 has a heading only on the old page too.
 - **Beliefs & Policies PDF cards (2026-12-17):** the five descriptions are Claude's wording; the Church Discipline policy PDF is undated — still the current version?
 - **★ `/community/students` image strip (2026-10-12):** three real student-ministry photos
