@@ -1,0 +1,71 @@
+---
+import MinistryPage from "../../layouts/MinistryPage.astro";
+import SectionIntro from "../../components/SectionIntro.astro";
+import SplitText from "../../components/SplitText.astro";
+import StepList from "../../components/StepList.astro";
+import { BUSINESS } from "../../data/business";
+
+// Men's Ministry page (/community/men). Copy supplied by Todd 2026-12-17 and kept in his
+// words; only headings, labels and the contact band are ours. No dates, leader or ministry
+// email were given, so questions go to the church office (Todd's rule, 2026-12-16).
+
+const rhythms = [
+  {
+    marker: "Quarterly",
+    title: "Breakfast or dinner",
+    body: "We typically have a quarterly breakfast or dinner paired with a mix of fellowship, teaching, prayer, and discussion.",
+  },
+  {
+    marker: "Each fall",
+    title: "Fall retreat",
+    body: "We also have a fall retreat where we dig deeper into the year’s topic through teaching, discussion, and fellowship.",
+  },
+];
+---
+
+<MinistryPage
+  title="Men’s Ministry · North Wake Church"
+  description="Men’s Ministry at North Wake Church: men becoming more like Jesus through Scripture, fellowship, quarterly breakfasts and dinners, and a fall retreat."
+  trail={[{ label: "Home", href: "/" }, { label: "Community" }, { label: "Men’s Ministry" }]}
+  hero={{
+    eyebrow: "Men’s Ministry",
+    lead: "Men becoming more",
+    accent: "like Jesus.",
+    lede: "We seek to provide space for men to have fellowship and to see how the Scriptures speak to every area of their life and encourage them to pursue Christ and be like Him.",
+    photo: {
+      src: "/home-welcome.jpg",
+      alt: "Three men laughing together on the sidewalk outside the church, holding coffee, books and handouts",
+      focus: "left",
+    },
+    primary: { label: "See upcoming events", href: "/events" },
+    ghost: { label: "Get in touch", href: "#contact" },
+  }}
+  contact={{
+    lead: "Questions?",
+    accent: "We’d love to hear from you.",
+    text: "Ask the church office about the next breakfast, dinner, or retreat.",
+    lines: [
+      { value: BUSINESS.email, href: `mailto:${BUSINESS.email}` },
+      { value: BUSINESS.phone, href: `tel:+1${BUSINESS.phone.replace(/\D/g, "")}` },
+    ],
+    primary: { label: "Email the church office", href: `mailto:${BUSINESS.email}?subject=${encodeURIComponent("Men's Ministry")}` },
+  }}
+>
+  <SplitText id="men-heart-title" lead="The heartbeat" accent="of this ministry." tone="warm">
+    <p slot="serif">Our desire is for men to become more like Jesus — the perfect man.</p>
+    <p>
+      We want men to become brothers, workers, husbands, and fathers that reflect the
+      character of Christ in those spheres.
+    </p>
+    <p>
+      We encourage men to regularly study the scripture, both alone and with other men.
+    </p>
+  </SplitText>
+
+  <section aria-labelledby="men-rhythms-title">
+    <div class="wrap">
+      <SectionIntro id="men-rhythms-title" lead="Regular" accent="rhythms." />
+      <StepList items={rhythms} />
+    </div>
+  </section>
+</MinistryPage>

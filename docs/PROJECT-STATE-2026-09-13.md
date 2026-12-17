@@ -120,18 +120,22 @@ package**, and **shot list v2**.
 > embed still needs a written decision); `#find-us` is the contact band. The Polenov file was
 > trimmed 14px on the right (frame edge in the scan).
 > Todd approved batch 5 ("ok go"). **Step 3 is complete.**
-> **STEP 4 (2026-12-16, awaiting Todd's review): the homepage**, from the approved mockup. Order:
+> **STEP 4 (2026-12-16, approved by Todd 12-17): the homepage**, from the approved mockup. Order:
 > photo hero with times/address/directions, Know-Grow-Go, first Sunday, quote band, community
 > list, current series (CMS), events (CMS), care, Who Is Jesus. The events section is LEFT OUT
 > when nothing is upcoming and returns with the next event (tested with temporary events).
 > "Get directions" now works. Corrected to match each ministry's own page: Students (was
 > "Wednesdays 6:30 PM"), Mercy (free, not "low-cost"), Care Ministry (housing/utility help, not
 > "meals, visits"). Men and Adult Discipleship left the homepage list because they have no page;
-> **the footer still links to both and both are 404s** (open decision). The mockup's "since
+> the footer linked to both, and both were 404s (Men fixed 12-17, see below). The mockup's "since
 > [YEAR]" line is out until the church gives a founding year. The mockup's sermon list waits for
 > step 5. Hero text contrast measured 320-1920px, AA everywhere. No longer used on any page:
-> `home-downtown-mural.jpg` (stock), `home-welcome.jpg`, `who-is-jesus-polenov.webp`, `home-hero.jpg`.
-> Next: step 5, the sermon list from the podcast feed.
+> `home-downtown-mural.jpg` (stock), `who-is-jesus-polenov.webp`, `home-hero.jpg`.
+> **Men's Ministry page built 2026-12-17** (`/community/men`, `MinistryPage`) from copy Todd sent;
+> now linked in the menu, the homepage list and the (formerly dead) footer link. Photo is the real
+> `home-welcome.jpg`. No leader, dates or ministry email given, so questions go to the office.
+> The footer's Adult Discipleship link is still a 404. Menu text for Students now says "on Sundays"
+> to match its page. Next: step 5, the sermon list from the podcast feed.
 > Older sections below that
 > mention mono labels, eyebrows or 700-weight headlines describe the site before this.
 
