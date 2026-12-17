@@ -135,7 +135,15 @@ package**, and **shot list v2**.
 > now linked in the menu, the homepage list and the (formerly dead) footer link. Photo is the real
 > `home-welcome.jpg`. No leader, dates or ministry email given, so questions go to the office.
 > The footer's Adult Discipleship link is still a 404. Menu text for Students now says "on Sundays"
-> to match its page. Next: step 5, the sermon list from the podcast feed.
+> to match its page.
+> **STEP 5 (2026-12-17, awaiting Todd's review): sermons.** Todd chose to KEEP the Branchcast box
+> (the feed has no Bible book/passage, so a full replacement would lose filters). `/sermons` now
+> opens with the latest 5 from the podcast feed; the homepage shows the latest 3 beside the CMS
+> series card. Read at build time by `src/lib/sermons.ts`, drawn by `SermonList` with the
+> browser's own audio player, so NO new script. New sermons appear at the daily rebuild (the
+> box updates at once). Feed unreachable → both lists are left out, build still passes (tested).
+> The stock flag photo is gone from `/sermons` (`sermons-hero-STOCK-PLACEHOLDER.jpg` is unused).
+> The CMS series card still says Luke, now right beside the real latest sermons: needs updating.
 > Older sections below that
 > mention mono labels, eyebrows or 700-weight headlines describe the site before this.
 
@@ -268,7 +276,7 @@ transfer the GitHub repo to a church org; reassign Render (swap account email, r
 | `/community/kids` | ✅ COMPLETE — serif-on-image photo hero (stock) |
 | `/help/feed` | ✅ COMPLETE |
 | `/community/mature-adults` | ✅ COMPLETE |
-| `/sermons` | ✅ COMPLETE — BranchCast embed + podcast links |
+| `/sermons` | ✅ Latest sermons from the podcast feed + BranchCast embed + podcast links |
 | `/community/lily-moms` | ✅ **COMPLETE (2026-09-24)** — Community split hero + ministry logo, warm heartbeat band, facts, lily photo band with 4 steps + 2 notes, fees, dark LILY Kids band. Emails + Register gated (see ★ LILY MOMS). Nav wired; footer has no LILY entry |
 | `/community/women` | ✅ **COMPLETE (2026-09-23)** — Community split hero, "Know. Grow. Go." serif motto, floral photo band with 6 gathering cards, dark contact band. `/womensministry` redirects here (postcard URL). Nav + footer resolve |
 | `/help/mercy-clinic` | ✅ **COMPLETE (2026-09-23)** — condensed from mercyhealthnw.org; Help-group hero, facts, scope panels, Luke 10:37, values, 2 get-involved cards, dark contact band. Footer link (was a 404) now resolves; nav wired |

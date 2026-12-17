@@ -452,7 +452,8 @@ h4 {
 /* A page that closes on a full-width band runs straight into the footer (no pale gap). */
 .cband + footer.footer,
 .st-close + footer.footer,
-.home-jesus + footer.footer {
+.home-jesus + footer.footer,
+.split--warm + footer.footer {
   margin-top: 0;
 }
 

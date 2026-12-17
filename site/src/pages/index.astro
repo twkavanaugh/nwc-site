@@ -2,6 +2,9 @@
 import Layout from "../layouts/Layout.astro";
 import Cta from "../components/Cta.astro";
 import SectionIntro from "../components/SectionIntro.astro";
+import SermonList from "../components/SermonList.astro";
+import { SERMONS } from "../data/sermons";
+import { getLatestSermons } from "../lib/sermons";
 import { BUSINESS } from "../data/business";
 import { getCollection } from "astro:content";
 import { getGrowGroupCount } from "../lib/grow-groups";
@@ -33,9 +36,8 @@ const serviceTimesLabel =
     ? `${times.map((t) => t.split(" ")[0]).join(" & ")} ${[...meridiems][0]}`
     : times.join(" & ");
 
-// Same links as /sermons.
-const APPLE_PODCASTS = "https://apple.co/3yuiX7U";
-const SPOTIFY_SHOW = "https://open.spotify.com/show/1jHh4sACzIFhYiV5wh5Mof";
+// Newest sermons from the podcast feed; [] if it can't be read, and the artwork fills the space.
+const latestSermons = await getLatestSermons(3);
 
 // All three are real church photos.
 const words = [
@@ -217,21 +219,30 @@ const care = [
     </div>
   </section>
 
-  <!-- Current series (CMS). The artwork is a 16:9 slide, always shown whole. -->
+  <!-- Current series (CMS) beside the latest sermons (podcast feed). The artwork is a 16:9
+       slide, always shown whole. -->
   <section class="warm" aria-labelledby="series-title">
     <div class="wrap duo duo--series">
       <div>
+        <img class="series-art" src={currentSeries.image} alt={currentSeries.imageAlt} loading="lazy" decoding="async" />
         <p class="series-kicker">Now teaching{currentSeries.season?.trim() && ` · ${currentSeries.season.trim()}`}</p>
         <h2 id="series-title" class="display-s">{currentSeries.title}</h2>
         {currentSeries.subtitle?.trim() && <p class="intro">{currentSeries.subtitle}</p>}
         {currentSeries.description?.trim() && <p class="intro">{currentSeries.description}</p>}
-        <div class="series-cta"><Cta label="Listen to the latest sermon" href="/sermons" /></div>
+      </div>
+      <div>
+        {latestSermons.length > 0 && (
+          <Fragment>
+            <h2 class="title series-latest">Latest sermons</h2>
+            <SermonList sermons={latestSermons} />
+          </Fragment>
+        )}
+        <div class="series-cta"><Cta label="All sermons" href="/sermons" /></div>
         <p class="series-links">
-          <a href={APPLE_PODCASTS} target="_blank" rel="noopener">Apple Podcasts<span class="sr-only"> (opens in a new tab)</span></a>
-          <a href={SPOTIFY_SHOW} target="_blank" rel="noopener">Spotify<span class="sr-only"> (opens in a new tab)</span></a>
+          <a href={SERMONS.apple} target="_blank" rel="noopener">Apple Podcasts<span class="sr-only"> (opens in a new tab)</span></a>
+          <a href={SERMONS.spotify} target="_blank" rel="noopener">Spotify<span class="sr-only"> (opens in a new tab)</span></a>
         </p>
       </div>
-      <img class="series-art" src={currentSeries.image} alt={currentSeries.imageAlt} loading="lazy" decoding="async" />
     </div>
   </section>
 
@@ -630,7 +641,11 @@ const care = [
 
   /* ---------- Current series ---------- */
   .duo--series {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    align-items: start;
+  }
+  .series-latest {
+    margin-bottom: 14px;
   }
   .series-kicker {
     margin: 0 0 12px;
@@ -641,6 +656,7 @@ const care = [
   .series-art {
     width: 100%;
     height: auto; /* never cropped: the slide has words on it */
+    margin-bottom: 28px;
     border-radius: var(--radius-card);
   }
   .series-cta {

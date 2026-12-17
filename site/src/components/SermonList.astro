@@ -1,0 +1,90 @@
+---
+// SermonList.astro — sermons with a player each, newest first. The player is the browser's own
+// <audio> control: no script. `preload="none"` so no audio loads until someone presses play.
+import type { Sermon } from "../lib/sermons";
+interface Props {
+  sermons: Sermon[];
+  feature?: boolean; // show the first one larger
+}
+const { sermons, feature = false } = Astro.props;
+---
+
+<ul class:list={["sermons", feature && "sermons--feature"]} role="list">
+  {
+    sermons.map((s) => (
+      <li>
+        <div class="sermon-text">
+          <h3>{s.title}</h3>
+          <p>
+            <span>{[s.speaker, s.series].filter(Boolean).join(" · ")}</span>
+            <span class="sermon-when">{[s.dateLabel, s.length].filter(Boolean).join(" · ")}</span>
+          </p>
+        </div>
+        <audio controls preload="none" src={s.audio} aria-label={`Listen to ${s.title}`} />
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .sermons {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line-strong);
+  }
+  .sermons li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
+    gap: 14px 32px;
+    align-items: center;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .sermons h3 {
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 1.25;
+    letter-spacing: normal;
+  }
+  .sermons p {
+    margin: 6px 0 0;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .sermons p span {
+    display: block;
+  }
+  .sermons .sermon-when {
+    color: var(--ink-3);
+  }
+  .sermons audio {
+    display: block;
+    width: 100%;
+    height: 44px;
+    color-scheme: light;
+    accent-color: var(--accent);
+  }
+  .sermons audio::-webkit-media-controls-enclosure {
+    background: var(--bg-raised);
+  }
+  .sermons--feature li:first-child {
+    padding: 32px 0 36px;
+  }
+  .sermons--feature li:first-child h3 {
+    font-weight: 600;
+    font-size: clamp(28px, 3.4vw, 44px);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+  }
+  .sermons--feature li:first-child p {
+    margin-top: 10px;
+    font-size: 18px;
+  }
+  @media (max-width: 1080px) {
+    .sermons li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
