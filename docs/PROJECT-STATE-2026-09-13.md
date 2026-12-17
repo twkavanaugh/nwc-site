@@ -106,8 +106,13 @@ package**, and **shot list v2**.
 > date was removed (add the next one when known); "Roamin' Through Romans … this season" is
 > UNVERIFIED as current; the banner is still the STOCK photo; three empty photo boxes removed.
 > Breadcrumb lost its unused `action` link.
-> Left to move: Church Planting, International,
-> Training, What We Believe, Who Is Jesus, Visit.
+> Batch 4 = Church Planting, International, Training (all `MinistryPage`). Church copy unchanged;
+> only repeated design labels went (the Church Planting "what we do / how we do it" grid, the
+> Training "Prepare / Assess / Deploy" strip, the second SEBTS badge). Each page now closes with
+> a church-office contact band; a missions / training contact is still an open item.
+> `PageHero` photo takes a `caption`; `SplitText` has a "side" slot (details under the headline).
+> `#personal-ministry`, `#elder-preparation`, `#missionary-sending` are unchanged.
+> Left to move: What We Believe, Who Is Jesus, Visit (the last user of `WarmBandHero`).
 > Older sections below that
 > mention mono labels, eyebrows or 700-weight headlines describe the site before this.
 

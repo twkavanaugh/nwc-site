@@ -1,7 +1,7 @@
 ---
 // SplitText.astro — a section with its headline on the left and reading text on the right.
 // Default slot = body text (plain <p>/<h3>/<ul>). Slot "serif" = one larger serif statement
-// above it. `tone="warm"` puts the section on the warm band.
+// above it. Slot "side" = a few short details under the headline. `tone="warm"` puts the section on the warm band.
 interface Props {
   id: string; // the headline's id
   lead: string;
@@ -14,7 +14,10 @@ const { id, lead, accent, tail, tone = "plain" } = Astro.props;
 
 <section class:list={["split", tone === "warm" && "split--warm"]} aria-labelledby={id}>
   <div class="wrap split-grid">
-    <h2 id={id} class="display-s split-h">{lead}{accent && <Fragment>{" "}<em class="em-accent">{accent}</em></Fragment>}{tail}</h2>
+    <div>
+      <h2 id={id} class="display-s split-h">{lead}{accent && <Fragment>{" "}<em class="em-accent">{accent}</em></Fragment>}{tail}</h2>
+      <slot name="side" />
+    </div>
     <div>
       {Astro.slots.has("serif") && <div class="split-serif"><slot name="serif" /></div>}
       <div class="split-body"><slot /></div>
