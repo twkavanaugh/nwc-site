@@ -12,19 +12,19 @@ draft: false
 
 I am eight or nine or ten.  As one, the congregation kneels, and we all say the words I have memorized:
 
-> *Most merciful God,
-> we confess that we have sinned against you
-> in thought, word, and deed,
-> by what we have done,
-> and by what we have left undone.
-> We have not loved you with our whole heart;
-> we have not loved our neighbors as ourselves.
-> We are truly sorry and we humbly repent.
-> For the sake of your Son Jesus Christ,
-> have mercy on us and forgive us;
-> that we may delight in your will,
-> and walk in your ways,
-> to the glory of your Name. Amen.*
+> *Most merciful God,*
+> *we confess that we have sinned against you*
+> *in thought, word, and deed,*
+> *by what we have done,*
+> *and by what we have left undone.*
+> *We have not loved you with our whole heart;*
+> *we have not loved our neighbors as ourselves.*
+> *We are truly sorry and we humbly repent.*
+> *For the sake of your Son Jesus Christ,*
+> *have mercy on us and forgive us;*
+> *that we may delight in your will,*
+> *and walk in your ways,*
+> *to the glory of your Name. Amen.*
 
 Even at this age, I recognize there is something good and comforting in this liturgy.  I don’t know it, but I am being trained to confess my sin; I am being taught that forgiveness is available.  There is comfort in the corporate confession, and the example of adults and children confessing in unison is one I never forget.
 
