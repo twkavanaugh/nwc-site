@@ -144,6 +144,10 @@ package**, and **shot list v2**.
 > box updates at once). Feed unreachable → both lists are left out, build still passes (tested).
 > The stock flag photo is gone from `/sermons` (`sermons-hero-STOCK-PLACEHOLDER.jpg` is unused).
 > The CMS series card still says Luke, now right beside the real latest sermons: needs updating.
+> **MERGED AND DEPLOYED 2026-12-17 (PR 1):** the whole redesign is on nwc-site.onrender.com; every
+> page and file checked there. NOT the public launch: northwake.com still points at the old
+> WordPress site until its resources are moved over and Todd switches the domain. Still to do:
+> re-enable the paused "Daily rebuild" workflow; update the CMS series card (says Luke).
 > **Set aside until after launch (Todd, 2026-12-17):** Local Outreach, Serve the Church,
 > Leadership, Adult Discipleship and Young Adults are off the menu (and the dead Adult
 > Discipleship footer link is gone). Wording and how to restore them: `docs/AFTER-LAUNCH.md`.
