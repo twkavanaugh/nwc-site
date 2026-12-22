@@ -62,7 +62,7 @@ const events = defineCollection({
     // template until confirmed — email discipline. Storing it here is fine.
     contactEmail: z.string().optional(),
 
-    // Featured image (21:8, shown between the contact line and the body, variant D).
+    // Featured image (16:9; on the /events cards and, on the detail page, shown between the contact line and the body, variant D).
     // A path into public/ — convention: public/events/<slug>.jpg. Presence of this
     // field is what turns on the image slot AND the shaded --bg-2 rail behind the facts box.
     image: z.string().optional(),
@@ -72,7 +72,7 @@ const events = defineCollection({
 
     // --- Association / future-proofing (Q7 — included now, unused by v1 queries) ---
     ministryId: z.string().optional(), // links an event to a ministry (future filtering / eyebrow generation)
-    featured: z.boolean().default(false), // homepage pinning: featured events fill the top-3 first (index.astro)
+    featured: z.boolean().default(false), // leads /events, and fills the homepage top-3 first
   }),
 });
 

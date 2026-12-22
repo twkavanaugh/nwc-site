@@ -99,3 +99,19 @@ export function formatLong(date: Date): string {
     year: "numeric",
   }).format(date);
 }
+
+/** "Sunday, January 3" — the date line on the /events cards. */
+export function formatDayLine(date: Date): string {
+  return new Intl.DateTimeFormat("en-US", {
+    timeZone: "UTC",
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+  }).format(date);
+}
+
+/** True for a multi-day event or series that began before today (build date, church tz).
+ *  /events lists these apart, so an old start date never leads the page. */
+export function isUnderway(data: { startDate: Date; endDate?: Date }): boolean {
+  return isMultiDay(data) && ymdUTC(data.startDate) < todayYmdChurch();
+}

@@ -2,7 +2,7 @@
 import Layout from "../../layouts/Layout.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import { getCollection } from "astro:content";
-import { isUpcoming, byStartDateAsc, formatMonth, formatDay, formatThrough, isMultiDay } from "../../lib/date";
+import { isUpcoming, byStartDateAsc, formatMonth, formatDay, formatDayLine, formatThrough, isMultiDay, isUnderway } from "../../lib/date";
 import ChurchCalendar from "../../components/ChurchCalendar.astro";
 
 // Events index — date-aware upcoming list. Filters out past events (the
@@ -11,6 +11,21 @@ import ChurchCalendar from "../../components/ChurchCalendar.astro";
 const upcoming = (await getCollection("events"))
   .filter(isUpcoming)
   .sort(byStartDateAsc);
+
+// Three tiers, so the page has a clear order of importance:
+// 1. lead     — one large event: the soonest one staff checked "Feature this event" on,
+//               else simply the next event.
+// 2. coming   — every other event that hasn't started, as artwork cards, soonest first.
+// 3. underway — series and open windows that already began (a study running to May, a
+//               pre-order), as compact rows. By start date they would sit above everything new.
+const lead =
+  upcoming.find((e) => e.data.featured) ?? upcoming.find((e) => !isUnderway(e.data));
+const coming = upcoming.filter((e) => e !== lead && !isUnderway(e.data));
+const underway = upcoming
+  .filter((e) => e !== lead && isUnderway(e.data))
+  .sort((a, b) => a.data.endDate!.getTime() - b.data.endDate!.getTime()); // ending soonest first
+// Column count that avoids a lone card on the last row for the common small counts.
+const cols = coming.length === 2 ? 2 : coming.length === 4 ? 4 : 3;
 ---
 
 <Layout
@@ -26,55 +41,108 @@ const upcoming = (await getCollection("events"))
       {/* UNVERIFIED copy — generic placeholder headline/lede; confirm with church. */}
       <h1 class="display-l ev-hero-title">Events.</h1>
       <p class="lede ev-hero-lede">
-        Classes, gatherings, and events at North Wake — listed soonest
-        first. Check back as new events are added.
+        Classes, gatherings, and events at North Wake. For everything on this
+        week, see the <a class="ev-hero-link" href="#cal-title">church calendar</a>.
       </p>
     </div>
   </section>
 
-  <!-- Church calendar (Google feed, built daily) — week view, zero JS. -->
-  <ChurchCalendar />
-
-  <!-- Highlighted events (the CMS events) — heading mirrors the calendar's head. -->
-  <section class="ev-list-section" aria-labelledby="ev-list-title">
+  <!-- Highlighted events (the CMS events): one lead, then cards, then what's underway. -->
+  <section class="ev-list-section" aria-label="Highlighted events">
     <div class="wrap">
-      {/* UNVERIFIED copy — heading/subtitle added 2026-09-26 (Todd asked for a title). */}
-      <div class="ev-list-head">
-        <h2 id="ev-list-title" class="display-s ev-list-title">Highlighted events.</h2>
-        <p class="ev-list-sub">
-          Special gatherings, classes, and events, each with its own page for the
-          details. Listed soonest first.
-        </p>
-      </div>
       {
-        upcoming.length === 0 ? (
+        upcoming.length === 0 && (
           <div class="ev-empty">
-            <p class="ev-empty-text">No events right now — check back soon.</p>
+            <p class="ev-empty-text">No special events right now. The weekly calendar is below.</p>
           </div>
-        ) : (
-          <div class="ev-list">
-            {upcoming.map((e) => (
-              <a class="row-link ev-row" href={`/events/${e.id}`}>
-                <div class="ev-left">
-                  <div class="ev-date">
-                    <div class="meta ev-month">{formatMonth(e.data.startDate)}</div>
-                    <div class="display-s ev-day">{formatDay(e.data.startDate)}</div>
-                  </div>
-                  <div>
-                    <div class="title ev-name">{e.data.title}</div>
-                    {e.data.subtitle && <div class="ev-sub">{e.data.subtitle}</div>}
-                    {isMultiDay(e.data) && <div class="ev-sub">{formatThrough(e.data.endDate!)}</div>}
-                    {e.data.time && <div class="meta ev-meta">{e.data.time}</div>}
-                  </div>
-                </div>
-                <span class="row-arr ev-arr">→</span>
-              </a>
-            ))}
+        )
+      }
+
+      {
+        lead && (
+          <a class:list={["ev-lead", { "has-art": lead.data.image }]} href={`/events/${lead.id}`}>
+            {lead.data.image && (
+              <img class="ev-art" src={lead.data.image} alt="" width="1600" height="900" />
+            )}
+            <div class="ev-lead-text">
+              <p class="ev-when">
+                {isUnderway(lead.data) ? formatThrough(lead.data.endDate!) : formatDayLine(lead.data.startDate)}
+              </p>
+              <h2 class="display-s ev-lead-name">{lead.data.title}</h2>
+              {lead.data.subtitle && <p class="ev-lead-sub">{lead.data.subtitle}</p>}
+              {lead.data.time && (
+                <p class="ev-lead-time">
+                  {lead.data.time}
+                  {lead.data.timeNote && <span class="ev-note">{lead.data.timeNote}</span>}
+                </p>
+              )}
+              <span class="btn btn-lg btn-accent ev-lead-cta">Event details</span>
+            </div>
+          </a>
+        )
+      }
+
+      {
+        coming.length > 0 && (
+          <div class="ev-group">
+            <h2 class="display-s ev-group-title">Coming up.</h2>
+            <ul class:list={["ev-cards", `ev-cards-${cols}`]}>
+              {coming.map((e) => (
+                <li>
+                  <a class="ev-card" href={`/events/${e.id}`}>
+                    {e.data.image ? (
+                      <img class="ev-art" src={e.data.image} alt="" width="1600" height="900" loading="lazy" />
+                    ) : (
+                      <span class="ev-art ev-noart" aria-hidden="true">
+                        <span class="ev-noart-month">{formatMonth(e.data.startDate)}</span>
+                        <span class="ev-noart-day">{formatDay(e.data.startDate)}</span>
+                      </span>
+                    )}
+                    <p class="ev-when">
+                      {formatDayLine(e.data.startDate)}
+                      {isMultiDay(e.data) && ` · ${formatThrough(e.data.endDate!)}`}
+                    </p>
+                    <h3 class="title ev-name">{e.data.title}</h3>
+                    {e.data.time && <p class="ev-time">{e.data.time}</p>}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+
+      {
+        underway.length > 0 && (
+          <div class="ev-group">
+            <h2 class="display-s ev-group-title">Going on now.</h2>
+            <ul class="ev-rows">
+              {underway.map((e) => (
+                <li>
+                  <a class="row-link ev-row" href={`/events/${e.id}`}>
+                    <span class="ev-row-main">
+                      <span class="title ev-name">{e.data.title}</span>
+                      {e.data.subtitle && <span class="ev-row-sub">{e.data.subtitle}</span>}
+                    </span>
+                    <span class="ev-row-when">
+                      {e.data.time && (
+                        <span>{e.data.timeNote ? `${e.data.timeNote}, ${e.data.time}` : e.data.time}</span>
+                      )}
+                      <span class="ev-row-through">{formatThrough(e.data.endDate!)}</span>
+                    </span>
+                    <span class="row-arr ev-arr" aria-hidden="true">→</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         )
       }
     </div>
   </section>
+
+  <!-- Church calendar (Google feed, built daily) — week view, zero JS. -->
+  <ChurchCalendar />
 </Layout>
 
 <style>
@@ -88,52 +156,161 @@ const upcoming = (await getCollection("events"))
     max-width: 52ch;
     color: var(--ink-2);
   }
+  .ev-hero-link {
+    color: var(--accent);
+    border-bottom: 1px solid currentColor;
+  }
 
-  /* List — adapts the homepage .event-row vocabulary (page-local classes). */
   .ev-list-section {
     padding-top: 0;
   }
-  .ev-list-head {
-    margin-bottom: 28px;
+  .ev-cards,
+  .ev-rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
   }
 
-  .ev-list-title {
-    margin: 0;
+  /* Artwork: always 16:9 and never cropped — the slides have titles printed on them. */
+  .ev-art {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
   }
-  .ev-list-sub {
+  .ev-when {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--accent);
+  }
+  .ev-name {
+    margin: 0;
+    line-height: 1.3;
+  }
+
+  /* 1. Lead event */
+  .ev-lead {
+    display: grid;
+    gap: 56px;
+    align-items: center;
+    padding: 40px;
+    background: var(--bg-2);
+    border-radius: var(--radius-card);
+  }
+  .ev-lead.has-art {
+    grid-template-columns: 1.35fr 1fr;
+  }
+  .ev-lead-name {
     margin: 12px 0 0;
-    max-width: 56ch;
+  }
+  .ev-lead-sub {
+    margin: 16px 0 0;
     font-size: 18px;
     line-height: 1.55;
     color: var(--ink-2);
   }
-  .ev-date {
-    width: 64px;
-    flex: none;
+  .ev-lead-time {
+    margin: 20px 0 0;
+    font-size: 18px;
+    font-weight: 600;
   }
-  .ev-left {
-    display: flex;
-    align-items: center;
-    gap: 32px;
+  .ev-note {
+    display: block;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--ink-3);
   }
-  .ev-month {
+  .ev-lead-cta {
+    margin-top: 28px;
+  }
+
+  .ev-group {
+    margin-top: 80px;
+  }
+  .ev-group-title {
+    margin: 0 0 28px;
+  }
+
+  /* 2. Coming up */
+  .ev-cards {
+    display: grid;
+    gap: 40px 28px;
+  }
+  .ev-cards-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ev-cards-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .ev-cards-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .ev-card {
+    display: block;
+  }
+  .ev-card .ev-when {
+    margin-top: 16px;
+  }
+  .ev-card .ev-name {
+    margin-top: 4px;
+  }
+  .ev-time {
+    margin: 6px 0 0;
+    font-size: 16px;
+    color: var(--ink-2);
+  }
+  .ev-card:hover .ev-name,
+  .ev-lead:hover .ev-lead-name {
     color: var(--accent);
   }
-  .ev-day {
+  /* No artwork uploaded: the date stands in for it. */
+  .ev-noart {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-2);
+  }
+  .ev-noart-month {
+    font-size: 16px;
     font-weight: 500;
+    color: var(--accent);
+  }
+  .ev-noart-day {
+    font-family: var(--display);
+    font-size: 56px;
+    font-weight: 600;
     line-height: 1;
   }
-  .ev-name {
-    font-weight: 500;
-    margin-bottom: 4px;
+
+  /* 3. Going on now */
+  .ev-row {
+    display: grid;
+    grid-template-columns: 1fr auto 24px;
+    gap: 32px;
+    align-items: center;
   }
-  .ev-sub {
+  .ev-row-main,
+  .ev-row-when {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .ev-row-sub,
+  .ev-row-when {
     font-size: 16px; /* content floor */
     color: var(--ink-2);
-    margin-bottom: 4px;
   }
-  .ev-meta {
-    color: var(--ink-3); /* small label — micro-type, exempt from the 16px floor */
+  .ev-row-when {
+    text-align: right;
+  }
+  .ev-row-through {
+    color: var(--accent);
+    font-weight: 500;
   }
   .ev-arr {
     color: var(--accent);
@@ -151,9 +328,44 @@ const upcoming = (await getCollection("events"))
     color: var(--ink-3);
   }
 
+  @media (max-width: 1080px) {
+    .ev-cards-3,
+    .ev-cards-4 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .ev-lead {
+      gap: 36px;
+      padding: 28px;
+    }
+  }
   @media (max-width: 720px) {
-    .ev-left {
-      gap: 20px;
+    .ev-lead.has-art {
+      grid-template-columns: 1fr;
+    }
+    .ev-lead {
+      gap: 24px;
+      padding: 20px;
+    }
+    .ev-group {
+      margin-top: 56px;
+    }
+    .ev-cards-2,
+    .ev-cards-3,
+    .ev-cards-4 {
+      grid-template-columns: 1fr;
+    }
+    .ev-row {
+      grid-template-columns: 1fr 24px;
+      gap: 8px 16px;
+    }
+    .ev-row-when {
+      grid-column: 1;
+      grid-row: 2;
+      text-align: left;
+    }
+    .ev-row .ev-arr {
+      grid-column: 2;
+      grid-row: 1 / 3;
     }
   }
 </style>
