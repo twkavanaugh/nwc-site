@@ -143,7 +143,7 @@ const imageAlt = d.imageAlt ?? d.title; // real alt preferred; title is the fall
           </aside>
         </div>
 
-        <!-- Main column (col 1, row 2): optional 21:8 image, then continuous prose -->
+        <!-- Main column (col 1, row 2): optional 16:9 image, then continuous prose -->
         <div class="ev-main">
           {hasImage && <img class="ev-poster" src={d.image} alt={imageAlt} />}
           <div class="ev-prose">
@@ -219,11 +219,12 @@ const imageAlt = d.imageAlt ?? d.title; // real alt preferred; title is the fall
     color: var(--ink-2);
   }
 
-  /* Featured image (21:8) */
+  /* Featured image (16:9, the ratio of the church's announcement slides, so titles
+     printed on the artwork are never cropped) */
   .ev-poster {
     display: block;
     width: 100%;
-    aspect-ratio: 21 / 8;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
     border: 1px solid var(--line);
     margin-bottom: 40px;

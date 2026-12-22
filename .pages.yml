@@ -175,7 +175,7 @@ content:
         type: image
         options:
           media: images
-        description: "A wide banner photo works best (about 2100×800px, under 1MB). Tall poster images will be cropped to a wide strip — if your image is a poster with text on it, consider a photo instead. Deleting the event later does NOT delete this photo — also delete it in Media → Event photos."
+        description: "The same wide (16:9) graphic used on the screens on Sunday, e.g. 1920×1080, or a wide photo. Shown on the Events page and on the event's own page. Keep it under about 3MB (bigger uploads fail with a \"413\" error). Deleting the event later does NOT delete this photo — also delete it in Media → Event photos."
 
       - name: imageAlt
         label: Photo description (alt text)
@@ -190,9 +190,9 @@ content:
         description: "Which ministry this belongs to. Not shown on the site yet — reserved for future filtering."
 
       - name: featured
-        label: Feature on homepage
+        label: Feature this event
         type: boolean
-        description: "Check to put this event first in the homepage Events list (up to 3 show). Leftover spots fill with the next upcoming events automatically. It drops off on its own once the event is over."
+        description: "Check to give this event the large spot at the top of the Events page and put it first in the homepage Events list (up to 3 show there). If several are checked, the soonest gets the large spot. It drops off on its own once the event is over."
 
       - name: body
         label: Details

@@ -125,6 +125,18 @@ package**, and **shot list v2**.
 > directory in Pages CMS. This fixes 8 dead links. See ★ GROW GROUPS. Also: the logo mark +
 > caps wordmark (★ BRAND).
 >
+> **🟢 2026-12-22 — `/events` highlights reworked + the old site's events recreated.** Highlighted
+> events now sit ABOVE the weekly calendar in three tiers: one large lead event (the soonest with
+> "Feature this event" checked, else the next event), "Coming up" artwork cards, and "Going on now"
+> rows for series/open windows already underway. Event artwork is 16:9 everywhere (was 21:8 on the
+> detail page, which cropped slides with titles on them). Eight events copied from
+> northwake.com/events (the two Christmas Eve entries are one event). **UNVERIFIED / to confirm:**
+> - Event wording is condensed from the old site's descriptions; staff should read each one.
+> - Women's Lunch deadline: the old page says "Sunday, January 22nd", but Jan 22, 2027 is a Friday.
+> - Generations' contact on the old page is a personal email + phone, so it was left off.
+> - The artwork prints short links (northwake.com/christmas, /christmasop, /fffcalendars,
+>   /mensministry, /prayer, /womenslunch). They need redirects before the domain switches.
+
 > **🟢 2026-09-26 (night) — `/events` WEEKLY CHURCH CALENDAR from Google (`79485dd`) + DAILY
 > REBUILD (`1671475`).** See ★ CHURCH CALENDAR.
 >
