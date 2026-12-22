@@ -11,7 +11,7 @@ deadline: Register by Dec. 24th
 registrationUrl: northwake.com
 image: /events/toa-heftiba-0baDgWmslZ8-unsplash (2).jpg
 ministryId: grow-groups
-featured: false
+featured: true
 ---
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus hendrerit ante molestie sapien vehicula sagittis. Vestibulum pretium augue non tellus ornare, quis mollis leo convallis. Donec vitae lacus ultrices, mollis enim id, malesuada turpis. Morbi tempor eget sem porta ornare. Fusce posuere cursus ex et mattis. Duis dapibus urna at fermentum lobortis. Pellentesque eu semper arcu.
 
